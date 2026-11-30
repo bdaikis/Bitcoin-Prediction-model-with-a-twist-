@@ -1,0 +1,30 @@
+MODEL A — official run notes
+Run on:            2026-11-30
+Notebook:          notebooks/model_A_vs_B.ipynb (Part 1)
+
+DATA
+File:              data/btc_daily.csv
+Fingerprint:       5382763566c455976205db2bf63a61b3e0b44cbe89009bd99e2e9907042fb5d1 (SHA-256)
+Rows after warm-up and label rows dropped: 2503
+Train:             2019-10-20 to 2024-08-05 (1752 days, first 70%)
+Test:              2024-08-06 to 2026-08-26 (751 days, last 30%)
+
+MODEL
+Inputs (7):        RSI_14, MACD_12_26_9, MACDh_12_26_9, MACDs_12_26_9, Velocity, Acceleration, Spring_Stretch
+Label:             +1 if Close 5 days later > Close + 1.5 x ATR(14); -1 if < Close - 1.5 x ATR(14); else 0
+Classifier:        RandomForestClassifier {'n_estimators': 100, 'max_depth': 5, 'random_state': 42, 'class_weight': 'balanced'}
+Changes from Dr. Raif's notebook: ticker fixed to BTC-USD; data loaded from the CSV above instead of yf.download
+
+LABEL COUNTS
+                  train days  train %  test days  test % (base rate)
+Target_Signal                                                       
+Strong Sell (-1)         221     12.6        105                14.0
+Hold (0)                1200     68.5        541                72.0
+Strong Buy (1)           331     18.9        105                14.0
+
+VERSIONS
+python 3.13.18, pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1,
+pandas-ta 0.4.71b0, xgboost 3.4.1 (imported, not used)
+
+NOT OFFICIAL: the classification report and backtest chart printed in Step 3.
+Official metrics come from ML testing; the random-trader test from hypothesis testing.

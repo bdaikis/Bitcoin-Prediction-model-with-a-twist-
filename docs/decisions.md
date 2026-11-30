@@ -34,8 +34,9 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
    2. Split by date, nothing shuffled; last training date before first test date.
    3. Check label counts (if ~80% are "hold", accuracy is misleading). Tell ML testing the split.
    4. NaN rows from rolling indicators are dropped.
+   - **Done 30 Nov (official run, in the cloud session — agreed with Bhanu; Colab re-run is a cross-check only):** all four checks OK. Check 1 is stronger than a name check: features are rebuilt with all post-training data removed and must not change. Train 20 Oct 2019 – 5 Aug 2024 (1,752 days), test 6 Aug 2024 – 26 Aug 2026 (751 days). Test base rates: sell 14.0%, hold 72.0%, buy 14.0%. Files in `results/`: `predictions_A.csv`, `feature_importance_A.png`, `run_notes.txt` (includes the data file's SHA-256 fingerprint and library versions).
 3. **Model B (3–4 Dec):** in the same notebook, run both models through one shared function so the feature list is the only difference. Confirm the function's Model A predictions match the Step 2 run exactly.
-4. **Hand-off (by 5 Dec):** `predictions_A.csv` and `predictions_B.csv` (columns `date, close_price, actual, predicted`, test period only), Model A's feature-importance chart, and `run_notes.txt` (date range, train/test dates, RF settings, seed, library versions).
+4. **Hand-off (by 5 Dec), all in `results/`:** `predictions_A.csv` and `predictions_B.csv` (columns `date, close_price, actual, predicted`, test period only), Model A's feature-importance chart, and `run_notes.txt` (date range, train/test dates, RF settings, seed, library versions).
 5. **Slides (6–7 Dec):** Bhanu and Haqim present "How it works" and take model questions.
 
 ### Not doing before 8 Dec
