@@ -16,6 +16,8 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - **Model B:** Model A without the three physics features — 4 features (RSI_14 + three MACD columns). Everything else identical.
 - The moving averages and ATR are computed but are not model inputs: SMA_25 feeds the spring stretch, ATR feeds the label.
 - Expect a Q&A question: if A wins, is it the physics or just having more inputs?
+- **Both models live in one notebook** (`notebooks/model_A_vs_B.ipynb`), not two (30 Nov). It first runs Dr. Raif's main cell on BTC (Model A as received, ticker and data source only), then runs A and B through one shared function that takes the feature list. Model B still *computes* the physics columns but doesn't use them as inputs, so both models keep exactly the same rows.
+- **Data loading line**, used by every notebook in place of `yf.download(...)`: `pd.read_csv("data/btc_daily.csv", index_col="Date", parse_dates=True, float_precision="round_trip")`. The last argument reads prices back exactly; pandas' default reader can change the 16th digit.
 
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
@@ -26,13 +28,13 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - Comment/code mismatches, **fixed in comments only (30 Nov)**: `diff(4)` vs "3", `SMA_25` vs "50", 10% vs 20% profit target; in cell 6, "1000" simulations vs 2000 in code and p < 0.05 in the comment vs 0.01 in code. Cell 6's printed messages and chart labels were also corrected to 2000 simulations and the 10% target (display text only, same calculations).
 
 ## Working build plan (Model A and B)
-1. **Set up (1 Dec):** Google Colab. Download BTC-USD once, save as `data/btc_daily.csv`, and have both models load it. Record date range and row count for documentation.
-2. **Model A (1–2 Dec):** run top to bottom on BTC. Four checks before trusting any result:
+1. **Set up (1 Dec):** Google Colab. Run `notebooks/00_get_data.ipynb` once: it downloads BTC-USD with Dr. Raif's exact settings, runs five data checks, and saves `data/btc_daily.csv` plus `data/btc_daily_notes.txt` (date range, row count, versions) for documentation. Upload both to `data/`.
+2. **Model A (1–2 Dec):** in `model_A_vs_B.ipynb`, run Dr. Raif's main cell on BTC. Four checks before trusting any result:
    1. No future-price column in the feature list.
    2. Split by date, nothing shuffled; last training date before first test date.
    3. Check label counts (if ~80% are "hold", accuracy is misleading). Tell ML testing the split.
    4. NaN rows from rolling indicators are dropped.
-3. **Model B (3–4 Dec):** run both models through one shared function so the feature list is the only difference. Confirm Model A's predictions match the Step 2 run exactly.
+3. **Model B (3–4 Dec):** in the same notebook, run both models through one shared function so the feature list is the only difference. Confirm the function's Model A predictions match the Step 2 run exactly.
 4. **Hand-off (by 5 Dec):** `predictions_A.csv` and `predictions_B.csv` (columns `date, close_price, actual, predicted`, test period only), Model A's feature-importance chart, and `run_notes.txt` (date range, train/test dates, RF settings, seed, library versions).
 5. **Slides (6–7 Dec):** Bhanu and Haqim present "How it works" and take model questions.
 
