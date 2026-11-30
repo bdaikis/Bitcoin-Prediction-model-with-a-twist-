@@ -21,9 +21,9 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
 - Label (swing point): the price 5 days later moves more than 1.5 × ATR.
-- Model: Random Forest.
-- Libraries: pandas, numpy, yfinance, scikit-learn, matplotlib, `pandas-ta` (needs numpy < 2.3, which is why the first cell reinstalls numpy — in Colab, restart the session after that cell). `seaborn` is installed but unused.
-- Known comment/code mismatches to fix in comments only: `diff(4)` vs "3", `SMA_25` vs "50", 10% vs 20% profit target (there are more).
+- Model: `RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42, class_weight='balanced')`. An XGBoost line is present but commented out.
+- Libraries: pandas, numpy, yfinance, scikit-learn, matplotlib, xgboost (imported, unused), `pandas-ta` (needs numpy < 2.3, which is why the first cell reinstalls numpy — in Colab, restart the session after that cell). `seaborn` is installed but unused.
+- Known comment/code mismatches to fix in comments only: `diff(4)` vs "3", `SMA_25` vs "50", 10% vs 20% profit target; in cell 6, "1000" simulations vs 2000 in code and p < 0.05 in the comment vs 0.01 in code.
 
 ## Working build plan (Model A and B)
 1. **Set up (1 Dec):** Google Colab. Download BTC-USD once, save as `data/btc_daily.csv`, and have both models load it. Record date range and row count for documentation.
