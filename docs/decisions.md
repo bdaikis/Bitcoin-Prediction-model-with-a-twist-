@@ -1,0 +1,58 @@
+# Decisions and open questions
+
+Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" means the group or Bhanu settled it; "Open" means it was suggested but not yet adopted.
+
+## Decided
+
+### Scope for the 8 Dec pitch
+- Model building starts from Dr. Raif's starter notebook, swapping ETH for Bitcoin.
+- Event/news data is deferred until after the presentation.
+- Model A changes **only the ticker**. Comments may be corrected to match what the code does; the code itself stays as it is.
+- Both models use the notebook's own split: the first 70% of dates for training, the last 30% for testing. (The earlier idea of a 2017–2023 / 2024–2026 split was dropped.)
+- The earlier "calculate velocity on log price" step was removed, because it would change Dr. Raif's model.
+
+### Model A and Model B (an ablation study)
+- **Model A:** Dr. Raif's notebook on BTC-USD, unchanged. Uses 7 features: RSI_14, the three MACD columns, and the three physics features (velocity, acceleration, spring stretch).
+- **Model B:** Model A without the three physics features — 4 features (RSI_14 + three MACD columns). Everything else identical.
+- The moving averages and ATR are computed but are not model inputs: SMA_25 feeds the spring stretch, ATR feeds the label.
+- Expect a Q&A question: if A wins, is it the physics or just having more inputs?
+
+## What the notebook does (facts checked from the file)
+- Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
+- Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
+- Label (swing point): the price 5 days later moves more than 1.5 × ATR.
+- Model: Random Forest.
+- Libraries: pandas, numpy, yfinance, scikit-learn, matplotlib, `pandas-ta` (needs numpy < 2.3, which is why the first cell reinstalls numpy — in Colab, restart the session after that cell). `seaborn` is installed but unused.
+- Known comment/code mismatches to fix in comments only: `diff(4)` vs "3", `SMA_25` vs "50", 10% vs 20% profit target (there are more).
+
+## Working build plan (Model A and B)
+1. **Set up (1 Dec):** Google Colab. Download BTC-USD once, save as `data/btc_daily.csv`, and have both models load it. Record date range and row count for documentation.
+2. **Model A (1–2 Dec):** run top to bottom on BTC. Four checks before trusting any result:
+   1. No future-price column in the feature list.
+   2. Split by date, nothing shuffled; last training date before first test date.
+   3. Check label counts (if ~80% are "hold", accuracy is misleading). Tell ML testing the split.
+   4. NaN rows from rolling indicators are dropped.
+3. **Model B (3–4 Dec):** run both models through one shared function so the feature list is the only difference. Confirm Model A's predictions match the Step 2 run exactly.
+4. **Hand-off (by 5 Dec):** `predictions_A.csv` and `predictions_B.csv` (columns `date, close_price, actual, predicted`, test period only), Model A's feature-importance chart, and `run_notes.txt` (date range, train/test dates, RF settings, seed, library versions).
+5. **Slides (6–7 Dec):** Bhanu and Haqim present "How it works" and take model questions.
+
+### Not doing before 8 Dec
+- No event or news data.
+- No changes to Dr. Raif's features, windows, label rule, hyperparameters or split.
+- No XGBoost, LSTMs or hyperparameter tuning.
+- No physics improvements yet (log-price velocity, energy terms, damped oscillator).
+- No new swing-point definition.
+- Don't quote the notebook's own backtest / Monte Carlo / t-test numbers as official results.
+
+### Limitations to state
+- Velocity is in dollars, so a $500 move in 2019 and in 2025 mean very different things.
+- The 5-day label horizon overlaps the train/test boundary slightly (small effect at ~2,000 rows).
+
+## Open (suggested, not yet adopted)
+- **Backtest additions (ML testing):** 0.1% fee per position change; decide whether a −1 signal means short or cash; add total return, max drawdown, number of trades, win rate; show base rates next to precision; A vs B table.
+- **Hypothesis test redesign:** the notebook's cell 6 reshuffles the strategy's own returns and t-tests against a 10% target, which doesn't test luck and gets "significant" as simulations grow. Suggested replacement: shuffle the model's predicted signals (same counts of buy/sell/hold) to make random traders, backtest each, and report the share that do as well or better. Set a seed (`np.random.default_rng(42)`). Also test whether the A vs B gap beats random. Keep the bootstrap only as a profit range.
+- **Notebook hand-off split:** model team keeps phases 1–5 + feature importance; classification report and Phase 6 to ML testing; cell 6 to hypothesis testing, each reading from the predictions CSV.
+- **Optional 5-day gap** between train and test (in both models if used).
+- **Spring stiffness θ as a feature (after the pitch):** estimate it on a rolling window (x(t+1) ≈ φ·x(t), θ = −ln φ), report half-life ln 2/θ, chart θ over time, and feed it to the model.
+- **Walk-forward testing (after the pitch):** train up to year N, test on N+1, repeat.
+- **Event table (after the pitch):** ~40–80 hand-built, sourced events in a CSV (`date, type, description`): Fed decisions, CPI releases, halvings, ETF approval, FTX collapse, Ukraine war, Middle East escalations.
