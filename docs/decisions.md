@@ -23,7 +23,7 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - Label (swing point): the price 5 days later moves more than 1.5 × ATR.
 - Model: `RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42, class_weight='balanced')`. An XGBoost line is present but commented out.
 - Libraries: pandas, numpy, yfinance, scikit-learn, matplotlib, xgboost (imported, unused), `pandas-ta` (needs numpy < 2.3, which is why the first cell reinstalls numpy — in Colab, restart the session after that cell). `seaborn` is installed but unused.
-- Comment/code mismatches, **fixed in comments only (30 Nov)**: `diff(4)` vs "3", `SMA_25` vs "50", 10% vs 20% profit target; in cell 6, "1000" simulations vs 2000 in code and p < 0.05 in the comment vs 0.01 in code.
+- Comment/code mismatches, **fixed in comments only (30 Nov)**: `diff(4)` vs "3", `SMA_25` vs "50", 10% vs 20% profit target; in cell 6, "1000" simulations vs 2000 in code and p < 0.05 in the comment vs 0.01 in code. Cell 6's printed messages and chart labels were also corrected to 2000 simulations and the 10% target (display text only, same calculations).
 
 ## Working build plan (Model A and B)
 1. **Set up (1 Dec):** Google Colab. Download BTC-USD once, save as `data/btc_daily.csv`, and have both models load it. Record date range and row count for documentation.
