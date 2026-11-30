@@ -13,7 +13,7 @@ The group is still early in learning Python. Explain code step by step, keep it 
 - **Next deadline:** group presentation on **8 Dec 2026**.
 - **Submitted abstract:** `docs/abstract.md`. Every decision must stay consistent with its four commitments.
 - **Decisions and open questions:** `docs/decisions.md`. Read it before changing the model.
-- **Starter code:** Dr. Raif's notebook, `notebooks/SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb`. Keep this file as the untouched original; work in copies.
+- **Starter code:** Dr. Raif's notebook, `notebooks/SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb`. Only its comments have been corrected (code and outputs unchanged; the as-received version is commit `652239f`). Don't change its code — work in copies.
 - **Course reading:** `notebooks/probability_stat_data_plot_montecarlo.ipynb` — Dr. Raif's teaching notebook on descriptive stats, pandas, matplotlib, t/z/chi-square tests and Monte Carlo (incl. a random-walk price forecast and a BTC exercise). Reference material for the hypothesis-testing team, not project code.
 - PandaZenOS (the uni platform) is **not** required; any tool is fine.
 - Team planning lives in a shared doc the whole group edits: [SIX1022 Team Task Briefs](https://claude.ai/artifact/VXL6txFGEg1Ei3RhEc93SZ). Don't duplicate it here.
