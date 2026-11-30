@@ -48,6 +48,8 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 
 ### Limitations to state
 - Velocity is in dollars, so a $500 move in 2019 and in 2025 mean very different things.
+  - *Evidence (trial run on BTC, 30 Nov, not an official result):* in the test period the typical size of Velocity, Acceleration and MACD is about 2.5× the training period's, and 15–18% of test days fall outside the training data's middle 95% (5% would be normal). Spring_Stretch (1%) and RSI (3%) are unitless and don't drift. A random forest can't extrapolate beyond the values it trained on, so this probably hurts both models. MACD is also in dollars, so Model B is affected too, but less.
+  - *Suggestion (after the pitch):* percentage-based versions (velocity as % change, MACD divided by price). Not for Model A or B before 8 Dec.
 - The 5-day label horizon overlaps the train/test boundary slightly (small effect at ~2,000 rows).
 
 ## Open (suggested, not yet adopted)
