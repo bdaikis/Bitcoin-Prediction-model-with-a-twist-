@@ -28,7 +28,7 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - Comment/code mismatches, **fixed in comments only (30 Nov)**: `diff(4)` vs "3", `SMA_25` vs "50", 10% vs 20% profit target; in cell 6, "1000" simulations vs 2000 in code and p < 0.05 in the comment vs 0.01 in code. Cell 6's printed messages and chart labels were also corrected to 2000 simulations and the 10% target (display text only, same calculations).
 
 ## Working build plan (Model A and B)
-1. **Set up (1 Dec):** Google Colab. Run `notebooks/00_get_data.ipynb` once: it downloads BTC-USD with Dr. Raif's exact settings, runs five data checks, and saves `data/btc_daily.csv` plus `data/btc_daily_notes.txt` (date range, row count, versions) for documentation. Upload both to `data/`.
+1. **Set up (1 Dec):** Google Colab. Run `notebooks/00_get_data.ipynb` once: it downloads BTC-USD with Dr. Raif's exact settings, runs five data checks, and saves `data/btc_daily.csv` plus `data/btc_daily_notes.txt` (date range, row count, versions) for documentation. **Done 30 Nov:** 2,557 rows, 1 Sep 2019 – 31 Aug 2026, no missing days, all checks OK (yfinance 1.8.0). Nobody re-downloads; every notebook loads this file.
 2. **Model A (1–2 Dec):** in `model_A_vs_B.ipynb`, run Dr. Raif's main cell on BTC. Four checks before trusting any result:
    1. No future-price column in the feature list.
    2. Split by date, nothing shuffled; last training date before first test date.

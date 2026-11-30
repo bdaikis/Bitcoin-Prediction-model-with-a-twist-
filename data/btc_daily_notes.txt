@@ -1,0 +1,9 @@
+BTC data notes
+Ticker:            BTC-USD (Yahoo Finance via yfinance 1.8.0)
+Requested range:   start=2019-09-01, end=2026-09-01 (end date not included)
+Actual range:      2019-09-01 to 2026-08-31
+Rows:              2557
+Missing days:      0
+Columns:           Close, High, Low, Open, Volume
+Downloaded on:     2026-11-30
+pandas version:    3.0.5
