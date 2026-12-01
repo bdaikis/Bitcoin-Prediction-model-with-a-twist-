@@ -1,5 +1,5 @@
 MODEL A — official run notes
-Run on:            2026-11-30
+Run on:            2026-12-01
 Notebook:          notebooks/model_A_vs_B.ipynb (Part 1)
 
 DATA
@@ -28,3 +28,11 @@ pandas-ta 0.4.71b0, xgboost 3.4.1 (imported, not used)
 
 NOT OFFICIAL: the classification report and backtest chart printed in Step 3.
 Official metrics come from ML testing; the random-trader test from hypothesis testing.
+
+MODEL B — official run notes
+Run on:            2026-12-01
+Notebook:          notebooks/model_A_vs_B.ipynb (Part 2)
+Data, rows, train/test dates, label rule, Random Forest settings and seed: identical to Model A (checked in Step 7)
+Inputs (4):        RSI_14, MACD_12_26_9, MACDh_12_26_9, MACDs_12_26_9
+Removed from A:    Velocity, Acceleration, Spring_Stretch
+Fairness checks:   recipe reproduces Model A on 751 of 751 test days; same test days and labels

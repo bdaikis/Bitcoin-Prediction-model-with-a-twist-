@@ -36,6 +36,8 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
    4. NaN rows from rolling indicators are dropped.
    - **Done 30 Nov (official run, in the cloud session — agreed with Bhanu; Colab re-run is a cross-check only):** all four checks OK. Check 1 is stronger than a name check: features are rebuilt with all post-training data removed and must not change. Train 20 Oct 2019 – 5 Aug 2024 (1,752 days), test 6 Aug 2024 – 26 Aug 2026 (751 days). Test base rates: sell 14.0%, hold 72.0%, buy 14.0%. Files in `results/`: `predictions_A.csv`, `feature_importance_A.png`, `run_notes.txt` (includes the data file's SHA-256 fingerprint and library versions).
 3. **Model B (3–4 Dec):** in the same notebook, run both models through one shared function so the feature list is the only difference. Confirm the function's Model A predictions match the Step 2 run exactly.
+   - **Done 1 Dec:** `prepare_data()` builds the data once for both models; `run_model(data, features)` trains and predicts. All four fairness checks OK: same 2,503 days/features/labels as Dr. Raif's cell; the function reproduces Model A on 751 of 751 test days; B = A minus the three physics features; same test days and labels. `predictions_A.csv` unchanged. Files: `results/predictions_B.csv`, `feature_importance_B.png`, `run_notes.txt` (now A + B).
+   - *First look (not official):* A and B agree on 83.8% of test days; buy/sell precision is 12–14% for both, at the 14% base rate. The A vs B gap looks small, so whether it beats chance is for hypothesis testing to decide.
 4. **Hand-off (by 5 Dec), all in `results/`:** `predictions_A.csv` and `predictions_B.csv` (columns `date, close_price, actual, predicted`, test period only), Model A's feature-importance chart, and `run_notes.txt` (date range, train/test dates, RF settings, seed, library versions).
 5. **Slides (6–7 Dec):** Bhanu and Haqim present "How it works" and take model questions.
 
@@ -59,5 +61,6 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - **Notebook hand-off split:** model team keeps phases 1–5 + feature importance; classification report and Phase 6 to ML testing; cell 6 to hypothesis testing, each reading from the predictions CSV.
 - **Optional 5-day gap** between train and test (in both models if used).
 - **Spring stiffness θ as a feature (after the pitch):** estimate it on a rolling window (x(t+1) ≈ φ·x(t), θ = −ln φ), report half-life ln 2/θ, chart θ over time, and feed it to the model.
+- **Control for "more inputs" (before or after the pitch, group to decide):** a Model C with Model B's 4 inputs plus 3 columns of random noise. If A beats C, the physics features help beyond just adding columns, which directly answers the expected Q&A question. Cheap to add with `run_model`.
 - **Walk-forward testing (after the pitch):** train up to year N, test on N+1, repeat.
 - **Event table (after the pitch):** ~40–80 hand-built, sourced events in a CSV (`date, type, description`): Fed decisions, CPI releases, halvings, ETF approval, FTX collapse, Ukraine war, Middle East escalations.
