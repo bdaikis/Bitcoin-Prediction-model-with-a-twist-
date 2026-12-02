@@ -19,6 +19,13 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - **Both models live in one notebook** (`notebooks/model_A_vs_B.ipynb`), not two (30 Nov). It first runs Dr. Raif's main cell on BTC (Model A as received, ticker and data source only), then runs A and B through one shared function that takes the feature list. Model B still *computes* the physics columns but doesn't use them as inputs, so both models keep exactly the same rows.
 - **Data loading line**, used by every notebook in place of `yf.download(...)`: `pd.read_csv("data/btc_daily.csv", index_col="Date", parse_dates=True, float_precision="round_trip")`. The last argument reads prices back exactly; pandas' default reader can change the 16th digit.
 
+### Testing scope before 8 Dec (Bhanu, 2 Dec)
+Models A and B are learning models, built to understand the method; better models come after the presentation. To avoid confusion, each testing team has two tasks:
+- **ML testing (Jonah, Asyraf):** (1) precision and recall for buy and sell, A and B, next to the base rates; (2) a backtest chart of A, B and buy-and-hold ($1, 6 Aug 2024 → 26 Aug 2026) with each final value. Starter: `notebooks/ml_testing.ipynb`.
+- **Hypothesis testing (Anis, Nadira):** (1) shuffle Model A's signals 2,000 times (seed 42), backtest each random trader, histogram with Model A marked → "Model A beat X% of random traders"; (2) the same for Model B.
+- **Backtest rule, both teams:** a sell signal (−1) means **cash** (sell and sit out), not short. Hold (0) also means out of the market, as in Dr. Raif's position rule; only a buy (+1) puts money in. A signal on day t earns day t+1's return. No trading fee. Slides state that we used cash and why; shorting is a next step.
+- **Dropped until after the pitch:** short vs cash comparison, fees, max drawdown, number of trades, win rate, testing whether A's lead over B beats chance, t-tests, random-walk price simulations.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
@@ -56,8 +63,9 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - The 5-day label horizon overlaps the train/test boundary slightly (small effect at ~2,000 rows).
 
 ## Open (suggested, not yet adopted)
-- **Backtest additions (ML testing):** 0.1% fee per position change; decide whether a −1 signal means short or cash; add total return, max drawdown, number of trades, win rate; show base rates next to precision; A vs B table. *Starter notebook `notebooks/ml_testing.ipynb` (2 Dec, from the model team) implements short and cash modes, an optional fee, total return, max drawdown and number of trades; the backtest matches Dr. Raif's Phase 6 formula. ML testing still decides mode and fee.*
-- **Hypothesis test redesign:** the notebook's cell 6 reshuffles the strategy's own returns and t-tests against a 10% target, which doesn't test luck and gets "significant" as simulations grow. Suggested replacement: shuffle the model's predicted signals (same counts of buy/sell/hold) to make random traders, backtest each, and report the share that do as well or better. Set a seed (`np.random.default_rng(42)`). Also test whether the A vs B gap beats random. Keep the bootstrap only as a profit range.
+- **Backtest additions (after the pitch):** 0.1% fee per position change; short as well as cash; max drawdown, number of trades, win rate. (Before 8 Dec the scope is the two tasks under Decided.)
+- **Hypothesis test additions (after the pitch):** test whether the A vs B gap beats random shuffling; keep a bootstrap only as a profit range. (The shuffled-signal random-trader test itself is now Decided. Dr. Raif's cell 6 is not used: it reshuffles the strategy's own returns and t-tests against a 10% target, which doesn't test luck and becomes "significant" as simulations grow.)
+- **"Hold" as keep-your-position (after the pitch):** today 0 means out of the market (Dr. Raif's rule). A trader might read hold as "keep what you have"; that changes the backtest and is worth comparing later.
 - **Notebook hand-off split:** model team keeps phases 1–5 + feature importance; classification report and Phase 6 to ML testing; cell 6 to hypothesis testing, each reading from the predictions CSV.
 - **Optional 5-day gap** between train and test (in both models if used).
 - **Spring stiffness θ as a feature (after the pitch):** estimate it on a rolling window (x(t+1) ≈ φ·x(t), θ = −ln φ), report half-life ln 2/θ, chart θ over time, and feed it to the model.
