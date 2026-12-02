@@ -56,7 +56,7 @@ Carried over from the claude.ai project chats (up to 30 Nov 2026). "Decided" mea
 - The 5-day label horizon overlaps the train/test boundary slightly (small effect at ~2,000 rows).
 
 ## Open (suggested, not yet adopted)
-- **Backtest additions (ML testing):** 0.1% fee per position change; decide whether a −1 signal means short or cash; add total return, max drawdown, number of trades, win rate; show base rates next to precision; A vs B table.
+- **Backtest additions (ML testing):** 0.1% fee per position change; decide whether a −1 signal means short or cash; add total return, max drawdown, number of trades, win rate; show base rates next to precision; A vs B table. *Starter notebook `notebooks/ml_testing.ipynb` (2 Dec, from the model team) implements short and cash modes, an optional fee, total return, max drawdown and number of trades; the backtest matches Dr. Raif's Phase 6 formula. ML testing still decides mode and fee.*
 - **Hypothesis test redesign:** the notebook's cell 6 reshuffles the strategy's own returns and t-tests against a 10% target, which doesn't test luck and gets "significant" as simulations grow. Suggested replacement: shuffle the model's predicted signals (same counts of buy/sell/hold) to make random traders, backtest each, and report the share that do as well or better. Set a seed (`np.random.default_rng(42)`). Also test whether the A vs B gap beats random. Keep the bootstrap only as a profit range.
 - **Notebook hand-off split:** model team keeps phases 1–5 + feature importance; classification report and Phase 6 to ML testing; cell 6 to hypothesis testing, each reading from the predictions CSV.
 - **Optional 5-day gap** between train and test (in both models if used).
