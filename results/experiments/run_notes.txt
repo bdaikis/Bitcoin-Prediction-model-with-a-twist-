@@ -1,0 +1,17 @@
+EXPERIMENTS: Dr. Raif's suggestions (ATR tuning, XGBoost, all pandas-ta indicators)
+EXPLORATORY. NOT OFFICIAL RESULTS. Models A and B and their files are unchanged.
+Run on:        2026-12-03
+Notebook:      notebooks/experiments_atr_xgboost_indicators.ipynb
+Data:          data/btc_daily.csv, fingerprint 5382763566c455976205db2bf63a61b3e0b44cbe89009bd99e2e9907042fb5d1
+Days / split:  2503 days; train 2019-10-20 to 2024-08-05 (1752),
+               test 2024-08-06 to 2026-08-26 (751)
+Choosing rule: practice exams = TimeSeriesSplit(n_splits=3, gap=5) inside the training period;
+               score = average % of 2,000 random traders (shuffled signals, seed 42) beaten
+Backtest rule: same as ML testing (buy = own BTC, hold/sell = cash, act next day, no fee)
+XGBoost:       Dr. Raif's line + labels shifted to 0/1/2 + balanced sample weights
+Indicators:    270 pandas-ta columns (study "All", cdl_pattern excluded);
+               13 use future prices, 16 have blanks, 4 constant;
+               233 used in "A + all", of which 113 dimensionless
+Chosen by practice exams: RF, A inputs (= Model A); ATR setting: length 14, k = 1.5
+Versions:      python 3.13.18, pandas 3.0.5, numpy 2.2.6,
+               scikit-learn 1.9.1, pandas-ta 0.4.71b0, xgboost 3.4.1
