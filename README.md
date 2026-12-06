@@ -9,7 +9,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 - **Model A:** Dr. Raif's starter model, run on Bitcoin, with the physics features.
 - **Model B:** the same model with the three physics features removed.
 
-**Next deadline:** group presentation on **8 Dec 2026** (rehearsal 7 Dec).
+**Next deadline:** group presentation on **8 Dec 2026** (rehearsal 7 Dec, per the Task Briefs).
 
 ## Where things stand (6 Dec 2026)
 
@@ -40,10 +40,10 @@ Each team's step-by-step brief lives in the shared [SIX1022 Team Task Briefs](ht
 | File | What it holds | Updated by (suggested) |
 | --- | --- | --- |
 | [docs/abstract.md](docs/abstract.md) | The submitted abstract, full names, and the four commitments | Nobody: it's the submitted record |
-| [docs/decisions.md](docs/decisions.md) | Every decision with its date, plus open suggestions | Whoever makes or proposes a decision |
+| [docs/decisions.md](docs/decisions.md) | Decisions (most dated) and their reasons, plus open suggestions | Whoever makes or proposes a decision |
 | [docs/people.md](docs/people.md) | Members, roles, and each person's contributions | Each member, for their own entry |
 | [docs/progress.md](docs/progress.md) | Deliverable status and a dated log | Documentation team (Putri, Faris) |
-| [docs/results.md](docs/results.md) | Every result, labelled official, cross-check or exploratory | The team that produced the number |
+| [docs/results.md](docs/results.md) | Every number, labelled by how much it can be trusted (official, fact, cross-check, exploratory, don't quote) | The team that produced the number |
 | [docs/failures.md](docs/failures.md) | Bugs, traps and lessons | Whoever finds the problem |
 | [docs/method.md](docs/method.md) | How the data, features, label, models and tests work | Model building team |
 | [docs/glossary.md](docs/glossary.md) | Plain-language definitions | Anyone |
@@ -53,7 +53,7 @@ Each team's step-by-step brief lives in the shared [SIX1022 Team Task Briefs](ht
 
 ```
 data/
-  btc_daily.csv              The one Bitcoin data file every notebook loads (downloaded once, 30 Nov)
+  btc_daily.csv              The one Bitcoin data file every model notebook loads (downloaded once, 30 Nov)
   btc_daily_notes.txt        Where and when it was downloaded, rows, date range
 notebooks/
   00_get_data.ipynb          Downloads the data and checks it (already run; don't re-run)
@@ -78,12 +78,16 @@ CLAUDE.md                    Instructions for AI agents working on this repo
 
 ## How to run a notebook (Google Colab)
 
-1. Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub).
-2. `Runtime → Run all`. The **first time** in a session, the install cell installs the libraries and then **stops on purpose**.
-3. `Runtime → Restart session`. This is needed because the install swaps the numpy version. `pandas-ta` needs numpy below 2.3.
-4. `Runtime → Run all` again. When asked, upload `data/btc_daily.csv` from this repo.
+Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub). Then:
 
-Don't re-download the data: every run must use the same `data/btc_daily.csv` (see [docs/decisions.md](docs/decisions.md)).
+**`model_A_vs_B.ipynb` and `experiments_atr_xgboost_indicators.ipynb`:**
+1. `Runtime → Run all`. The **first time** in a session, the install cell installs the libraries and then **stops on purpose**.
+2. `Runtime → Restart session`. This is needed because the install swaps the numpy version: `pandas-ta` needs numpy below 2.3.
+3. `Runtime → Run all` again. When asked, upload `data/btc_daily.csv` from this repo.
+
+**`ml_testing.ipynb`:** nothing to install. `Runtime → Run all`, and upload `results/predictions_A.csv` and `results/predictions_B.csv` when asked.
+
+**`00_get_data.ipynb`:** don't re-run it. It has already downloaded the data, and every run must use the same `data/btc_daily.csv` (see [docs/decisions.md](docs/decisions.md)).
 
 ## Ground rules (short version)
 

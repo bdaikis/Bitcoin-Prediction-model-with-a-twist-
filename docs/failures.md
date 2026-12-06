@@ -45,15 +45,15 @@ Finding problems is part of doing science; several of these make good Q&A answer
 ### 3 Dec: tuning on the test period would have been data snooping
 - **What happened:** 20 ATR settings were tried. On the test period, 7 of them beat 90% of random traders, and the best beat 99%. But the training-period ranking and the test-period ranking disagreed: rank agreement −0.27. Dr. Raif's setting was 1st on the practice exams and 18th on the test.
 - **What we did instead:** chose the setting on three "practice exams" inside the training period, and used the test period only to report.
-- **Lesson:** this is the **look-elsewhere effect**. Look in enough places and something looks significant by chance. It's why particle physics asks for 5σ before claiming a discovery. Never pick the best of many versions on the test period.
+- **Lesson:** this is the **look-elsewhere effect**. Look in enough places and something looks significant by chance. It's one reason particle physics asks for 5σ before claiming a discovery. Never pick the best of many versions on the test period.
 
 ### 3 Dec: a statistical drift check missed the dollar columns
-- **What happened:** the first attempt at spotting drifting columns used the training period alone, and it hardly flagged the dollar-unit columns. Bitcoin already rose from about $5k to $73k inside the training period, so drift looked "normal" there.
+- **What happened:** while building the experiments notebook, the first attempt at spotting drifting columns used the training period alone, and it hardly flagged the dollar-unit columns. (That first check wasn't kept in the notebook.) Bitcoin already rose from about $5k to $73k inside the training period, so drift looked "normal" there.
 - **Fix:** a **dimensional-analysis test**. Recompute every indicator with all prices doubled and volume tripled. A column that changes has units; one that doesn't is dimensionless. On the test period, columns with units were outside their training range on a median 75% of days; dimensionless ones on only 2%.
 - **Lesson:** a physics idea (units) gave a cleaner test than a statistical rule. But dimensionless doesn't guarantee steady: `NVI_1` is a ratio that still builds up over time like a price.
 
 ### 30 Nov: dollar-unit inputs drift between training and test
-- **What happened:** Velocity, Acceleration and the three MACD columns are in dollars. In the test period, their typical size is about 2.5 times the training period's, and 15–18% of test days fall outside the training data's middle 95% (5% would be normal). RSI (3%) and Spring_Stretch (1%) are unit-free and don't drift.
+- **What happened:** Velocity, Acceleration and MACD are in dollars. In a trial run on 30 Nov, their typical size in the test period was about 2.5 times the training period's, and 15–18% of test days fell outside the training data's middle 95% (5% would be normal). RSI (3%) and Spring_Stretch (1%) are unit-free and don't drift.
 - **Status:** a limitation to state on the slides. Model A can't change before 8 Dec.
 - **Suggested fix after the pitch:** percentage versions (velocity as % change, MACD divided by price). See [decisions.md](decisions.md).
 

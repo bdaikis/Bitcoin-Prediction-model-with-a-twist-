@@ -6,15 +6,15 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | --- | --- | --- |
 | **Ablation study** | Remove one part of a model and see how much worse it gets. The drop shows what that part was worth. | Model B is Model A with the physics inputs removed. |
 | **Acceleration** | Change in velocity over time. Here: today's Velocity minus the Velocity 4 days ago. | A physics input in Model A. In dollars. |
-| **ATR (Average True Range)** | The average size of a day's price range over the last N days (here 14), counting overnight gaps. It measures how much the price usually moves. | Sets the label's threshold: 1.5 × ATR(14). |
+| **ATR (Average True Range)** | The average size of a day's price range over the last N days (here 14), including any jump from the previous day's close. It measures how much the price usually moves. | Sets the label's threshold: 1.5 × ATR(14). |
 | **Backtest** | Replay the past as if you had followed the model's signals, and see how much money you'd have made. | ML testing task 2: $1 from 6 Aug 2024 to 26 Aug 2026. |
 | **Base rate** | How often something happens anyway. A model must beat it to be useful. | 14% of test days are buy days, so buy precision has to beat 14%. |
 | **Buy-and-hold** | Buy on the first day and never sell. The simplest strategy, and the usual benchmark. | The backtest compares A and B against it: $1 became $1.41. |
-| **Class weight (balanced)** | Make mistakes on rare labels count more during training, so the model doesn't just predict the common label. | Without it, a model could say "hold" (72% of days) all the time. |
+| **Class weight (balanced)** | Make mistakes on rare labels count more during training, so the model doesn't just predict the common label. | Without it, a model could say "hold" (69% of training days) all the time. |
 | **Cross-check** | A number worked out a second time, by someone else, to see if both agree. | In [results.md](results.md), the model team's numbers to compare with the testing teams' official ones. |
 | **Data snooping** | Trying many versions on the test data and keeping the best. The winner is partly luck, so its score is too optimistic. | Why ATR settings were chosen on practice exams, not the test period. |
-| **Dimensionless** | Having no units: a ratio or a percentage. It means the same at any price level. | RSI and Spring_Stretch are dimensionless; Velocity, Acceleration and MACD are in dollars and drift. |
 | **Dimensional analysis** | Checking the units of a quantity. Here: double every price and see if the column changes. If it does, it has units. | Used to sort the pandas-ta indicators. |
+| **Dimensionless** | Having no units: a ratio or a percentage. It means the same at any price level. | RSI and Spring_Stretch are dimensionless; Velocity, Acceleration and MACD are in dollars and drift. |
 | **Exploratory** | Results from trying ideas, not from the agreed plan. Useful as leads, not as findings. | The experiments notebook. |
 | **Fat tails** | Big moves happen more often than a bell curve (Gaussian) predicts. | 5-day moves bigger than 3 × ATR happen on 10.9% of days, against 4.9% for a bell curve. |
 | **Feature (input)** | A number the model looks at to make its prediction. | A has 7, B has 4 (see [method.md](method.md)). |
@@ -30,12 +30,12 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **pandas-ta** | A Python library of technical-analysis indicators. | Calculates RSI, MACD, SMA and ATR; needs numpy below 2.3. |
 | **Practice exams** | Date-ordered train/test splits *inside* the training period, used to choose between versions without touching the real test period. | The experiments notebook (`TimeSeriesSplit`, 3 splits). |
 | **Precision** | When the model says buy, how often it's right. | ML testing task 1. Compare with the 14% base rate. |
-| **Random Forest** | Many decision trees, each trained on a random sample of the data, voting together. | The classifier in Models A and B. |
+| **Random Forest** | Many decision trees, each trained on a random sample of the data, combining their answers. | The classifier in Models A and B. |
 | **Random trader** | A fake strategy that makes the same number of buys, holds and sells as the model, at random times. | Hypothesis testing: "Model A beat X% of random traders". |
 | **Random walk** | A path where each step is random and independent of the last. It spreads out as √t, like diffusion. | 1.5 × ATR ≈ one standard deviation of a 5-day random walk. |
 | **Recall** | Of all the real buy days, how many the model caught. | ML testing task 1. |
 | **RSI (Relative Strength Index)** | A 0–100 score comparing recent gains with recent losses. High means it's been rising hard. | Input in both models. Dimensionless. |
-| **Seed** | A starting number for the random number generator, so "random" results repeat exactly. | 42 everywhere. |
+| **Seed** | A starting number for the random number generator, so "random" results repeat exactly. | 42 in all our notebooks. |
 | **SMA (Simple Moving Average)** | The average closing price over the last N days. | SMA_25 is the "equilibrium" for Spring_Stretch. |
 | **Spring stretch** | (Close − SMA_25) ÷ SMA_25: how far the price is from its 25-day average, as a fraction. | A physics input in Model A. |
 | **Swing point** | A moment just before the price makes a big move up or down. | What the models try to predict. Defined by the label rule. |

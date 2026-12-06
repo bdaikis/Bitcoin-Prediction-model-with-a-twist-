@@ -52,7 +52,7 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 - **1 Dec:** built Model B through one shared recipe, so the only difference from A is the inputs. Model A was reproduced on 751 of 751 test days.
 - **1 Dec:** decided not to build "Model C" (a noise control) for now.
 - **2 Dec:** set the testing scope for before 8 Dec: two tasks per testing team; a sell signal means cash; no fee.
-- **3 Dec:** shared A and B with Dr. Raif; his three suggestions were explored the same day (exploratory notebook).
+- **3 Dec:** explored Dr. Raif's three suggestions, made after he saw A and B (exploratory notebook).
 - **4 Dec:** answered the documentation team's nine slide questions (`docs/SIX1022_Slide_Facts.docx`).
 - **Still to decide:** whether to use one backup Q&A slide on Dr. Raif's suggestions, and what reply to send him. A draft reply is in Step 21 of the experiments notebook.
 
@@ -79,14 +79,14 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 1. Shuffle Model A's signals 2,000 times (seed 42) and backtest each "random trader". Plot a histogram with Model A marked, giving "Model A beat X% of random traders".
 2. The same for Model B.
 
-**Due:** 5 Dec. **Warm-up:** the Bitcoin random-walk exercise at the end of `notebooks/probability_stat_data_plot_montecarlo.ipynb`.
+**Due:** 5 Dec. Background reading on Monte Carlo: `notebooks/probability_stat_data_plot_montecarlo.ipynb` (Dr. Raif's course notebook).
 
 - **Nadira (Nur Nadira Mayani), co-leader:** *to fill in* (testing work and co-leader duties).
 - **Anis (Anis Azreen):** *to fill in.*
 
 ## Documentation: Putri, Faris
 
-**Delivers:** the decision log, the limitations list, and 7 slides, with a part for each member to present. **Due:** slides 6 Dec, rehearsal 7 Dec.
+**Delivers:** the decision log, the limitations list, and 7 slides, with a part for each member to present. **Due:** slides 6 Dec, rehearsal 7 Dec (dates from the Task Briefs).
 
 - **By 4 Dec:** asked nine slide questions. Bhanu answered them on 4 Dec (`docs/SIX1022_Slide_Facts.docx`).
 - **Putri (Putri Nurfarahanim Nabila):** *to fill in.*

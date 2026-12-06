@@ -45,7 +45,7 @@ The testing teams add their numbers here and commit their charts to `results/`.
 
 ## Cross-check numbers (not official)
 
-The model team worked these out in `notebooks/experiments_atr_xgboost_indicators.ipynb`, using the same rules as the testing teams:
+The model team worked these out with the same rules as the testing teams. The money, random-trader and precision figures come from `notebooks/experiments_atr_xgboost_indicators.ipynb`, the agreement rate from Step 8 of `model_A_vs_B.ipynb`, and recall straight from the prediction files. The rules:
 - buy = own Bitcoin; sell or hold = cash; act the next day; no fee;
 - 2,000 shuffled-signal random traders, seed 42. "Beat" means ending with strictly more money.
 
@@ -57,6 +57,8 @@ The model team worked these out in `notebooks/experiments_atr_xgboost_indicators
 | % of random traders beaten | 65% | 58% | n/a |
 | Buy signals (precision) | 70 (14.3%) | 81 (12.3%) | n/a |
 | Sell signals (precision) | 400 (14.2%) | 359 (12.5%) | n/a |
+| Buy recall | 10 of 105 (9.5%) | 10 of 105 (9.5%) | n/a |
+| Sell recall | 57 of 105 (54.3%) | 45 of 105 (42.9%) | n/a |
 | Base rate, buy and sell | 14.0% | 14.0% | n/a |
 
 Models A and B give the same signal on 83.8% of test days.
@@ -65,15 +67,17 @@ Models A and B give the same signal on 83.8% of test days.
 - **No sign of skill beyond chance yet, for either model.** The Task Briefs set the bar at beating 95% of random traders. 65% and 58% sit in the middle, which the briefs call "probably luck".
 - **The signals are right about as often as guessing.** Buy and sell precision is 12–14%, and the base rate is 14%.
 - **Neither model beat buy-and-hold** on this test period ($1.10 and $1.08 against $1.41). Model A said buy on only 70 of 751 days, so it sat in cash most of the time while Bitcoin rose.
-- **A is slightly ahead of B on every measure, but the gap is small.** Whether it beats chance is a test the group moved to after the pitch.
+- **A is ahead of B or level on every measure in this table.** Buy recall is tied at 9.5%. Whether A's lead is more than luck is a test the group moved to after the pitch.
 
 These are learning models. A clear, honest "not yet" is a valid result for the pitch. It also gives the after-pitch work a clear target (see [failures.md](failures.md) and the Open section of [decisions.md](decisions.md)).
 
 ## A physics result about the label (exploratory, but robust)
 
 The label calls a day a swing when the price 5 days later moves more than **1.5 × ATR(14)**. Dr. Raif chose 1.5; the experiments give it a physical meaning:
-- **1.5 × ATR(14) is about one standard deviation (0.98σ) of a 5-day random walk.** A random walk spreads out as √t, so a typical 5-day move is √5 ≈ 2.2 times a typical daily move σ. In the training period, ATR(14) is typically about 1.46σ. That makes 1.5 × ATR about 2.2σ: one 5-day standard deviation.
-- **A Gaussian random walk would put 32.6% of days beyond ±1σ. Bitcoin's training days: 31.5%.**
+- **1.5 × ATR(14) is about one standard deviation of a 5-day random walk** (0.98 of one, to be exact).
+  - A random walk spreads out as √t, so a typical 5-day move is √5 ≈ 2.2 times a typical daily move σ.
+  - In the training period, ATR(14) is typically about 1.46σ, so 1.5 × ATR ≈ 2.2σ: almost exactly one 5-day standard deviation.
+- **A Gaussian random walk would put 32.6% of days beyond this threshold. Bitcoin's training days: 31.5%.**
 - **For thresholds above about 2 × ATR, Bitcoin has more big moves than a bell curve allows.** At 3 × ATR: 10.9% of days, against 4.9% predicted. These are the **fat tails** that financial markets are known for.
 
 Chart: `results/experiments/atr_threshold_random_walk.png`. This could be a slide: *a swing is a 5-day move bigger than one standard deviation of a random walk.*
@@ -98,11 +102,12 @@ From `notebooks/experiments_atr_xgboost_indicators.ipynb`, run on 3 Dec. Version
 **What it shows:**
 1. **Choosing fairly picks Model A unchanged.** It has the best practice score.
 2. **ATR tuning:** 20 settings were tried (ATR length 7–28 days, multiplier 0.5–2.5). The practice exams picked Dr. Raif's own 1.5 × ATR(14). The multiplier does almost all the work; the length hardly matters. Details: `results/experiments/atr_tuning.csv`.
-3. **XGBoost** needs two fixes to run on our labels. After them, it was behind the Random Forest on the practice exams with both input sets.
+   - **Check the slides:** Slide Facts Q5 (4 Dec) says "I did not tune it yet, trying other ATR values is future work." That's true of Model A, which keeps Dr. Raif's value. If asked in Q&A, it's also accurate to say: "we tried 20 settings on the training period, and his 1.5 × ATR(14) came first". Bhanu to decide which answer to give.
+3. **XGBoost** needs one fix to run on our labels (classes numbered 0/1/2), and a second (balancing weights) for a fair comparison. After both, it was behind the Random Forest on the practice exams with both input sets.
 4. **"All the indicators"** gives 270 columns, and **13 of them secretly use future prices** (see [failures.md](failures.md)). Of the safe ones, about half are in dollar or volume units and drift out of range in the test period. The Random Forest with all of them never says buy.
 5. **Leads, not results:** "Random Forest, A + dimensionless indicators" ($1.75, 98%) and "XGBoost, A + all" ($1.24, 95%) beat Model A on the test period. But they scored lower on the practice exams, and many versions were tried, so one or two scoring high by luck is expected. Confirming them needs data nobody has looked at (an open suggestion in [decisions.md](decisions.md)).
 
-Agreed use: the reply to Dr. Raif, and at most one backup slide for Q&A. They are not for the main talk (Bhanu's 2 Dec scope).
+Suggested use (Bhanu to decide): the reply to Dr. Raif, and at most one backup slide for Q&A. Not for the main talk, under Bhanu's 2 Dec scope.
 
 ## Limitations to state
 
@@ -112,7 +117,7 @@ These are draft points for the documentation team's limitations list. The reason
 - **One test period** (6 Aug 2024 to 26 Aug 2026) with few signals: Model A said buy on 70 days. A few good or bad weeks move the scores a lot.
 - **No trading fees or slippage.** Real profits would be a little lower.
 - **A sell signal means cash, not a short sale.** Shorting is a next step.
-- **Some physics inputs are in dollars.** Velocity, acceleration and MACD are dollar amounts, and test-period prices ($54k–$125k) are far above most training prices ($5k–$73k). A Random Forest can't extrapolate beyond the values it trained on. Only RSI and spring stretch are unit-free.
+- **Some inputs are in dollars.** Velocity, acceleration and MACD are dollar amounts, and test-period prices ($54k–$125k) are far above most training prices ($5k–$73k). A Random Forest can't extrapolate beyond the values it trained on. Only RSI and spring stretch are unit-free.
 - **Price source:** Yahoo's BTC-USD is an average across many exchanges (from CoinMarketCap), not one exchange's tradeable price.
 - **The 5-day label overlaps the train/test boundary slightly** (a small effect over about 2,500 days).
 - **Event and news data aren't in the models yet.** They are the abstract's stated novelty and come after the pitch.

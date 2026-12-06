@@ -2,7 +2,7 @@
 
 Models A and B are Random Forest classifiers. Each looks at today's indicators and predicts whether Bitcoin will make a big move up, a big move down, or neither over the next 5 days. Model A also gets three physics inputs; Model B doesn't. Comparing them shows whether the physics helps. *Last updated: 6 Dec 2026.*
 
-The code is in `notebooks/model_A_vs_B.ipynb`. The exact settings of the official run are in `results/run_notes.txt`. Words in **bold** are defined in [glossary.md](glossary.md).
+The code is in `notebooks/model_A_vs_B.ipynb`. The exact settings of the official run are in `results/run_notes.txt`. Terms are defined in [glossary.md](glossary.md).
 
 ## The pipeline at a glance
 
@@ -25,7 +25,7 @@ flowchart LR
 - **What:** Bitcoin in US dollars (`BTC-USD`), one row per day, with Open, High, Low, Close and Volume.
 - **Where from:** Yahoo Finance, through the `yfinance` library. Yahoo takes Bitcoin's price from CoinMarketCap, an average across many exchanges.
 - **Dates:** 1 Sep 2019 to 31 Aug 2026. That's 2,557 days, none missing. These are Dr. Raif's dates.
-- **Downloaded once,** on 30 Nov by `notebooks/00_get_data.ipynb`, and saved as `data/btc_daily.csv`. Every notebook loads this file, so every run uses identical numbers. **Nobody re-downloads.**
+- **Downloaded once,** on 30 Nov by `notebooks/00_get_data.ipynb`, and saved as `data/btc_daily.csv`. Every model notebook loads this file, so every run uses identical numbers. **Nobody re-downloads.**
 
 ## 2. The inputs (features)
 
@@ -42,7 +42,7 @@ flowchart LR
 **Calculated but not inputs:**
 - `SMA_25` feeds the spring stretch.
 - `ATRr_14` (the 14-day Average True Range) feeds the label.
-- `SMA_50` and `ATRr_20` are calculated by Dr. Raif's code but not used.
+- `SMA_50` and `ATRr_20` are calculated by Dr. Raif's code but aren't inputs. `SMA_50` still matters: the notebook drops every row with a blank in any column, so its 50-day warm-up sets the first usable day (20 Oct 2019).
 
 **In physics terms:** with Δt = 4 days, Velocity is a discrete first difference and Acceleration a discrete second difference:
 
@@ -70,7 +70,7 @@ For each day, look at the close **5 days later** and compare it with today's clo
 
 ## 4. Training and test periods
 
-- After dropping the early days (while the indicators warm up) and the last 5 days (which have no 5-day-ahead price), **2,503 days** remain.
+- After dropping the early days (while the indicators warm up, `SMA_50` being the slowest) and the last 5 days (which have no 5-day-ahead price), **2,503 days** remain.
 - **Training:** the first 70%, from 20 Oct 2019 to 5 Aug 2024 (1,752 days).
 - **Test:** the last 30%, from 6 Aug 2024 to 26 Aug 2026 (751 days). The models never see these days while learning.
 - **Split by date, never shuffled.** Shuffling would let the model learn from days *after* the ones it's tested on, which is impossible in real trading.
@@ -83,12 +83,12 @@ Both models use the same settings, from Dr. Raif's notebook:
 RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42, class_weight='balanced')
 ```
 
-- **Random Forest:** 100 decision trees, each a flowchart of yes/no questions about the inputs ("Is RSI above 68?"). Each tree learns from a random sample of the training days and considers a random few inputs at each question. The forest then takes a vote.
+- **Random Forest:** 100 decision trees, each a flowchart of yes/no questions about the inputs ("Is RSI above 68?"). Each tree learns from a random sample of the training days and considers a random few inputs at each question. The forest then combines the trees' answers (it averages their probabilities for each label) and picks the most likely label.
 - **`max_depth=5`:** each tree asks at most 5 questions in a row, which limits how much it can memorise.
 - **`random_state=42`:** fixes the randomness, so every run gives identical results.
-- **`class_weight='balanced'`:** "hold" is 72% of days. Without balancing, the model could say "hold" every day and look 72% accurate. Balancing makes mistakes on the rarer buy and sell days count for more.
+- **`class_weight='balanced'`:** "hold" is 68.5% of training days (72% of test days). Without balancing, the model could say "hold" every day and look about 70% accurate. Balancing makes mistakes on the rarer buy and sell days count for more.
 
-**Model B is an ablation:** the same model with one part removed (the three physics inputs). Everything else is identical, so any difference in results comes from the physics inputs. The notebook proves this: it runs both models through one shared function, and that function reproduces Model A's predictions on 751 of 751 test days.
+**Model B is an ablation:** the same model with one part removed (the three physics inputs). Everything else is identical, so a difference in results is caused by removing the physics inputs. Whether a small difference is more than luck needs a test (moved to after the pitch). The notebook proves this: it runs both models through one shared function, and that function reproduces Model A's predictions on 751 of 751 test days.
 
 ## 6. How the predictions are judged
 
