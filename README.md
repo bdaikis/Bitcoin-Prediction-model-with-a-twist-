@@ -1,0 +1,96 @@
+# SIX1022: Predicting Bitcoin swing points with physics-informed machine learning
+
+A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Raif Rafideen Norisam.
+
+**Full title:** *Predicting Market Microstructure Reversals: A Physics-Informed Machine Learning Approach to Bitcoin Price Swing Points.*
+
+**The question:** does a Bitcoin model that "sees" physics features predict big price moves better than the same model without them? The physics features are price velocity, acceleration and a Hooke's-law "spring stretch". We answer it by comparing two models:
+
+- **Model A:** Dr. Raif's starter model, run on Bitcoin, with the physics features.
+- **Model B:** the same model with the three physics features removed.
+
+**Next deadline:** group presentation on **8 Dec 2026** (rehearsal 7 Dec).
+
+## Where things stand (6 Dec 2026)
+
+- **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec).
+- **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
+- **Not in the repo yet:** the ML testing and hypothesis testing results (due 5 Dec) and the slides (due 6 Dec).
+
+Details are in [docs/progress.md](docs/progress.md).
+
+## Start here
+
+| If you want to... | Read |
+| --- | --- |
+| Understand the project in 5 minutes | This page, then [docs/method.md](docs/method.md) |
+| Know who does what and how far each person has got | [docs/people.md](docs/people.md) |
+| See what has happened so far and what's next | [docs/progress.md](docs/progress.md) |
+| Find a number for the slides, and how much it can be trusted | [docs/results.md](docs/results.md) |
+| Avoid repeating a mistake | [docs/failures.md](docs/failures.md) |
+| Look up a word (ATR, precision, look-ahead...) | [docs/glossary.md](docs/glossary.md) |
+| Know why something was decided, or suggest a change | [docs/decisions.md](docs/decisions.md) |
+| Check what the group promised in the abstract | [docs/abstract.md](docs/abstract.md) |
+| Work on this repo as an AI agent | [CLAUDE.md](CLAUDE.md) first, then [docs/decisions.md](docs/decisions.md) |
+
+Each team's step-by-step brief lives in the shared [SIX1022 Team Task Briefs](https://claude.ai/artifact/VXL6txFGEg1Ei3RhEc93SZ) doc, not in this repo.
+
+## Documentation map
+
+| File | What it holds | Updated by (suggested) |
+| --- | --- | --- |
+| [docs/abstract.md](docs/abstract.md) | The submitted abstract, full names, and the four commitments | Nobody: it's the submitted record |
+| [docs/decisions.md](docs/decisions.md) | Every decision with its date, plus open suggestions | Whoever makes or proposes a decision |
+| [docs/people.md](docs/people.md) | Members, roles, and each person's contributions | Each member, for their own entry |
+| [docs/progress.md](docs/progress.md) | Deliverable status and a dated log | Documentation team (Putri, Faris) |
+| [docs/results.md](docs/results.md) | Every result, labelled official, cross-check or exploratory | The team that produced the number |
+| [docs/failures.md](docs/failures.md) | Bugs, traps and lessons | Whoever finds the problem |
+| [docs/method.md](docs/method.md) | How the data, features, label, models and tests work | Model building team |
+| [docs/glossary.md](docs/glossary.md) | Plain-language definitions | Anyone |
+| [docs/SIX1022_Slide_Facts.docx](docs/SIX1022_Slide_Facts.docx) | Bhanu's answers to the documentation team's slide questions (4 Dec) | Bhanu |
+
+## What's in the repo
+
+```
+data/
+  btc_daily.csv              The one Bitcoin data file every notebook loads (downloaded once, 30 Nov)
+  btc_daily_notes.txt        Where and when it was downloaded, rows, date range
+notebooks/
+  00_get_data.ipynb          Downloads the data and checks it (already run; don't re-run)
+  model_A_vs_B.ipynb         Builds Model A (Part 1) and Model B (Part 2): the official models
+  ml_testing.ipynb           Starter notebook for the ML testing team (saved without outputs)
+  experiments_atr_xgboost_indicators.ipynb
+                             Exploratory: Dr. Raif's ATR / XGBoost / all-indicators suggestions
+  SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
+                             Dr. Raif's starter notebook (comments fixed, code unchanged)
+  probability_stat_data_plot_montecarlo.ipynb
+                             Dr. Raif's course notebook on statistics and Monte Carlo (reading only)
+results/
+  predictions_A.csv          Model A's test-period predictions (hand-off to the testing teams)
+  predictions_B.csv          Model B's test-period predictions
+  feature_importance_A.png   Which inputs Model A relied on
+  feature_importance_B.png   Which inputs Model B relied on
+  run_notes.txt              Exact settings, dates, data fingerprint and library versions for A and B
+  experiments/               Outputs of the exploratory notebook (not official results)
+docs/                        Project documentation (see the map above)
+CLAUDE.md                    Instructions for AI agents working on this repo
+```
+
+## How to run a notebook (Google Colab)
+
+1. Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub).
+2. `Runtime → Run all`. The **first time** in a session, the install cell installs the libraries and then **stops on purpose**.
+3. `Runtime → Restart session`. This is needed because the install swaps the numpy version. `pandas-ta` needs numpy below 2.3.
+4. `Runtime → Run all` again. When asked, upload `data/btc_daily.csv` from this repo.
+
+Don't re-download the data: every run must use the same `data/btc_daily.csv` (see [docs/decisions.md](docs/decisions.md)).
+
+## Ground rules (short version)
+
+- **Before 8 Dec, Model A is Dr. Raif's model with only the ticker changed to BTC-USD.** No changes to its features, windows, label, settings or split.
+- **No look-ahead.** The label may use future prices; the inputs never may. Split by date; never shuffle.
+- **Same data for every run:** `data/btc_daily.csv`.
+- **Event and news data come after the pitch**, even though they are the group's stated novelty.
+- **New ideas are suggestions** until the group agrees: add them to "Open" in [docs/decisions.md](docs/decisions.md).
+
+The full rules are in [CLAUDE.md](CLAUDE.md).

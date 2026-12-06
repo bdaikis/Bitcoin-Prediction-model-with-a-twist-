@@ -1,0 +1,153 @@
+# How the models work
+
+Models A and B are Random Forest classifiers. Each looks at today's indicators and predicts whether Bitcoin will make a big move up, a big move down, or neither over the next 5 days. Model A also gets three physics inputs; Model B doesn't. Comparing them shows whether the physics helps. *Last updated: 6 Dec 2026.*
+
+The code is in `notebooks/model_A_vs_B.ipynb`. The exact settings of the official run are in `results/run_notes.txt`. Words in **bold** are defined in [glossary.md](glossary.md).
+
+## The pipeline at a glance
+
+```mermaid
+flowchart LR
+    D["data/btc_daily.csv<br/>2,557 days of BTC-USD"] --> F["Inputs<br/>RSI, MACD, physics"]
+    D --> L["Label<br/>big move in 5 days?"]
+    F --> S["Split by date<br/>first 70% train, last 30% test"]
+    L --> S
+    S --> M["Random Forest<br/>A: 7 inputs · B: 4 inputs"]
+    M --> P["predictions_A.csv<br/>predictions_B.csv"]
+    P --> T1["ML testing<br/>precision, recall, backtest"]
+    P --> T2["Hypothesis testing<br/>random traders"]
+    T1 --> R["Slides"]
+    T2 --> R
+```
+
+## 1. Data
+
+- **What:** Bitcoin in US dollars (`BTC-USD`), one row per day, with Open, High, Low, Close and Volume.
+- **Where from:** Yahoo Finance, through the `yfinance` library. Yahoo takes Bitcoin's price from CoinMarketCap, an average across many exchanges.
+- **Dates:** 1 Sep 2019 to 31 Aug 2026. That's 2,557 days, none missing. These are Dr. Raif's dates.
+- **Downloaded once,** on 30 Nov by `notebooks/00_get_data.ipynb`, and saved as `data/btc_daily.csv`. Every notebook loads this file, so every run uses identical numbers. **Nobody re-downloads.**
+
+## 2. The inputs (features)
+
+| Input | How it's calculated | Units | What it measures | Model A | Model B |
+| --- | --- | --- | --- | --- | --- |
+| `RSI_14` | Relative Strength Index over 14 days | none (0–100) | Momentum: recent gains against recent losses. Above 70 is called "overbought", below 30 "oversold" | Yes | Yes |
+| `MACD_12_26_9` | 12-day average of the price minus 26-day average (exponential averages) | $ | Trend: a fast average against a slow one | Yes | Yes |
+| `MACDs_12_26_9` | 9-day average of the MACD (the "signal line") | $ | A smoothed MACD | Yes | Yes |
+| `MACDh_12_26_9` | MACD minus its signal line (the "histogram") | $ | Whether the trend is speeding up or slowing down | Yes | Yes |
+| `Velocity` | `Close.diff(4)`: today's close minus the close 4 days ago | $ per 4 days | **Physics:** first derivative of price, v ≈ Δx/Δt | Yes | No |
+| `Acceleration` | `Velocity.diff(4)`: today's velocity minus velocity 4 days ago | $ per (4 days)² | **Physics:** second derivative, a ≈ Δv/Δt | Yes | No |
+| `Spring_Stretch` | `(Close − SMA_25) / SMA_25`: how far the price is from its 25-day average, as a fraction | none | **Physics:** Hooke's law displacement x from equilibrium. A spring pulls back with F = −kx; the idea is that prices stretched far from their average tend to snap back | Yes | No |
+
+**Calculated but not inputs:**
+- `SMA_25` feeds the spring stretch.
+- `ATRr_14` (the 14-day Average True Range) feeds the label.
+- `SMA_50` and `ATRr_20` are calculated by Dr. Raif's code but not used.
+
+**In physics terms:** with Δt = 4 days, Velocity is a discrete first difference and Acceleration a discrete second difference:
+
+```math
+v_t = x_t - x_{t-4}, \qquad a_t = v_t - v_{t-4} = x_t - 2x_{t-4} + x_{t-8}
+```
+
+Here x is the closing price and t counts days.
+
+**Units matter.** Velocity, Acceleration and MACD are in dollars, so a $500 move means something very different at $5,000 and at $100,000. Only RSI and Spring_Stretch are unit-free. This is a stated limitation (see [failures.md](failures.md)).
+
+## 3. The label: what counts as a swing point
+
+For each day, look at the close **5 days later** and compare it with today's close, plus or minus 1.5 × ATR(14):
+
+| Label | Rule | Meaning |
+| --- | --- | --- |
+| **+1, strong buy** | Close in 5 days > today's Close + 1.5 × ATR(14) | A big rise is coming |
+| **−1, strong sell** | Close in 5 days < today's Close − 1.5 × ATR(14) | A big fall is coming |
+| **0, hold** | Anything in between | No big move: noise |
+
+- **The label uses future prices on purpose.** It's the answer the model is trying to predict. The inputs must never use future prices.
+- **Why 1.5 × ATR:** it was Dr. Raif's choice. The experiments show it is about one standard deviation of a 5-day random walk, and that tuning doesn't find a clearly better value (see [results.md](results.md)).
+- **How often each label happens:** in the test period, 14% sell, 72% hold, 14% buy. These **base rates** are what any score must beat.
+
+## 4. Training and test periods
+
+- After dropping the early days (while the indicators warm up) and the last 5 days (which have no 5-day-ahead price), **2,503 days** remain.
+- **Training:** the first 70%, from 20 Oct 2019 to 5 Aug 2024 (1,752 days).
+- **Test:** the last 30%, from 6 Aug 2024 to 26 Aug 2026 (751 days). The models never see these days while learning.
+- **Split by date, never shuffled.** Shuffling would let the model learn from days *after* the ones it's tested on, which is impossible in real trading.
+
+## 5. The classifier
+
+Both models use the same settings, from Dr. Raif's notebook:
+
+```python
+RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42, class_weight='balanced')
+```
+
+- **Random Forest:** 100 decision trees, each a flowchart of yes/no questions about the inputs ("Is RSI above 68?"). Each tree learns from a random sample of the training days and considers a random few inputs at each question. The forest then takes a vote.
+- **`max_depth=5`:** each tree asks at most 5 questions in a row, which limits how much it can memorise.
+- **`random_state=42`:** fixes the randomness, so every run gives identical results.
+- **`class_weight='balanced'`:** "hold" is 72% of days. Without balancing, the model could say "hold" every day and look 72% accurate. Balancing makes mistakes on the rarer buy and sell days count for more.
+
+**Model B is an ablation:** the same model with one part removed (the three physics inputs). Everything else is identical, so any difference in results comes from the physics inputs. The notebook proves this: it runs both models through one shared function, and that function reproduces Model A's predictions on 751 of 751 test days.
+
+## 6. How the predictions are judged
+
+The two testing teams judge the models (see [people.md](people.md)). The rules below were set on 2 Dec ([decisions.md](decisions.md)).
+
+**Precision and recall** (ML testing), for buy and for sell separately:
+- **Precision:** when the model says buy, how often was it really a buy day? Compare it with the base rate (14%). That's what you'd get by guessing.
+- **Recall:** of all the real buy days, how many did the model catch?
+
+**Backtest** (ML testing): start with $1 on 6 Aug 2024.
+- A **buy** signal means own Bitcoin the next day. **Hold** or **sell** means sit in cash. No short selling, no fees.
+- Compare the final value with **buy-and-hold**: buy on day one and never sell.
+
+**Random-trader test** (hypothesis testing): could the result be luck?
+- Shuffle the model's signals randomly across the test days 2,000 times (seed 42). Each shuffle is a "random trader" who makes the same number of buys, holds and sells, at random times.
+- Backtest every random trader the same way. The score is the % of random traders the real model beats (ends with strictly more money).
+- The Task Briefs' bar: **95% or more suggests real skill; the middle of the pack suggests luck.**
+
+**Not used:**
+- Dr. Raif's built-in backtest treats a sell as a short sale, which goes against the group's cash rule.
+- His cell 6 t-test doesn't test luck (see [failures.md](failures.md)).
+
+## 7. Checks that protect the results
+
+Before trusting Model A, the notebook runs four checks. Each prints OK or PROBLEM.
+1. **No look-ahead:** every input is rebuilt with all data after the training period deleted. An input that only uses the past comes out identical. One that peeks at the future would change.
+2. **Split by date:** every training day comes before every test day.
+3. **Label counts:** the base rates above.
+4. **No blanks** reach the model.
+
+For Model B, four fairness checks:
+- same days, inputs and labels as Dr. Raif's cell;
+- the shared function reproduces Model A exactly;
+- B is exactly A minus the three physics inputs;
+- the same test days and labels.
+
+All checks passed on 30 Nov and 1 Dec.
+
+## 8. The hand-off files
+
+`results/predictions_A.csv` and `results/predictions_B.csv` hold one row per test day (751 rows):
+
+| Column | Meaning |
+| --- | --- |
+| `date` | The trading day (6 Aug 2024 to 26 Aug 2026) |
+| `close_price` | Bitcoin's closing price that day, in US dollars |
+| `actual` | The true label: +1 buy, 0 hold, −1 sell (known only 5 days later) |
+| `predicted` | The model's signal: +1, 0 or −1 |
+
+## 9. Software versions (official run)
+
+Python 3.13.18, pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1, pandas-ta 0.4.71b0, xgboost 3.4.1 (imported, not used by A or B). The data was downloaded with yfinance 1.8.0. `pandas-ta` needs numpy below 2.3; that's why Colab must restart after the install cell.
+
+## 10. The exploratory notebook (Dr. Raif's suggestions)
+
+`notebooks/experiments_atr_xgboost_indicators.ipynb` is **not** part of Models A or B. It tests Dr. Raif's 3 Dec suggestions with extra safeguards:
+- **"Practice exams":** three date-ordered train/test splits *inside* the training period (`TimeSeriesSplit(n_splits=3, gap=5)`). Versions are chosen on these, and the real test period is only used to report. This avoids the look-elsewhere trap.
+- **XGBoost fixes:** labels shifted to 0/1/2, and balanced sample weights.
+- **A look-ahead check for every indicator** (the same idea as check 1 above).
+- **A units test:** prices ×2 and volume ×3. A column that changes has units.
+
+Results are in [results.md](results.md); what went wrong is in [failures.md](failures.md).

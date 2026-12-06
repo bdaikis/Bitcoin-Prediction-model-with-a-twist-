@@ -16,7 +16,25 @@ The group is still early in learning Python. Explain code step by step, keep it 
 - **Starter code:** Dr. Raif's notebook, `notebooks/SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb`. Only its comments and displayed text (print messages, chart labels) have been corrected; no calculation changed, and saved outputs are still from the original ETH run. The as-received version is commit `652239f`. Don't change its code — work in copies.
 - **Course reading:** `notebooks/probability_stat_data_plot_montecarlo.ipynb` — Dr. Raif's teaching notebook on descriptive stats, pandas, matplotlib, t/z/chi-square tests and Monte Carlo (incl. a random-walk price forecast and a BTC exercise). Reference material for the hypothesis-testing team, not project code.
 - PandaZenOS (the uni platform) is **not** required; any tool is fine.
-- Team planning lives in a shared doc the whole group edits: [SIX1022 Team Task Briefs](https://claude.ai/artifact/VXL6txFGEg1Ei3RhEc93SZ). Don't duplicate it here.
+- Task briefs (steps, "done when") live in a shared doc the whole group edits: [SIX1022 Team Task Briefs](https://claude.ai/artifact/VXL6txFGEg1Ei3RhEc93SZ). Don't copy them into the repo. Where the briefs and `docs/decisions.md` disagree (fees, number of random traders), decisions.md wins: Bhanu's 2 Dec scope came later.
+
+## Docs map (read before working)
+| File | Holds | Update it when |
+| --- | --- | --- |
+| `README.md` | Overview, repo layout, how to run | Files or folders are added, moved or removed |
+| `docs/decisions.md` | Decisions (dated) and open suggestions | Anything is decided or proposed |
+| `docs/people.md` | Members, roles, each person's contributions | Someone finishes or hands over work |
+| `docs/progress.md` | Deliverable status and a dated log (newest first) | Every session that changes the repo: add a log row |
+| `docs/results.md` | Every number, labelled official / fact / cross-check / exploratory / don't quote | A new number is produced |
+| `docs/failures.md` | Bugs, traps, lessons | Something goes wrong, even if it's fixed |
+| `docs/method.md` | Data, features, label, split, models, tests, checks | The method changes (after the pitch) |
+| `docs/glossary.md` | Plain-language terms | A new term appears |
+
+Rules for these docs:
+- **Never invent status.** If nobody has recorded whether something happened, write *to fill in* / *to confirm* and ask. Don't mark a testing team's work done unless its files are in the repo or a member says so.
+- **One home per fact.** Link rather than copy: decisions and their reasons go in decisions.md; dates and status in progress.md; numbers in results.md.
+- **Label every number** with its level in results.md. Don't promote an exploratory or cross-check number to official.
+- Keep the docs readable for Year 1 students: short sentences, plain words, units on every number.
 
 ## How the work is split (four tasks)
 | Task | Members | Delivers | Due |
