@@ -53,7 +53,6 @@ When a testing team finishes, commit the numbers and charts to `results/`, add t
 
 | Date | What happened | Where |
 | --- | --- | --- |
-| 6 Dec | Word copy of the method doc made, with the pipeline diagram. | `docs/SIX1022_Method.docx` |
 | 6 Dec | Repo documentation added: README, people, progress, results, failures, method, glossary. | `README.md`, `docs/` |
 | 4 Dec | Bhanu answered the documentation team's nine slide questions (horizon, data, split, settings, why 1.5 × ATR, metrics, baselines, fees, paper trading). | `docs/SIX1022_Slide_Facts.docx` |
 | 3 Dec | Dr. Raif's three suggestions explored. A fair choice (on the training period only) keeps Model A unchanged and keeps his 1.5 × ATR(14). 13 pandas-ta indicators found to use future prices. Exploratory, not official. | `notebooks/experiments_atr_xgboost_indicators.ipynb`, `results/experiments/` |
