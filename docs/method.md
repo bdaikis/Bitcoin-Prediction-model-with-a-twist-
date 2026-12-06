@@ -88,7 +88,7 @@ RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42, class_wei
 - **`random_state=42`:** fixes the randomness, so every run gives identical results.
 - **`class_weight='balanced'`:** "hold" is 68.5% of training days (72% of test days). Without balancing, the model could say "hold" every day and look about 70% accurate. Balancing makes mistakes on the rarer buy and sell days count for more.
 
-**Model B is an ablation:** the same model with one part removed (the three physics inputs). Everything else is identical, so a difference in results is caused by removing the physics inputs. Whether a small difference is more than luck needs a test (moved to after the pitch). The notebook proves this: it runs both models through one shared function, and that function reproduces Model A's predictions on 751 of 751 test days.
+**Model B is an ablation:** the same model with one part removed (the three physics inputs). Everything else is identical, so a difference in results is caused by removing the physics inputs. The notebook proves the two are set up identically: it runs both models through one shared function, and that function reproduces Model A's predictions on 751 of 751 test days. Whether a small difference is more than luck needs a test (moved to after the pitch).
 
 ## 6. How the predictions are judged
 

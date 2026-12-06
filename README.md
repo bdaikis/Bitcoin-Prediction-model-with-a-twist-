@@ -47,6 +47,7 @@ Each team's step-by-step brief lives in the shared [SIX1022 Team Task Briefs](ht
 | [docs/failures.md](docs/failures.md) | Bugs, traps and lessons | Whoever finds the problem |
 | [docs/method.md](docs/method.md) | How the data, features, label, models and tests work | Model building team |
 | [docs/glossary.md](docs/glossary.md) | Plain-language definitions | Anyone |
+| [docs/SIX1022_Method.docx](docs/SIX1022_Method.docx) | Word copy of `method.md`, with the pipeline diagram (6 Dec). `method.md` is the master copy: re-export after changing it | Model building team |
 | [docs/SIX1022_Slide_Facts.docx](docs/SIX1022_Slide_Facts.docx) | Bhanu's answers to the documentation team's slide questions (4 Dec) | Bhanu |
 
 ## What's in the repo
