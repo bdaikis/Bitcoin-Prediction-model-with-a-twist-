@@ -54,6 +54,7 @@ When a testing team finishes, commit the numbers and charts to `results/`, add t
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 7 Dec | All work merged into `main` (data, Models A and B, experiments, docs). The old session branch `claude/zealous-wright-51mk7b` was deleted; everything on it was already included. | `main` |
 | 7 Dec | Logged a future test: label looking 7 days ahead instead of 5. An exploratory run on 6 Dec found it consistently strong; Model A keeps 5 days for the pitch. ATR lengths of 1–4 days were also tried and did worse. | [decisions.md](decisions.md) (Open) |
 | 6 Dec | Repo documentation added: README, people, progress, results, failures, method, glossary. | `README.md`, `docs/` |
 | 4 Dec | Bhanu answered the documentation team's nine slide questions (horizon, data, split, settings, why 1.5 × ATR, metrics, baselines, fees, paper trading). | `docs/SIX1022_Slide_Facts.docx` |
