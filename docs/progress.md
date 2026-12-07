@@ -1,6 +1,6 @@
 # Progress
 
-The models are done. The testing results and slides aren't in the repo yet, and the pitch is on 8 Dec 2026. *Last updated: 6 Dec 2026.*
+The models are done. The testing results and slides aren't in the repo yet, and the pitch is on 8 Dec 2026. *Last updated: 7 Dec 2026.*
 
 This page has three parts: what's due and its status, what's coming up, and a dated log of what has happened (newest first). Who did what is in [people.md](people.md). Why things were decided is in [decisions.md](decisions.md).
 
@@ -45,6 +45,7 @@ When a testing team finishes, commit the numbers and charts to `results/`, add t
 - **After the pitch:** the after-pitch items in [decisions.md](decisions.md) (under Open and Limitations). The main ones:
   - add the event and news data (the abstract's stated novelty);
   - make the dollar-based inputs dimensionless (velocity, acceleration, MACD);
+  - test a label that looks 7 days ahead instead of 5;
   - walk-forward testing;
   - fees and shorting in the backtest;
   - a fresh test period (Sep to Nov 2026) to confirm the leads from the experiments.
@@ -53,6 +54,7 @@ When a testing team finishes, commit the numbers and charts to `results/`, add t
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 7 Dec | Logged a future test: label looking 7 days ahead instead of 5. An exploratory run on 6 Dec found it consistently strong; Model A keeps 5 days for the pitch. ATR lengths of 1–4 days were also tried and did worse. | [decisions.md](decisions.md) (Open) |
 | 6 Dec | Repo documentation added: README, people, progress, results, failures, method, glossary. | `README.md`, `docs/` |
 | 4 Dec | Bhanu answered the documentation team's nine slide questions (horizon, data, split, settings, why 1.5 × ATR, metrics, baselines, fees, paper trading). | `docs/SIX1022_Slide_Facts.docx` |
 | 3 Dec | Dr. Raif's three suggestions explored. A fair choice (on the training period only) keeps Model A unchanged and keeps his 1.5 × ATR(14). 13 pandas-ta indicators found to use future prices. Exploratory, not official. | `notebooks/experiments_atr_xgboost_indicators.ipynb`, `results/experiments/` |
