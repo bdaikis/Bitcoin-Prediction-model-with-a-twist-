@@ -86,12 +86,11 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 
 ## Documentation: Putri, Faris
 
-**Delivers:** the decision log, the limitations list, and 7 slides, with a part for each member to present. **Due:** slides 6 Dec, rehearsal 7 Dec (dates from the Task Briefs).
+**Delivers:** the decision log, the limitations list, and 7 slides, with a part for each member to present. **Due:** slides 6 Dec (date from the Task Briefs).
 
 - **By 4 Dec:** asked nine slide questions. Bhanu answered them on 4 Dec (`docs/SIX1022_Slide_Facts.docx`).
 - **Putri (Putri Nurfarahanim Nabila):** *to fill in.*
 - **Faris (Muhammad Faris Darwisy):** *to fill in.*
-- **Who presents which slide:** *to fill in.*
 
 ## How to update this file
 

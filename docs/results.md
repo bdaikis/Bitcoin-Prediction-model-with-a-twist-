@@ -1,6 +1,6 @@
 # Results
 
-The official results come from the ML testing and hypothesis testing teams, and they aren't in the repo yet. This page collects every number that does exist and says how much weight each one can carry. *Last updated: 6 Dec 2026.*
+The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 11 Dec 2026.*
 
 ## How much to trust each number
 
@@ -32,24 +32,11 @@ The official results come from the ML testing and hypothesis testing teams, and 
 
 Source: `results/run_notes.txt`.
 
-## Official results (to fill in)
-
-The testing teams add their numbers here and commit their charts to `results/`.
-
-| Measure | Model A | Model B | Buy-and-hold | From |
-| --- | --- | --- | --- | --- |
-| Buy precision / recall | | | n/a | ML testing |
-| Sell precision / recall | | | n/a | ML testing |
-| What $1 became, 6 Aug 2024 to 26 Aug 2026 | | | | ML testing |
-| % of 2,000 random traders beaten | | | n/a | Hypothesis testing |
-
 ## Cross-check numbers (not official)
 
 The model team worked these out with the same rules as the testing teams. The money, random-trader and precision figures come from `notebooks/experiments_atr_xgboost_indicators.ipynb`, the agreement rate from Step 8 of `model_A_vs_B.ipynb`, and recall straight from the prediction files. The rules:
 - buy = own Bitcoin; sell or hold = cash; act the next day; no fee;
 - 2,000 shuffled-signal random traders, seed 42. "Beat" means ending with strictly more money.
-
-**If your team hasn't finished, do your own run first, then compare.** If the numbers differ, find out why before the pitch.
 
 | Measure | Model A | Model B | Buy-and-hold |
 | --- | --- | --- | --- |
@@ -63,7 +50,7 @@ The model team worked these out with the same rules as the testing teams. The mo
 
 Models A and B give the same signal on 83.8% of test days.
 
-**What these would mean, if the official numbers agree:**
+**What these mean (cross-check numbers, not official):**
 - **No sign of skill beyond chance yet, for either model.** The Task Briefs set the bar at beating 95% of random traders. 65% and 58% sit in the middle, which the briefs call "probably luck".
 - **The signals are right about as often as guessing.** Buy and sell precision is 12–14%, and the base rate is 14%.
 - **Neither model beat buy-and-hold** on this test period ($1.10 and $1.08 against $1.41). Model A said buy on only 70 of 751 days, so it sat in cash most of the time while Bitcoin rose.

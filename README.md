@@ -9,13 +9,12 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 - **Model A:** Dr. Raif's starter model, run on Bitcoin, with the physics features.
 - **Model B:** the same model with the three physics features removed.
 
-**Group presentation:** given on **8 Dec 2026**. **Next deadline:** *to fill in.*
+**Group presentation:** given on **8 Dec 2026**. Dr. Raif said it was good.
 
 ## Where things stand (11 Dec 2026)
 
 - **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec). The group presentation (8 Dec).
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
-- **Not in the repo yet:** the ML testing and hypothesis testing results (due 5 Dec) and the slides (due 6 Dec).
 
 Details are in [docs/progress.md](docs/progress.md).
 
