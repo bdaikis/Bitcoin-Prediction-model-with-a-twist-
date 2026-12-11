@@ -10,7 +10,7 @@ The group is still early in learning Python. Explain code step by step, keep it 
 ## Key facts
 - **Advisor:** Dr. Raif Rafideen Norisam (Physics Dept, Science Faculty, UM).
 - **Group (8):** Bhanu (leader), Nadira (co-leader), Jonah, Asyraf, Anis, Haqim, Putri, Faris. Full names are in `docs/abstract.md`; use them in formal documents.
-- **Next deadline:** group presentation on **8 Dec 2026**.
+- **Group presentation:** given on **8 Dec 2026** (done). **Next deadline:** not yet recorded; ask before assuming one.
 - **Submitted abstract:** `docs/abstract.md`. Every decision must stay consistent with its four commitments.
 - **Decisions and open questions:** `docs/decisions.md`. Read it before changing the model.
 - **Starter code:** Dr. Raif's notebook, `notebooks/SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb`. Only its comments and displayed text (print messages, chart labels) have been corrected; no calculation changed, and saved outputs are still from the original ETH run. The as-received version is commit `652239f`. Don't change its code — work in copies.

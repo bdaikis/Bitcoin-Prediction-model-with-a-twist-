@@ -1,6 +1,6 @@
 # Progress
 
-The models are done. The testing results and slides aren't in the repo yet, and the pitch is on 8 Dec 2026. *Last updated: 7 Dec 2026.*
+The group presentation was given on 8 Dec 2026, and it went fine. The models are done. The testing results and slides aren't in the repo yet. *Last updated: 11 Dec 2026.*
 
 This page has three parts: what's due and its status, what's coming up, and a dated log of what has happened (newest first). Who did what is in [people.md](people.md). Why things were decided is in [decisions.md](decisions.md).
 
@@ -23,14 +23,14 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Limitations list | Putri, Faris | 6 Dec | Draft points in [results.md](results.md#limitations-to-state). Slide version: to confirm | |
 | 7 slides, a part for each member | Putri, Faris | 6 Dec | To confirm | |
 | Reply to Dr. Raif on his three suggestions | Bhanu | n/a | Draft ready; whether it was sent: to confirm | Step 21 of `notebooks/experiments_atr_xgboost_indicators.ipynb` |
-| Rehearsal | Everyone | 7 Dec | Upcoming | Date from the Task Briefs |
-| Group presentation | Everyone | 8 Dec | Upcoming | |
+| Rehearsal | Everyone | 7 Dec | To confirm | Date from the Task Briefs |
+| Group presentation | Everyone | 8 Dec | Done 8 Dec. It went fine. Feedback and questions asked: to fill in | |
 
 When a testing team finishes, commit the numbers and charts to `results/`, add them to [results.md](results.md), and change the row above to *Done*.
 
 ## Against the abstract's four commitments
 
-| # | Commitment ([abstract.md](abstract.md)) | Where it stands for 8 Dec |
+| # | Commitment ([abstract.md](abstract.md)) | Where it stood at the 8 Dec presentation |
 | --- | --- | --- |
 | 1 | Technical-analysis features plus velocity, acceleration and spring stretch | Delivered: Model A |
 | 2 | Real-world event data as inputs (the stated novelty) | Not yet. Moved to after the pitch (decided 30 Nov) |
@@ -39,10 +39,8 @@ When a testing team finishes, commit the numbers and charts to `results/`, add t
 
 ## Coming up
 
-- **6 Dec:** slides due.
-- **7 Dec:** rehearsal.
-- **8 Dec:** group presentation.
-- **After the pitch:** the after-pitch items in [decisions.md](decisions.md) (under Open and Limitations). The main ones:
+- **Next deadline:** *to fill in.*
+- **Now that the pitch is done:** the after-pitch items in [decisions.md](decisions.md) (under Open and Limitations). The main ones:
   - add the event and news data (the abstract's stated novelty);
   - make the dollar-based inputs dimensionless (velocity, acceleration, MACD);
   - test a label that looks 7 days ahead instead of 5;
@@ -54,6 +52,7 @@ When a testing team finishes, commit the numbers and charts to `results/`, add t
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 8 Dec | Group presentation given. It went fine. Feedback, questions asked and who presented which part: *to fill in*. | |
 | 7 Dec | All work merged into `main` (data, Models A and B, experiments, docs). The old session branch `claude/zealous-wright-51mk7b` is no longer needed: everything on it is now in `main`. | `main` |
 | 7 Dec | Logged a future test: label looking 7 days ahead instead of 5. An exploratory run on 6 Dec found it consistently strong; Model A keeps 5 days for the pitch. ATR lengths of 1–4 days were also tried and did worse. | [decisions.md](decisions.md) (Open) |
 | 6 Dec | Repo documentation added: README, people, progress, results, failures, method, glossary. | `README.md`, `docs/` |
