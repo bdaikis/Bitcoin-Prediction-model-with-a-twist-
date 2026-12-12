@@ -92,6 +92,13 @@ Models A and B are learning models, built to understand the method; better model
   - **The test period is used up.** About 75 versions have already been scored on 6 Aug 2024 – 26 Aug 2026. Choose A2 on walk-forward folds inside the training years only. Then score it once on data nobody has seen (Sep 2026 onwards), next to Model A and B2.
   - **Change one thing at a time**, in this order, keeping a change only if it helps on the folds:
     1. **Fix the measuring first** (Model A itself, no model change): walk-forward folds, retraining as each fold moves forward, a 5-day gap between training and testing, a 0.1% fee per trade, and 5 seeds. *Why:* Model A was trained once, on data up to Aug 2024, then used unchanged for two years. Also, the label asks about the move over 5 days, but the backtest holds Bitcoin for only 1 day after a buy signal. Test holding for the label's 5 days as well.
+       - **Done 12 Dec** in `notebooks/step1_walk_forward_model_A.ipynb`, inside the training period only (numbers in [results.md](results.md)). Exploratory. Model A, Model B and their files are unchanged. Main findings: retraining every quarter helps a lot; holding 5 days did worse than 1 day; and a one-line trend rule (own Bitcoin after a close above the 50-day average) beat Model A.
+       - **Suggested yardstick for steps 2–7 (group to decide):**
+         - retrain every quarter, with a 5-day gap and a 0.1% fee, over 5 seeds;
+         - report both random-trader tests, and use test 2 (shuffled trips) when holding longer than 1 day;
+         - compare every version with buy-and-hold **and the trend rule**;
+         - keep the 1-day hold until the label is settled in step 3;
+         - read the year-by-year table, not only the total.
     2. **Make the dollar inputs dimensionless.** Velocity and acceleration on the log of the price: v = ln(P_t / P_t−4) / 4 per day, a = v_t − v_t−4. Spring stretch measured in standard deviations. MACD divided by the price (in A2 and B2 alike). *Why:* the dollar inputs drift out of their training range (see Limitations), and a Random Forest can't extrapolate. The physics meaning stays: velocity of log price is the growth rate.
     3. **Look at the label:** 7 days instead of 5 (an earlier lead, above); a "triple-barrier" label (whichever comes first: a rise of k × ATR, a fall of k × ATR, or the time limit); or a buy-only label (big rise or not), since a sell signal only means cash.
     4. **Use more history:** BTC-USD on Yahoo starts in Sep 2014, which adds the 2017 boom and the 2018 crash. This only makes sense once the inputs are dimensionless. It needs a new, separate data file, never an overwrite of `btc_daily.csv`.

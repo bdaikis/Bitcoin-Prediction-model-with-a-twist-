@@ -151,3 +151,15 @@ Python 3.13.18, pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1, pandas-ta 0.4.71b
 - **A units test:** prices ×2 and volume ×3. A column that changes has units.
 
 Results are in [results.md](results.md); what went wrong is in [failures.md](failures.md).
+
+## 11. Step 1 for Model A2: measuring Model A with walk-forward tests
+
+`notebooks/step1_walk_forward_model_A.ipynb` (12 Dec, exploratory) keeps Model A's recipe and changes only how it is measured. It is the yardstick suggested for later Model A2 steps ([decisions.md](decisions.md), Open).
+- **Only the training period is used** (20 Oct 2019 to 31 Jul 2024; the last 5 days are dropped because their labels use test-period prices). The 2024–2026 test period is kept for one final check.
+- **Walk-forward:** train on the first 365 days, predict the next 91, retrain on everything so far, and repeat, leaving out the 5 training days just before each test quarter (their labels would peek into it).
+- **Backtest:** as in section 6, plus a 0.1% fee per buy or sell, and a holding period of 1 or 5 days after a buy signal.
+- **Two random-trader tests:**
+  - **Test 1:** shuffled signals, as in section 6.
+  - **Test 2:** shuffled trips. Each random trader makes the model's trips into Bitcoin, with the same lengths, at random times.
+- **A simple rule to beat:** own Bitcoin the day after a close above its 50-day average.
+- **5 seeds**, reported as the median and the range.

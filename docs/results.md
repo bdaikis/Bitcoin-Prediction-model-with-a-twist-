@@ -1,6 +1,6 @@
 # Results
 
-The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 11 Dec 2026.*
+The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 12 Dec 2026.*
 
 ## How much to trust each number
 
@@ -95,6 +95,41 @@ From `notebooks/experiments_atr_xgboost_indicators.ipynb`, run on 3 Dec. Version
 5. **Leads, not results:** "Random Forest, A + dimensionless indicators" ($1.75, 98%) and "XGBoost, A + all" ($1.24, 95%) beat Model A on the test period. But they scored lower on the practice exams, and many versions were tried, so one or two scoring high by luck is expected. Confirming them needs data nobody has looked at (an open suggestion in [decisions.md](decisions.md)).
 
 Suggested use (Bhanu to decide): the reply to Dr. Raif, and at most one backup slide for Q&A. Not for the main talk, under Bhanu's 2 Dec scope.
+
+## Step 1 for Model A2: Model A measured with walk-forward tests (exploratory)
+
+From `notebooks/step1_walk_forward_model_A.ipynb`, run on 12 Dec. **Model A's recipe is unchanged** (the notebook checks it reproduces `predictions_A.csv` on 751 of 751 days). Only the measuring changed. **The 2024–2026 test period was not used.** All tests sit inside the training period.
+
+**How it was measured:**
+- **Walk-forward:** the first model trains on one year, then retrains every 91 days on all days so far. That gives 16 quarters and predictions for 1,382 days, 19 Oct 2020 to 31 Jul 2024.
+- **Gap:** the 5 training days just before each quarter are left out, because their labels peek into it.
+- **Fee:** 0.1% per buy or sell. **Seeds:** 5 (42, 1, 2, 3, 4).
+- **Two random-trader tests, 2,000 traders each:**
+  - **Test 1:** the model's signals shuffled (the 2 Dec test).
+  - **Test 2:** the model's trips into Bitcoin shuffled. Same days in Bitcoin, same number of trips.
+- **Over the same days:** buy-and-hold turned $1 into **$5.50**, and the base rate of real +1 days was **18.7%**.
+
+**Results:** median over 5 seeds (lowest–highest), 0.1% fee. Full tables in `results/step1_walk_forward/`.
+
+| Way of measuring | $1 became | Test 1: random traders beaten | Test 2: random traders beaten | Days in Bitcoin (of 1,382) |
+| --- | --- | --- | --- | --- |
+| Retrain every quarter, hold 1 day | $4.33 ($3.32–4.53) | 100% (99–100%) | 96% (90–97%) | 446 |
+| Retrain every quarter, hold 5 days | $2.53 ($2.16–3.58) | 23% (9–47%) | 65% (54–80%) | 670 |
+| Train once, hold 1 day | $1.31 ($0.96–2.96) | 79% (57–98%) | 64% (38–95%) | 243 |
+| Train once, hold 5 days | $2.00 ($1.69–3.31) | 46% (12–72%) | 63% (38–85%) | 532 |
+| *Trend rule: own Bitcoin the day after a close above the 50-day average* | *$9.24* | *100%* | *98%* | *758* |
+
+The test 1 figures with a fee aren't a fair comparison. Shuffled signals are spread out, so test-1 random traders trade more often and pay more fees. Test 2 is unchanged by the fee, because its random traders make exactly as many trips as the model.
+
+**What it shows:**
+- **Retraining matters a lot.** $4.33 against $1.31, and 96% against 64% in test 2. On 8 Dec, Model A was used the "train once" way.
+- **The 0.1% fee cuts the final value by about 13%** when holding 1 day ($4.99 without the fee).
+- **Holding for the label's 5 days did worse** than holding for 1 day.
+- **Test 1 is unfair with a 5-day hold.** Its random traders owned Bitcoin on about 1,183 days against the model's 670 (see [failures.md](failures.md)).
+- **Not consistent year to year.** Test 2 by year (hold 1 day): 94% in late 2020, 88% in 2021, 62% in 2022, 64% in 2023, 84% in 2024 to July.
+- **Buy precision is 19.9%**, against a base rate of 18.7%.
+- **Model A mostly acts as a trend follower.** 88% of its buy signals came on days when the price was above its 50-day average, against 55% of all days.
+- **The one-line trend rule beat Model A and buy-and-hold** on these days. It was the only simple rule tried.
 
 ## Limitations to state
 

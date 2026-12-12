@@ -1,6 +1,6 @@
 # Failures, bugs and lessons
 
-What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 6 Dec 2026.*
+What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 12 Dec 2026.*
 
 Finding problems is part of doing science; several of these make good Q&A answers. **Add an entry** whenever you hit a problem, even a small one: the date, what happened, the fix, and the lesson.
 
@@ -8,6 +8,8 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 12 Dec | Shuffled-signal random traders are unfair when the model holds for several days | Method | Replaced by shuffled trips |
+| 12 Dec | Model A beat random traders but lost to a one-line trend rule | Method | Trend rule added as a benchmark |
 | 3 Dec | 13 pandas-ta indicators secretly use future prices | Look-ahead | Avoided: an automatic check removes them |
 | 3 Dec | Random Forest with all the indicators never says buy | Method | Explained (units); left out |
 | 3 Dec | Tuning the ATR on the test period would have been data snooping | Method | Avoided: choose on practice exams |
@@ -22,6 +24,18 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 12 Dec: shuffled-signal random traders are unfair when the model holds for several days
+- **What happened:** in step 1, Model A held Bitcoin for 5 days after each buy signal. Its buy signals come in clusters, and a cluster overlaps into one stay. Shuffling the signals spreads the buys out, so each random trader owned Bitcoin on about 1,183 days, against the model's 670. Bitcoin rose 5.5 times over those years, so more days in Bitcoin meant more money, whatever the timing. Model A seemed to beat only 23% of random traders. The 2023 numbers were the most extreme: 0% of random traders beaten, for every seed.
+- **How it was found:** the notebook printed the days in Bitcoin for the model and for the random traders, and they were far apart.
+- **Fix:** a second test that shuffles the model's **trips** (each unbroken stretch in Bitcoin) instead of its signals. Every random trader then owns Bitcoin on the same number of days, and trades as often, as the model. Only the timing differs. With it, the 5-day hold beat 65% of random traders.
+- **Lesson:** a luck test must give the random traders the same chances as the model in everything except the thing being tested (here, timing). Always check what the random traders end up doing.
+
+### 12 Dec: Model A beat random traders but lost to a one-line trend rule
+- **What happened:** in step 1, retrained every quarter, Model A beat 96% of random traders. But 88% of its buy signals came on days when the price was above its 50-day average. The rule "own Bitcoin the day after a close above the 50-day average" turned $1 into $9.24 over the same days, against $4.33 for Model A and $5.50 for buy-and-hold.
+- **Why the random-trader test missed it:** random traders act at random times, so any rule that stays in Bitcoin during rising stretches beats most of them. Beating them shows the timing isn't random. It doesn't show the model is better than a simple rule.
+- **Fix:** compare every Model A2 version with the trend rule as well as with random traders.
+- **Lesson:** always compare a model with the simplest rule that could do the same job.
 
 ### 3 Dec: 13 indicators secretly use future prices
 - **What happened:** Dr. Raif suggested training on all the pandas-ta indicators. `df.ta.study("All")` gives 270 columns, and 13 of them use prices from *after* the day they describe:

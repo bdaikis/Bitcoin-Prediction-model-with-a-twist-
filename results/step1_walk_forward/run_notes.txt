@@ -1,0 +1,24 @@
+STEP 1 FOR MODEL A2: Model A measured with walk-forward tests
+EXPLORATORY. NOT OFFICIAL RESULTS. Model A, Model B and their files are unchanged.
+Notebook:        notebooks/step1_walk_forward_model_A.ipynb
+Data:            data/btc_daily.csv, fingerprint 5382763566c455976205db2bf63a61b3e0b44cbe89009bd99e2e9907042fb5d1 (SHA-256)
+Model:           Model A's recipe unchanged (7 inputs, 5-day 1.5 x ATR(14) label,
+                 RandomForestClassifier n_estimators=100, max_depth=5, class_weight='balanced')
+                 Check: recipe reproduces predictions_A.csv on 751 of 751 days
+Days used:       2019-10-20 to 2024-07-31 (training period only,
+                 minus its last 5 days, whose labels use test-period prices)
+                 The test period (6 Aug 2024 to 26 Aug 2026) is NOT used.
+Walk-forward:    first model trains on 365 days, then retrain every 91 days on all days so far
+                 16 quarters; predictions for 1382 days, 2020-10-19 to 2024-07-31
+Gap (purge):     last 5 training days before each test quarter left out
+"Train once":    trained on the first 360 days only, never updated
+Backtest:        buy = own BTC from the next day; hold/sell = cash; no shorting
+                 hold 1 day (ML testing's rule) or 5 days after a buy signal
+                 fee 0% or 0.1% per buy or sell
+Seeds:           Random Forest [42, 1, 2, 3, 4]
+Random traders:  2000 per run, seed 42, same hold and fee; "beat" = strictly more money
+                 test 1: the model's signals shuffled (2 Dec test)
+                 test 2: the model's trips into Bitcoin shuffled (same days in BTC, same number of trips)
+Trend rule:      own BTC the day after a close above SMA_50 (the only simple rule tried): $9.24
+Buy-and-hold:    $5.50 over the same days; base rate of +1 days 18.7%
+Versions:        pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

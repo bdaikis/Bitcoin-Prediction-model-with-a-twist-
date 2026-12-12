@@ -32,6 +32,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Practice exams** | Date-ordered train/test splits *inside* the training period, used to choose between versions without touching the real test period. | The experiments notebook (`TimeSeriesSplit`, 3 splits). |
 | **Precision** | When the model says buy, how often it's right. | ML testing task 1. Compare with the 14% base rate. |
 | **Probability threshold** | Act on a signal only when the model is at least this sure (e.g. a buy only when the forest gives buy 50% or more). | Suggested for Model A2. |
+| **Purging (gap)** | Leave out the last few training days before a test stretch, because their labels use prices from inside it. | Step 1 leaves out 5 days, the label's horizon. |
 | **Random Forest** | Many decision trees, each trained on a random sample of the data, combining their answers. | The classifier in Models A and B. |
 | **Random trader** | A fake strategy that makes the same number of buys, holds and sells as the model, at random times. | Hypothesis testing: "Model A beat X% of random traders". |
 | **Random walk** | A path where each step is random and independent of the last. It spreads out as √t, like diffusion. | 1.5 × ATR ≈ one standard deviation of a 5-day random walk. |
@@ -43,7 +44,9 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Swing point** | A moment just before the price makes a big move up or down. | What the models try to predict. Defined by the label rule. |
 | **Test period** | The last 30% of dates, kept hidden while training: 6 Aug 2024 to 26 Aug 2026. | All official scores come from here. |
 | **Training period** | The first 70% of dates, which the model learns from: 20 Oct 2019 to 5 Aug 2024. | |
+| **Trend following** | Owning an asset while its price is rising, e.g. while it's above its 50-day average. | Model A mostly behaves like this (step 1, 12 Dec). |
+| **Trip** | One unbroken stretch of days spent owning Bitcoin. | Test 2 shuffles the model's trips (step 1). |
 | **Triple-barrier label** | Set three "barriers": a price rise of a set size, a fall of a set size, and a time limit. The label is whichever is hit first. | Suggested label for Model A2. |
 | **Velocity** | Change in price over time. Here: today's close minus the close 4 days ago. | A physics input in Model A. In dollars. |
-| **Walk-forward testing** | Train up to year N, test on year N+1, then move forward and repeat. It gives many test periods instead of one. | An after-pitch suggestion. |
+| **Walk-forward testing** | Train on the days so far, test on the next stretch, then move forward and repeat. It gives many test periods instead of one. | Step 1 retrains Model A every 91 days. |
 | **XGBoost** | Gradient-boosted trees: trees built one after another, each fixing the last one's mistakes. | Dr. Raif's suggestion. Tried on 3 Dec; behind the Random Forest on the practice exams. |
