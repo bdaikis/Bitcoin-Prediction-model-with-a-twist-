@@ -1,12 +1,12 @@
 # Progress
 
-The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 11 Dec 2026.*
+The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 12 Dec 2026.*
 
 This page has three parts: what's due and its status, what's coming up, and a dated log of what has happened (newest first). Who did what is in [people.md](people.md). Why things were decided is in [decisions.md](decisions.md).
 
 ## Deliverables
 
-**Status words:** *Done* (in the repo, or recorded with a date) · *To confirm* (not in the repo, so nobody here can tell).
+**Status words:** *Done* (in the repo, or recorded with a date) · *Ongoing*.
 
 | Deliverable | Owner | Due | Status | Where |
 | --- | --- | --- | --- | --- |
@@ -15,9 +15,9 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Model B predictions | Haqim, Bhanu | 5 Dec | Done 1 Dec | `results/predictions_B.csv` |
 | Run notes, feature-importance charts | Haqim, Bhanu | 5 Dec | Done 1 Dec | `results/run_notes.txt`, `results/feature_importance_*.png` |
 | Answers to the slide questions | Bhanu, for Documentation | n/a | Done 4 Dec | `docs/SIX1022_Slide_Facts.docx` |
-| Decision log | Putri, Faris | Ongoing | `decisions.md` is current to 3 Dec. Whether Documentation keeps its own log: to confirm | `docs/decisions.md` |
-| Limitations list | Putri, Faris | 6 Dec | Draft points in [results.md](results.md#limitations-to-state). Slide version: to confirm | |
-| Reply to Dr. Raif on his three suggestions | Bhanu | n/a | Draft ready; whether it was sent: to confirm | Step 21 of `notebooks/experiments_atr_xgboost_indicators.ipynb` |
+| Decision log | Putri, Faris | Ongoing | Ongoing | `docs/decisions.md` |
+| Limitations list | Putri, Faris | 6 Dec | Draft points in [results.md](results.md#limitations-to-state) | |
+| Reply to Dr. Raif on his three suggestions | Bhanu | n/a | Draft ready | Step 21 of `notebooks/experiments_atr_xgboost_indicators.ipynb` |
 | Group presentation | Everyone | 8 Dec | Done 8 Dec. Dr. Raif said it was good | |
 
 ## Against the abstract's four commitments
@@ -43,6 +43,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 12 Dec | Stopped tracking the last open questions: whether the reply to Dr. Raif was sent, Documentation's own decision log, the slide version of the limitations list, whether the abstract was submitted, and members' contributions in people.md. | `docs/` |
 | 11 Dec | Stopped tracking the testing teams' official results, the slide file, the rehearsal, who presented which part and the next deadline. | `docs/` |
 | 8 Dec | Group presentation given. Dr. Raif said it was good. | |
 | 7 Dec | All work merged into `main` (data, Models A and B, experiments, docs). The old session branch `claude/zealous-wright-51mk7b` is no longer needed: everything on it is now in `main`. | `main` |
@@ -62,6 +63,5 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | 30 Nov | Decided: one notebook for both models. Data-download notebook added. | `notebooks/00_get_data.ipynb` |
 | 30 Nov | Dr. Raif's notebook added. Comments and printed text corrected to match the code; no calculation changed. | `notebooks/SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb` |
 | 30 Nov | Project set up: CLAUDE.md, abstract, decision log. Task briefs written in the shared doc. | `CLAUDE.md`, `docs/`, [Task Briefs](https://claude.ai/artifact/VXL6txFGEg1Ei3RhEc93SZ) |
-| *To fill in* | Abstract submitted to AI POW2026. | [abstract.md](abstract.md) |
 
 **Add a row** whenever something is finished, handed to another team, or decided. Put the newest row at the top.

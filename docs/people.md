@@ -1,12 +1,10 @@
 # People
 
-Who is in the group, what each person owns, and what each has done so far. *Last updated: 6 Dec 2026.*
+Who is in the group, what each person owns, and what each has done so far. *Last updated: 12 Dec 2026.*
 
 - **Status of each team's deliverables** (done, due, missing) is in [progress.md](progress.md).
 - **Step-by-step task briefs** are in the shared [SIX1022 Team Task Briefs](https://claude.ai/artifact/VXL6txFGEg1Ei3RhEc93SZ) doc. This file doesn't copy them.
 - Where the briefs and [decisions.md](decisions.md) disagree, **decisions.md wins**. It holds Bhanu's 2 Dec scope, which came after the briefs. For example, the briefs say a 0.1% fee and "1,000+" random traders; the 2 Dec scope says no fee and 2,000.
-
-*To fill in* marks something nobody has recorded yet. Please replace it with the facts; don't guess.
 
 ## Advisor
 
@@ -54,11 +52,9 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 - **2 Dec:** set the testing scope for before 8 Dec: two tasks per testing team; a sell signal means cash; no fee.
 - **3 Dec:** explored Dr. Raif's three suggestions, made after he saw A and B (exploratory notebook).
 - **4 Dec:** answered the documentation team's nine slide questions (`docs/SIX1022_Slide_Facts.docx`).
-- **Still to decide:** whether to use one backup Q&A slide on Dr. Raif's suggestions, and what reply to send him. A draft reply is in Step 21 of the experiments notebook.
 
 ### Haqim (Khairizam Haqim)
 - Model building partner; co-presents "How it works".
-- **Contributions so far:** *to fill in.* Nothing in the repo records them yet.
 
 ## ML testing: Jonah, Asyraf
 
@@ -70,9 +66,6 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 
 **Due:** 5 Dec.
 
-- **Jonah (Jonah Yeh Xian Rong):** *to fill in.*
-- **Asyraf (Muhammad Asyraf):** *to fill in.*
-
 ## Hypothesis testing: Anis, Nadira
 
 **Two tasks (2 Dec scope):**
@@ -81,16 +74,11 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 
 **Due:** 5 Dec. Background reading on Monte Carlo: `notebooks/probability_stat_data_plot_montecarlo.ipynb` (Dr. Raif's course notebook).
 
-- **Nadira (Nur Nadira Mayani), co-leader:** *to fill in* (testing work and co-leader duties).
-- **Anis (Anis Azreen):** *to fill in.*
-
 ## Documentation: Putri, Faris
 
 **Delivers:** the decision log, the limitations list, and 7 slides, with a part for each member to present. **Due:** slides 6 Dec (date from the Task Briefs).
 
 - **By 4 Dec:** asked nine slide questions. Bhanu answered them on 4 Dec (`docs/SIX1022_Slide_Facts.docx`).
-- **Putri (Putri Nurfarahanim Nabila):** *to fill in.*
-- **Faris (Muhammad Faris Darwisy):** *to fill in.*
 
 ## How to update this file
 
