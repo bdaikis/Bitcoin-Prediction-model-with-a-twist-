@@ -43,6 +43,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 12 Dec | Suggested a plan for Model A2, a better Model A (event data left out). Model A and Model B stay frozen. | [decisions.md](decisions.md) (Open) |
 | 12 Dec | Stopped tracking the last open questions: whether the reply to Dr. Raif was sent, Documentation's own decision log, the slide version of the limitations list, whether the abstract was submitted, and members' contributions in people.md. | `docs/` |
 | 11 Dec | Stopped tracking the testing teams' official results, the slide file, the rehearsal, who presented which part and the next deadline. | `docs/` |
 | 8 Dec | Group presentation given. Dr. Raif said it was good. | |
