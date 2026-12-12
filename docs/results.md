@@ -131,6 +131,30 @@ The test 1 figures with a fee aren't a fair comparison. Shuffled signals are spr
 - **Model A mostly acts as a trend follower.** 88% of its buy signals came on days when the price was above its 50-day average, against 55% of all days.
 - **The one-line trend rule beat Model A and buy-and-hold** on these days. It was the only simple rule tried.
 
+## Step 2 for Model A2: dimensionless inputs (exploratory)
+
+From `notebooks/step2_dimensionless_inputs.ipynb`, run on 12 Dec. It uses step 1's yardstick: walk-forward inside the training period (1,382 days, 19 Oct 2020 to 31 Jul 2024), a 0.1% fee, a 1-day hold and 5 seeds. **The test period was not used.** Only the inputs change; the label and the Random Forest are Model A's. Three changes were tried one at a time, in the plan's order, with a rule set before running: keep a change only if it raises the median final value **and** is ahead on at least 4 of the 5 seeds.
+
+Over the same days, buy-and-hold turned $1 into **$5.50** and the trend rule into **$9.24**.
+
+| Version | $1 became: median (lowest–highest seed) | Test 2: random traders beaten | Decision |
+| --- | --- | --- | --- |
+| Model A | $4.33 ($3.32–4.53) | 96% | starting point |
+| **A + change a**: velocity and acceleration on the log price | **$4.88** ($2.99–5.42) | 98% | **kept** (ahead on 4 of 5 seeds) |
+| A + a + change b: spring stretch in standard deviations | $4.10 ($3.95–6.06) | 96% | dropped (2 of 5) |
+| A + a + change c: MACD ÷ price | $2.51 ($2.18–3.99) | 86% | dropped (1 of 5) |
+| Model B (control for a and b) | $3.00 ($2.58–3.31) | 84% | control |
+| B2: RSI + MACD ÷ price (control for c) | $3.23 ($2.47–3.44) | 92% | control |
+
+**What it shows:**
+- **Change a helped a little.** The gain ($4.88 against $4.33) is small next to the seed noise, so it's a lead.
+- **The physics inputs beat their control on all 5 seeds.** Model A beat Model B by a median $1.02; A + change a beat Model B by $1.99. On 8 Dec, one train-once run showed only $1.10 against $1.08.
+- **Retraining had already removed most of the drift.** The median quarter had 0% of test days outside the training range for every input. In the worst quarter: MACD up to 87%, Velocity 26%, the log-price inputs 1% or less.
+- **Change c hurt Model A2 but helped the control** ($3.23 against $3.00). Why is untested.
+- **Still not consistent:** in 2022, A + change a made $0.70 against Model A's $0.82, but it did better in 2023 and 2024. It's still behind buy-and-hold and the trend rule.
+
+Full tables: `results/step2_dimensionless/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).

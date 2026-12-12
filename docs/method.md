@@ -163,3 +163,17 @@ Results are in [results.md](results.md); what went wrong is in [failures.md](fai
   - **Test 2:** shuffled trips. Each random trader makes the model's trips into Bitcoin, with the same lengths, at random times.
 - **A simple rule to beat:** own Bitcoin the day after a close above its 50-day average.
 - **5 seeds**, reported as the median and the range.
+
+## 12. Step 2 for Model A2: dimensionless inputs
+
+`notebooks/step2_dimensionless_inputs.ipynb` (12 Dec, exploratory) keeps Model A's label and Random Forest, and the measuring from section 11. It tries three new inputs, one at a time:
+
+| Change | New input | Formula | Kept? |
+| --- | --- | --- | --- |
+| a | `Velocity_log`, `Acceleration_log` | ln(Close ÷ Close 4 days ago) ÷ 4, and its change over 4 days | Yes |
+| b | `Spring_Stretch_Z` | (Close − SMA_25) ÷ 25-day standard deviation of Close | No |
+| c | MACD columns `_rel` | each MACD column ÷ Close | No |
+
+- **The keep rule,** set before running: a higher median final value over the 5 seeds, and ahead on at least 4 of the 5 seeds.
+- **Each new input is checked** for look-ahead (rebuilt without the future, it must not change) and for units (with every price doubled, it must not change).
+- **Change c touches MACD,** so it was compared with its own control, B2 (RSI + MACD ÷ price), as well as with Model B.

@@ -11,6 +11,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Base rate** | How often something happens anyway. A model must beat it to be useful. | 14% of test days are buy days, so buy precision has to beat 14%. |
 | **Buy-and-hold** | Buy on the first day and never sell. The simplest strategy, and the usual benchmark. | The backtest compares A and B against it: $1 became $1.41. |
 | **Class weight (balanced)** | Make mistakes on rare labels count more during training, so the model doesn't just predict the common label. | Without it, a model could say "hold" (69% of training days) all the time. |
+| **Control** | The same model without the part being tested. The difference between the two shows what that part is worth. | Model B is Model A's control; B2 was the control for MACD ÷ price in step 2. |
 | **Cross-check** | A number worked out a second time, by someone else, to see if both agree. | In [results.md](results.md), the model team's numbers to compare with the testing teams' official ones. |
 | **Data snooping** | Trying many versions on the test data and keeping the best. The winner is partly luck, so its score is too optimistic. | Why ATR settings were chosen on practice exams, not the test period. |
 | **Dimensional analysis** | Checking the units of a quantity. Here: double every price and see if the column changes. If it does, it has units. | Used to sort the pandas-ta indicators. |
@@ -22,7 +23,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Hooke's law** | A spring pulls back with a force proportional to how far it's stretched: F = −kx. | The idea behind Spring_Stretch: prices far from their average tend to snap back. |
 | **Hyperparameter** | A setting chosen before training, not learned from data (number of trees, depth...). | Model A keeps Dr. Raif's: 100 trees, depth 5. |
 | **Label (target)** | The right answer the model learns to predict. | +1 buy, 0 hold, −1 sell, from the price 5 days later. |
-| **Log return** | ln(today's price ÷ an earlier price). For small moves it's almost the % change. It has no units, so it means the same at $5k and $100k. | Suggested for Model A2's velocity and acceleration. |
+| **Log return** | ln(today's price ÷ an earlier price). For small moves it's almost the % change. It has no units, so it means the same at $5k and $100k. | Step 2's `Velocity_log` and `Acceleration_log`, kept in Model A2. |
 | **Look-ahead (leak)** | When an input secretly uses information from the future. It makes results look far better than they could ever be in real trading. | 13 pandas-ta indicators leak; one alone fakes $1 → $6.63. |
 | **Look-elsewhere effect** | Search in enough places and something will look significant by chance. A physics term from particle searches. | Why the best of 20 ATR settings on the test period means little. |
 | **MACD** | Moving Average Convergence Divergence: a fast (12-day) price average minus a slow (26-day) one, plus its smoothed "signal line" and the gap between them ("histogram"). | Three inputs in both models. In dollars. |

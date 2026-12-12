@@ -1,0 +1,18 @@
+STEP 2 FOR MODEL A2: dimensionless inputs
+EXPLORATORY. NOT OFFICIAL RESULTS. Model A, Model B and their files are unchanged.
+Notebook:        notebooks/step2_dimensionless_inputs.ipynb
+Data:            data/btc_daily.csv, fingerprint 5382763566c455976205db2bf63a61b3e0b44cbe89009bd99e2e9907042fb5d1 (SHA-256)
+Check:           Model A's recipe reproduces predictions_A.csv on 751 of 751 days
+Days used:       2019-10-20 to 2024-07-31 (training period only); test period NOT used
+Yardstick:       step 1's: walk-forward, first 365 days, retrain every 91 days, gap 5,
+                 fee 0.1%, hold 1 day, seeds [42, 1, 2, 3, 4], 2000 random traders (seed 42)
+                 predictions for 1382 days, 2020-10-19 to 2024-07-31
+Label, forest:   Model A's, unchanged (5-day 1.5 x ATR(14) label; RF 100 trees, depth 5, balanced)
+Changes tried:   a = Velocity_log, Acceleration_log (log price, diff 4, per day)
+                 b = Spring_Stretch_Z = (Close - SMA_25) / 25-day std of Close
+                 c = MACD columns / Close (control B2 = RSI + MACD / Close)
+Keep rule:       higher median $1 became over 5 seeds AND higher on at least 4 of 5 seeds (set before running)
+Step 2 version:  A + change a: ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch']
+Control:         Model B (control): ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9']
+Benchmarks:      buy-and-hold $5.50; trend rule (own BTC after a close above SMA_50) $9.24
+Versions:        pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

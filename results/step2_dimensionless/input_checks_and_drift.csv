@@ -1,0 +1,14 @@
+input,check 1: no look-ahead,check 2: units,% test days outside training range (median quarter),% (worst quarter)
+RSI_14,OK,none,0.0,4.4
+MACD_12_26_9,OK,has units (dollars),0.0,76.92
+MACDh_12_26_9,OK,has units (dollars),0.0,39.56
+MACDs_12_26_9,OK,has units (dollars),0.0,86.81
+Velocity,OK,has units (dollars),0.0,26.37
+Acceleration,OK,has units (dollars),0.0,15.38
+Spring_Stretch,OK,none,0.0,13.19
+Velocity_log,OK,none,0.0,1.1
+Acceleration_log,OK,none,0.0,1.1
+Spring_Stretch_Z,OK,none,0.0,1.1
+MACD_12_26_9_rel,OK,none,0.0,29.67
+MACDh_12_26_9_rel,OK,none,0.0,0.0
+MACDs_12_26_9_rel,OK,none,0.0,29.67
