@@ -1,6 +1,6 @@
 # Failures, bugs and lessons
 
-What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 12 Dec 2026.*
+What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 13 Dec 2026.*
 
 Finding problems is part of doing science; several of these make good Q&A answers. **Add an entry** whenever you hit a problem, even a small one: the date, what happened, the fix, and the lesson.
 
@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 13 Dec | Inputs still settling in the first training months changed results by up to ±22% per seed | Method | Inputs now calculated from the 2014 file; one finding withdrawn |
 | 12 Dec | Shuffled-signal random traders are unfair when the model holds for several days | Method | Replaced by shuffled trips |
 | 12 Dec | Model A beat random traders but lost to a one-line trend rule | Method | Trend rule added as a benchmark |
 | 3 Dec | 13 pandas-ta indicators secretly use future prices | Look-ahead | Avoided: an automatic check removes them |
@@ -24,6 +25,18 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 13 Dec: inputs still settling in the first training months
+- **What happened:** step 4 recalculated the inputs from the new 2014 file. On the test days they agreed with the old ones to about 1 part in 10¹¹, and the labels were identical. Yet step 3's version gave different results: −22% to +14% per seed.
+- **Why:** RSI, MACD and ATR are running averages, so each day's value depends on all earlier days. `data/btc_daily.csv` starts on 1 Sep 2019. In Oct–Dec 2019 these inputs had not settled yet: they were up to about 14–25% off the values calculated from 2014. Dr. Raif's code drops only the first 50 days (the 50-day average's warm-up), which isn't long enough for them. Those ~70 rows were in every training set of steps 1–3, and in Models A and B.
+- **What it changed:**
+  - Re-measured with settled inputs, the keep decisions of steps 2 and 3 still hold (each ahead on 4 of 5 seeds).
+  - **The finding that Model A's physics inputs beat Model B on every seed is withdrawn.** With settled inputs, Model A made $3.42 against Model B's $3.67, ahead on only 2 of 5 seeds.
+- **Fix:** Model A2 now calculates its inputs from `data/btc_daily_2014.csv`, so they have had five years to settle, and still learns from 20 Oct 2019. Models A and B are frozen, so this goes on their limitations list.
+- **Lessons:**
+  - A running average needs a long warm-up. Dropping blank rows is not enough.
+  - A reproduction check that "should obviously pass" is worth running. This one found the problem.
+  - Our model's results move a lot when a few training rows change slightly. Differences between versions of that size are not evidence.
 
 ### 12 Dec: shuffled-signal random traders are unfair when the model holds for several days
 - **What happened:** in step 1, Model A held Bitcoin for 5 days after each buy signal. Its buy signals come in clusters, and a cluster overlaps into one stay. Shuffling the signals spreads the buys out, so each random trader owned Bitcoin on about 1,183 days, against the model's 670. Bitcoin rose 5.5 times over those years, so more days in Bitcoin meant more money, whatever the timing. Model A seemed to beat only 23% of random traders. The 2023 numbers were the most extreme: 0% of random traders beaten, for every seed.

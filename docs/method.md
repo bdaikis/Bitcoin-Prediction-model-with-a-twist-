@@ -190,3 +190,11 @@ Results are in [results.md](results.md); what went wrong is in [failures.md](fai
 | 4 | Hold Bitcoin for the label's horizon after a buy, instead of 1 day | No |
 
 The keep rule is the same as step 2's. The final version is compared with a control that has the same label and hold and Model B's inputs.
+
+## 14. Step 4 for Model A2: more history, and settled inputs
+
+`notebooks/step4_more_history.ipynb` (13 Dec, exploratory) uses `data/btc_daily_2014.csv`: Yahoo BTC-USD from 17 Sep 2014, made by `notebooks/00b_get_data_2014.ipynb`, and identical to `data/btc_daily.csv` from 1 Sep 2019.
+- **Same test days as step 3,** with the same quarters. Only what each model learns from changes.
+- **Settled inputs:** RSI, MACD and ATR are calculated from the 2014 file, so they have settled by the time training starts (20 Oct 2019). Calculated from `btc_daily.csv`, they were still up to about 14–25% off in Oct–Dec 2019.
+- **Two changes tried,** with the usual keep rule: learning from Nov 2014 instead of Oct 2019 (dropped), and MACD ÷ price again (dropped).
+- **Report only:** the version that learns from 2014 is also walked forward from Jan 2016, to see how it did in the 2017 boom and the 2018 crash. No decision uses those years.

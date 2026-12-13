@@ -49,5 +49,6 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Trip** | One unbroken stretch of days spent owning Bitcoin. | Test 2 shuffles the model's trips (step 1). |
 | **Triple-barrier label** | Set three "barriers": a price rise of a set size, a fall of a set size, and a time limit. The label is whichever is hit first. | Step 3's label for Model A2, kept on 13 Dec ("first touch", 5 days, ±1.5 × ATR(14), using daily closes). |
 | **Velocity** | Change in price over time. Here: today's close minus the close 4 days ago. | A physics input in Model A. In dollars. |
+| **Warm-up (settling)** | The time a running average needs before its values stop depending on where the data started. RSI, MACD and ATR need months, not days. | `btc_daily.csv` starts on 1 Sep 2019, so these inputs were still settling in Oct–Dec 2019 (step 4). |
 | **Walk-forward testing** | Train on the days so far, test on the next stretch, then move forward and repeat. It gives many test periods instead of one. | Step 1 retrains Model A every 91 days. |
 | **XGBoost** | Gradient-boosted trees: trees built one after another, each fixing the last one's mistakes. | Dr. Raif's suggestion. Tried on 3 Dec; behind the Random Forest on the practice exams. |

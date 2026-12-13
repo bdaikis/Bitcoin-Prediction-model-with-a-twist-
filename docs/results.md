@@ -98,6 +98,8 @@ Suggested use (Bhanu to decide): the reply to Dr. Raif, and at most one backup s
 
 ## Step 1 for Model A2: Model A measured with walk-forward tests (exploratory)
 
+> **Corrected 13 Dec:** these numbers used inputs that were still settling in Oct–Dec 2019 (see step 4 below and [failures.md](failures.md)). Read them as a first measurement; step 4 gives the settled ones.
+
 From `notebooks/step1_walk_forward_model_A.ipynb`, run on 12 Dec. **Model A's recipe is unchanged** (the notebook checks it reproduces `predictions_A.csv` on 751 of 751 days). Only the measuring changed. **The 2024–2026 test period was not used.** All tests sit inside the training period.
 
 **How it was measured:**
@@ -133,6 +135,8 @@ The test 1 figures with a fee aren't a fair comparison. Shuffled signals are spr
 
 ## Step 2 for Model A2: dimensionless inputs (exploratory)
 
+> **Corrected 13 Dec:** these numbers used inputs that were still settling in Oct–Dec 2019 (see step 4 below and [failures.md](failures.md)). Read them as a first measurement; step 4 gives the settled ones.
+
 From `notebooks/step2_dimensionless_inputs.ipynb`, run on 12 Dec. It uses step 1's yardstick: walk-forward inside the training period (1,382 days, 19 Oct 2020 to 31 Jul 2024), a 0.1% fee, a 1-day hold and 5 seeds. **The test period was not used.** Only the inputs change; the label and the Random Forest are Model A's. Three changes were tried one at a time, in the plan's order, with a rule set before running: keep a change only if it raises the median final value **and** is ahead on at least 4 of the 5 seeds.
 
 Over the same days, buy-and-hold turned $1 into **$5.50** and the trend rule into **$9.24**.
@@ -148,7 +152,7 @@ Over the same days, buy-and-hold turned $1 into **$5.50** and the trend rule int
 
 **What it shows:**
 - **Change a helped a little.** The gain ($4.88 against $4.33) is small next to the seed noise, so it's a lead.
-- **The physics inputs beat their control on all 5 seeds.** Model A beat Model B by a median $1.02; A + change a beat Model B by $1.99. On 8 Dec, one train-once run showed only $1.10 against $1.08.
+- ~~**The physics inputs beat their control on all 5 seeds.**~~ **Withdrawn 13 Dec:** with settled inputs, Model A made $3.42 against Model B's $3.67, ahead on only 2 of 5 seeds (step 4). As first measured: Model A beat Model B by a median $1.02; A + change a beat Model B by $1.99. On 8 Dec, one train-once run showed only $1.10 against $1.08.
 - **Retraining had already removed most of the drift.** The median quarter had 0% of test days outside the training range for every input. In the worst quarter: MACD up to 87%, Velocity 26%, the log-price inputs 1% or less.
 - **Change c hurt Model A2 but helped the control** ($3.23 against $3.00). Why is untested.
 - **Still not consistent:** in 2022, A + change a made $0.70 against Model A's $0.82, but it did better in 2023 and 2024. It's still behind buy-and-hold and the trend rule.
@@ -156,6 +160,8 @@ Over the same days, buy-and-hold turned $1 into **$5.50** and the trend rule int
 Full tables: `results/step2_dimensionless/`.
 
 ## Step 3 for Model A2: the label (exploratory)
+
+> **Corrected 13 Dec:** these numbers used inputs that were still settling in Oct–Dec 2019 (see step 4 below and [failures.md](failures.md)). Read them as a first measurement; step 4 gives the settled ones.
 
 From `notebooks/step3_label.ipynb`, run on 13 Dec. It starts from step 2's version and changes only the label, then the holding period. The yardstick is step 1's: walk-forward inside the training period, a 0.1% fee and 5 seeds. **The test period was not used.**
 - **Days:** 1,380, 19 Oct 2020 to 29 Jul 2024. This step stops 2 days earlier than steps 1–2, so a 7-day label stays inside the training period.
@@ -180,11 +186,60 @@ From `notebooks/step3_label.ipynb`, run on 13 Dec. It starts from step 2's versi
 - **Buy precision was 26.8%, against a base rate of 23.8%.** That's 3 points above guessing; earlier versions managed about 1.5.
 - **The 6 Dec lead for 7 days didn't hold up** under this yardstick.
 - **Holding 5 days lost again.**
-- **The label helped the control too** ($3.00 → $4.69). The physics inputs still beat it on all 5 seeds (median +$1.17), but by only 2 points in test 2.
+- **The label helped the control too** ($3.00 → $4.69). As first measured, the physics inputs still beat it on all 5 seeds (median +$1.17), but by only 2 points in test 2. With settled inputs (step 4): +$0.76, ahead on 4 of 5 seeds.
 - **2022 is still weak:** $0.70 against the control's $0.88.
 - **Still behind the trend rule.**
 
 Full tables: `results/step3_label/`.
+
+## Step 4 for Model A2: more history, and a correction (exploratory)
+
+From `notebooks/step4_more_history.ipynb`, run on 13 Dec. It uses the new file `data/btc_daily_2014.csv` (Yahoo BTC-USD from 17 Sep 2014), which is identical to `data/btc_daily.csv` on every day from 1 Sep 2019.
+- **Test days:** every version is tested on exactly step 3's days (1,380 days, 19 Oct 2020 to 29 Jul 2024), with the same quarters, a 0.1% fee, a 1-day hold and 5 seeds.
+- **Keep rule:** the same as before.
+- **Not used:** the test period.
+- **Benchmarks over these days:** buy-and-hold turned $1 into $5.69; the trend rule $9.56.
+
+**A correction to steps 1–3: unsettled inputs at the start of training.**
+- **What went wrong:** RSI, MACD and ATR are running averages. Calculated from `data/btc_daily.csv`, which starts on 1 Sep 2019, they had not settled by Oct–Dec 2019. They were up to about 14–25% off the values calculated from 2014. By Jul 2020 the difference was below one part in a billion.
+- **Why it mattered:** those ~70 unsettled rows were in every training set of steps 1–3. Removing the error, and changing nothing else, moved step 3's results by −22% to +14% per seed.
+- **The re-measure:** with settled inputs (calculated from 2014, learning from 20 Oct 2019 as before):
+
+| Version (settled inputs) | $1 became: median | As first measured (steps 1–3) |
+| --- | --- | --- |
+| Model A | $3.42 | $4.33 |
+| Model B | $3.67 | $3.00 |
+| Step 2 version (log-price velocity) | $3.82 | $4.88 |
+| Step 3 version (+ first-touch label) | $5.33 | $6.02 |
+| Control for step 3's version (no physics inputs) | $4.22 | $4.69 |
+
+- **Steps 2 and 3's keep decisions still hold:** each is ahead on 4 of 5 seeds.
+- **Model A no longer beats Model B:** $3.42 against $3.67, ahead on 2 of 5 seeds. The "physics helps on every seed" finding of steps 2–3 is withdrawn.
+- **Step 3's version still beats its control:** median +$0.76, ahead on 4 of 5 seeds.
+- **The changes are small next to the noise.** Changing about 70 early training rows by a few percent moved results by up to ±22% per seed. Differences of this size between versions shouldn't be trusted without more evidence.
+
+**The two step-4 changes** (starting from step 3's version with settled inputs, $5.33):
+
+| Change | $1 became: median (lowest–highest seed) | Test 2 | Decision |
+| --- | --- | --- | --- |
+| Learn from Nov 2014 instead of Oct 2019 | $4.11 ($3.05–6.19) | 98% | dropped (1 of 5) |
+| MACD ÷ price, tried again | $4.95 ($3.48–5.91) | 97% | dropped (2 of 5) |
+
+**Report only: walking forward through 2016–2020.** The version that learns from 2014 was walked forward from 25 Jan 2016. These years were new to the project. No decision used them.
+
+| Year | Model | Its control (no physics) | Buy-and-hold | Trend rule |
+| --- | --- | --- | --- | --- |
+| 2016 | $1.82 | $1.39 | $2.46 | $2.29 |
+| 2017 | $3.74 | $1.89 | $14.18 | $6.61 |
+| 2018 | $0.58 | $0.37 | $0.27 | $0.66 |
+| 2019 | $1.12 | $1.24 | $1.87 | $1.86 |
+| 25 Jan 2016 – 18 Oct 2020 | **$6.62** | $1.49 | **$29.31** | **$31.03** |
+
+- **The model fell far behind buy-and-hold and the trend rule in the 2017 boom.**
+- **In the 2018 crash it lost less than buy-and-hold** ($0.58 against $0.27), but not less than the trend rule ($0.66).
+- **The physics inputs helped a lot in these years** ($6.62 against $1.49 for the control).
+
+Full tables: `results/step4_more_history/`.
 
 ## Limitations to state
 
@@ -197,6 +252,7 @@ These are draft points for the documentation team's limitations list. The reason
 - **Some inputs are in dollars.** Velocity, acceleration and MACD are dollar amounts, and test-period prices ($54k–$125k) are far above most training prices ($5k–$73k). A Random Forest can't extrapolate beyond the values it trained on. Only RSI and spring stretch are unit-free.
 - **Price source:** Yahoo's BTC-USD is an average across many exchanges (from CoinMarketCap), not one exchange's tradeable price.
 - **The 5-day label overlaps the train/test boundary slightly** (a small effect over about 2,500 days).
+- **The first ~10 weeks of training data have unsettled inputs.** `data/btc_daily.csv` starts on 1 Sep 2019, so RSI, MACD and ATR are still settling in Oct–Dec 2019 (up to about 14–25% off). This affects Models A and B; Model A2 calculates its inputs from the 2014 file instead (13 Dec).
 - **Event and news data aren't in the models yet.** They are the abstract's stated novelty and come after the pitch.
 - **These are learning models, not ready for trading.**
 
