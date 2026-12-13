@@ -1,0 +1,11 @@
+News sentiment notes
+Source:        Google News RSS search, q = bitcoin after:D before:D+1, one request per day D, 2019-07-01 to 2026-12-12
+               collected 13-14 Dec 2026 by scripts/collect_google_news.py (2722 requests in the saved file)
+Raw file:      data/news/google_news_bitcoin_headlines.jsonl.gz, fingerprint 31d6289e1856e6dfa440df04a6401a20be89ae013c7b5eeaaeba7cfdfa75c496 (SHA-256)
+Headlines:     44769 after removing duplicates; days with at least one: 2713 of 2721
+Timing rule:   exact time stamp -> its UTC day; date-only stamp (07:00 or 08:00 GMT) -> the next day
+AI model:      ProsusAI/finbert (transformers 5.27.1, torch 2.15.0+cpu);
+               score = P(positive) - P(negative)
+Daily file:    data/news_sentiment_daily.csv (Date, n = headlines available that day, score_sum = sum of their scores)
+Scored file:   data/news/google_news_bitcoin_headlines_scored.csv.gz
+Not used:      GDELT (rate-limited every request from this session)

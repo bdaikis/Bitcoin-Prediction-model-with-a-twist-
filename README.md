@@ -71,6 +71,8 @@ data/
   event_calendar.csv         Scheduled Fed decision days, 2019-2026
   market_and_event_data_notes.txt
                              Sources, dates and fingerprints for the seven items above
+  news_sentiment_daily.csv   News tone per day: number of Bitcoin headlines and the sum of their FinBERT scores
+  news/                      The collected headlines (Google News, Jul 2019 to 12 Dec 2026), the scored headlines, and notes
 notebooks/
   00_get_data.ipynb          Downloads the data and checks it (already run; don't re-run)
   00b_get_data_2014.ipynb    Downloads the longer history from 2014 and checks it (already run; don't re-run)
@@ -97,6 +99,9 @@ notebooks/
                              Exploratory: trend strategies, long and short, on Bitcoin and 16 coins (plan frozen first)
   step8b_round2_temperature_on_trend.ipynb
                              Exploratory: temperature sizing on the 50-day rule (added after seeing step 8)
+  00e_get_news_sentiment.ipynb
+                             Scores the collected headlines with FinBERT, an AI language model (already run; don't re-run)
+  step9_events_and_ai.ipynb  Exploratory: news, events and the AI feature; AI filters on Bitcoin and 16 coins (plan frozen first)
   paper_trading.ipynb        Paper-trading log from 13 Dec 2026: re-run this one any day
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
@@ -119,8 +124,9 @@ results/
   final_check/               Outputs of the final check (not official results)
   step8_trend_family/        Outputs of step 8 (not official results)
   step8b_round2/             Outputs of step 8b (not official results)
+  step9_events_and_ai/       Outputs of step 9 (not official results)
 paper_trading/               The paper-trading log: positions from 13 Dec 2026, no real money
-scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment
+scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 ```

@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 14 Dec | A check in the news notebook failed because its pass mark was stricter than its wording | Bug | Pass mark corrected and the change stated; no score changed |
 | 14 Dec | The headline file was almost frozen one request short, with uneven coverage | Bug | Caught by a coverage check before any result was seen; the full collection is used |
 | 14 Dec | Shorting lost money on the 16 other coins, with 18 wipe-outs | Method | Reported; shorts dropped from further candidates |
 | 14 Dec | The CME futures premium can't be measured day by day from Yahoo data | Data | A constant 5% a year used instead, with sensitivity |
@@ -134,6 +135,11 @@ Finding problems is part of doing science; several of these make good Q&A answer
 - **What happened:** uncommented as written, the XGBoost line stops with an error. XGBoost needs the classes numbered 0, 1, 2, but our labels are −1, 0, +1. With only the labels shifted, it runs, but says "hold" on 672 of 751 test days, because XGBoost has no `class_weight='balanced'` option.
 - **Fix:** shift the labels by +1 for training (and back by −1 after predicting), and pass `sample_weight=compute_sample_weight('balanced', y)`.
 - **Lesson:** a commented-out line in a starter notebook is an idea, not tested code.
+
+### 14 Dec: a check failed because its pass mark was stricter than its wording
+- **What happened:** the news notebook checks that FinBERT gives three test sentences "the obvious sign". The code asked for a score beyond ±0.5. "Bitcoin crashes 20% as investors panic" scored −0.48. That is clearly negative, but the check printed PROBLEM.
+- **Fix:** the pass mark is now ±0.2, the line the same notebook already uses for "close to neutral". No headline score changed, and the notebook was run again so its saved output matches its code.
+- **Lesson:** set a check's pass mark from what it is meant to test, before running it. Changing a pass mark after a failure is only fair if the reason is written down.
 
 ### 14 Dec: the headline file was almost frozen one request short, with uneven coverage
 - **What happened:** the collector asks Google News for one day at a time, in three passes. To save time, a copy was to be frozen after two passes, at "1,814 requests". The right count was 1,815, so the copy missed the request for 10 Dec 2026. A second check showed that two passes also cover the dates unevenly: one date in three is asked for twice, the others once.
