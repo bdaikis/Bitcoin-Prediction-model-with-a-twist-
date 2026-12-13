@@ -26,6 +26,11 @@ Models A and B are learning models, built to understand the method; better model
 - **Backtest rule, both teams:** a sell signal (−1) means **cash** (sell and sit out), not short. Hold (0) also means out of the market, as in Dr. Raif's position rule; only a buy (+1) puts money in. A signal on day t earns day t+1's return. No trading fee. Slides state that we used cash and why; shorting is a next step.
 - **Dropped until after the pitch:** short vs cash comparison, fees, max drawdown, number of trades, win rate, testing whether A's lead over B beats chance, t-tests, random-walk price simulations.
 
+### After the pitch: Model A2 (13 Dec)
+- **The group is fine with any changes the model team makes to the model, and will adjust** (13 Dec). The Model A2 plan under Open is therefore being carried out step by step, without asking for approval at each step.
+- **What stays frozen:** Model A, Model B, their files in `results/`, and `data/btc_daily.csv` remain the 8 Dec record.
+- **Data:** new data goes in **new files**. `data/btc_daily_2014.csv` (Yahoo BTC-USD from 17 Sep 2014) was added on 13 Dec. It is identical to `data/btc_daily.csv` on every shared day.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
@@ -110,3 +115,10 @@ Models A and B are learning models, built to understand the method; better model
     6. **Challengers, not replacements:** XGBoost with strong regularisation (shallow trees, small learning rate), and logistic regression as a simple check. Keep the Random Forest unless a challenger wins on the folds. On 3 Dec, XGBoost was behind on the practice exams (84% vs 97%).
     7. **New physics inputs, a few at a time:** spring stiffness θ (above), "temperature" (volatility as a fraction of price, including Garman–Klass volatility from daily open/high/low/close), kinetic energy ½v², and where the close sits in the day's range (a reversal trace in daily data).
   - **Intraday data (a separate study, not the first fix).** The label is a 5-day swing, and minute-by-minute crashes already show in the daily high, low and ATR. Yahoo gives hourly data for only the last 730 days and 1-minute data for only 7 days at a time. Binance's free bulk files (data.binance.vision) go back years, but they are one exchange's BTCUSDT price. Binance's live API often blocks US cloud servers, which may include Colab. Try 4-hour bars only after steps 1–3.
+- **Lessons from how professionals trade Bitcoin (suggestions, 13 Dec; from [research_who_profits.md](research_who_profits.md)).** The review finds that steady profits mostly come from structure (market making, basis and funding trades, licensed ETF dealing), not from predicting price. On daily data, trend following has the best evidence, mainly because it sits out crashes. Suggested for Model A2:
+  - **Make the trend rule an official benchmark,** fixed before any final test. Check whether 20-, 100- and 200-day versions agree with the 50-day one; if only 50 works, it may be luck.
+  - **Report risk, not just final dollars:** maximum drawdown, Sharpe ratio, time in the market and the year-by-year table.
+  - **Find each strategy's break-even fee** (the cost per trade at which its edge disappears), and count trades per year.
+  - **Count every version tried,** and be wary of gains smaller than the seed-to-seed spread. Use the test period once.
+  - **No leverage, and a cap on position size,** if anything is ever traded for real.
+

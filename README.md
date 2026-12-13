@@ -46,6 +46,7 @@ Each team's step-by-step brief lives in the shared [SIX1022 Team Task Briefs](ht
 | [docs/failures.md](docs/failures.md) | Bugs, traps and lessons | Whoever finds the problem |
 | [docs/method.md](docs/method.md) | How the data, features, label, models and tests work | Model building team |
 | [docs/glossary.md](docs/glossary.md) | Plain-language definitions | Anyone |
+| [docs/research_who_profits.md](docs/research_who_profits.md) | Research review (13 Dec): do quants and big players consistently make money trading Bitcoin, and how? Built from search summaries, so check numbers against the sources | Model building |
 | [docs/SIX1022_Slide_Facts.docx](docs/SIX1022_Slide_Facts.docx) | Bhanu's answers to the documentation team's slide questions (4 Dec) | Bhanu |
 
 ## What's in the repo
@@ -54,8 +55,11 @@ Each team's step-by-step brief lives in the shared [SIX1022 Team Task Briefs](ht
 data/
   btc_daily.csv              The one Bitcoin data file every model notebook loads (downloaded once, 30 Nov)
   btc_daily_notes.txt        Where and when it was downloaded, rows, date range
+  btc_daily_2014.csv         Longer history for Model A2 (17 Sep 2014 to 31 Aug 2026); same values as btc_daily.csv from 2019
+  btc_daily_2014_notes.txt   Where and when it was downloaded, and its checks
 notebooks/
   00_get_data.ipynb          Downloads the data and checks it (already run; don't re-run)
+  00b_get_data_2014.ipynb    Downloads the longer history from 2014 and checks it (already run; don't re-run)
   model_A_vs_B.ipynb         Builds Model A (Part 1) and Model B (Part 2): the official models
   ml_testing.ipynb           Starter notebook for the ML testing team (saved without outputs)
   experiments_atr_xgboost_indicators.ipynb

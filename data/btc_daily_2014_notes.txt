@@ -1,0 +1,12 @@
+BTC data notes (longer history, for Model A2 step 4)
+Ticker:            BTC-USD (Yahoo Finance via yfinance 1.8.0)
+Requested range:   start=2014-09-01, end=2026-09-01 (end date not included)
+Actual range:      2014-09-17 to 2026-08-31
+Rows:              4367
+Missing days:      0
+Columns:           Close, High, Low, Open, Volume
+Same as data/btc_daily.csv from 2019-09-01: True (every value, 2557 days)
+Fingerprint:       fb94db8a3d2e7f571e142329e655fab546f14dad509ce7411fb114e156be5ab2 (SHA-256)
+Downloaded on:     2026-12-13
+pandas version:    3.0.5
+data/btc_daily.csv is unchanged.
