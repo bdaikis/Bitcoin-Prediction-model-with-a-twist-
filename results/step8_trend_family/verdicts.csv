@@ -1,0 +1,6 @@
+,Panel B,Panel A,"Bitcoin, perp window","Bitcoin, CME window","Bitcoin, full history",passes on the panel?
+P1 Blend,no win,no win,no win,no win,no win,no
+P2 Blend + temperature,no win,Tier 2: risk-adjusted win,no win,no win,Tier 2: risk-adjusted win,no
+P3 Blend long/short,no win,(needs shorts),no win,no win,(needs shorts),no
+P4 Blend long/short + temperature,no win,(needs shorts),no win,no win,(needs shorts),no
+F1 Trend-50 long/short,no win,(needs shorts),no win,no win,(needs shorts),no

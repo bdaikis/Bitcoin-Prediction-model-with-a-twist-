@@ -1,6 +1,6 @@
 # Results
 
-The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 13 Dec 2026.*
+The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 14 Dec 2026.*
 
 ## How much to trust each number
 
@@ -407,6 +407,41 @@ From `notebooks/final_check_model_A2.ipynb`, run on 13 Dec, following a plan com
 - **The 50-day trend rule beat buy-and-hold in both stretches,** with about half the worst fall. It is the only idea in this project that held up out of sample. It is still one rule on one market path.
 
 Full tables: `results/final_check/`.
+
+## Step 8: a physics trend family and futures, on Bitcoin and 16 other coins (exploratory)
+
+From `notebooks/step8_trend_family_and_futures.ipynb`, run on 14 Dec. The plan was frozen first (commit `73d251a`; see [decisions.md](decisions.md)): the candidates, costs, data and what counts as "better" were fixed before anything was computed.
+- **Costs:** fee 0.1%. Shorts are held as futures, with real Binance perpetual-swap funding.
+- **The 16 other coins** were chosen by rule (the top 20 of 12 Nov 2017) and had never been used in this project.
+- **The code was checked first:** it reproduces the known trend-rule and buy-and-hold figures, and matches a hand-worked example.
+
+**Strategies:** B0 buy-and-hold; B1 the 50-day trend rule; P1 a blend of 20/50/100/200-day trend signals; P2 = P1 with temperature sizing (hold less when volatility is above its usual level); P3 and P4 = long/short versions of P1 and P2; F1 = long/short on the 50-day average.
+
+| | Bitcoin, 18 Apr 2015 – 12 Dec 2026 | | | Bitcoin, 2020 – Nov 2026 | | | 16-coin panel, 2020 – Nov 2026 | | |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Strategy** | **$1 became** | **Sharpe** | **Worst fall** | **$1 became** | **Sharpe** | **Worst fall** | **$1 became** | **Sharpe** | **Worst fall** |
+| B0 Buy-and-hold | $212.91 | 1.03 | −83% | $8.26 | 0.82 | −77% | $2.93 | 0.60 | −86% |
+| B1 Trend-50 | $715.63 | 1.43 | −58% | $24.54 | 1.34 | −57% | $7.14 | 0.83 | −61% |
+| P1 Blend | $403.30 | 1.37 | −54% | $10.78 | 1.10 | −52% | $4.77 | 0.72 | −65% |
+| P2 Blend + temperature | $225.27 | 1.53 | −46% | $8.28 | 1.12 | −46% | $4.65 | 0.79 | −53% |
+| P3 Blend long/short | needs shorts | | | $4.92 | 0.71 | −57% | $0.99 | 0.28 | −78% |
+| P4 Blend long/short + temperature | needs shorts | | | $7.06 | 0.89 | −42% | $1.77 | 0.41 | −63% |
+| F1 Trend-50 long/short | needs shorts | | | $22.87 | 1.06 | −61% | $1.75 | 0.45 | −78% |
+
+**Other windows:**
+- **16-coin panel, long-only, Jun 2018 – Dec 2026:** B0 $0.71 (Sharpe 0.35, worst fall −86%); B1 $6.08 (0.69, −61%); P1 $4.94 (0.65, −67%); P2 $5.02 (0.71, −54%).
+- **Bitcoin with the CME cost model** (shorts earn a constant 5% a year; 2018 – Dec 2026): B1 $29.98 (Sharpe 1.12, −57%); F1 $42.05 (0.97, −62%); P4 $18.23 (0.97, −42%).
+
+**What it shows:**
+- **No candidate passed the frozen rule.** The 50-day trend rule stayed the best method.
+- **Shorting made things worse.** On the 16 coins, each long/short version ended far below its long-only version, and shorts were wiped out 18 times. On Bitcoin, shorts helped in 2022 and 2026 and hurt in the other years.
+- **The blend lost to the single 50-day rule:** on 11 of the 16 coins, and in every Bitcoin window.
+- **Temperature sizing raised the Sharpe ratio and cut the worst fall in all five datasets** (P2 against P1), but made less money on Bitcoin without leverage.
+- **Luck check (White's Reality Check):** against the trend rule, p = 0.67 to 0.99; against buy-and-hold, p = 0.11 to 0.47. Nothing is statistically supported.
+- **The trend rule against buy-and-hold, for reference:** its Sharpe lead disappears in 1–3% of resampled histories on Bitcoin, 7% on the long-only panel and 17% on the 2020–2026 panel.
+- **Holding longs on perpetual swaps is costly.** It cut B1 from $24.54 to $12.72, because Bitcoin funding averaged 11.6% a year over 2020–2026 (30.6% in 2021, 3.4% in 2026).
+
+Full tables: `results/step8_trend_family/`.
 
 ## Limitations to state
 

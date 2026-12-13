@@ -1,6 +1,6 @@
 # Failures, bugs and lessons
 
-What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 13 Dec 2026.*
+What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 14 Dec 2026.*
 
 Finding problems is part of doing science; several of these make good Q&A answers. **Add an entry** whenever you hit a problem, even a small one: the date, what happened, the fix, and the lesson.
 
@@ -8,6 +8,10 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 14 Dec | Shorting lost money on the 16 other coins, with 18 wipe-outs | Method | Reported; shorts dropped from further candidates |
+| 14 Dec | The CME futures premium can't be measured day by day from Yahoo data | Data | A constant 5% a year used instead, with sensitivity |
+| 14 Dec | The Fed calendar reader silently missed half the meetings | Bug | Caught by a count check; fixed |
+| 14 Dec | Two news and event sources couldn't be reached | Data | Google News used for headlines; CPI release days dropped |
 | 13 Dec | Model A2's gains on the training years vanished on new days | Method | Found by the frozen final check; reported as a negative result |
 | 13 Dec | Inputs still settling in the first training months changed results by up to ±22% per seed | Method | Inputs now calculated from the 2014 file; one finding withdrawn |
 | 12 Dec | Shuffled-signal random traders are unfair when the model holds for several days | Method | Replaced by shuffled trips |
@@ -26,6 +30,29 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 14 Dec: shorting lost money on the 16 other coins
+- **What happened:** the long/short strategies were tested on 16 coins with real funding rates. Each one ended far below its long-only version (for example $1.75 against $7.14 for the 50-day rule). Shorts were wiped out 18 times, on days when a coin's high was 90% or more above the previous close.
+- **Why:** small coins can double in a day, and a short's loss has no ceiling. Downtrends in these coins are also full of sharp bounces.
+- **Lesson:** "earn when the price falls" sounds symmetrical to "earn when it rises", but it isn't. The most a long can lose is 100%; a short can lose more than that in a day.
+
+### 14 Dec: the CME futures premium can't be measured day by day from Yahoo data
+- **What happened:** the plan was to measure the CME basis from Yahoo's `BTC=F` and `BTC-USD`. But the two closes are 2–3 hours apart. That adds about 1.5% of noise a day to a premium of about 0.3%, and the yearly estimates came out impossible (−20% a year in 2018–2019).
+- **What we did:** used only what the data supports, the average rise of the premium with days to expiry (about 4–5% a year). The CME cost model is a constant 5% a year, with 0% and 10% shown.
+- **Lesson:** two prices can only be compared if they were taken at the same moment.
+
+### 14 Dec: the Fed calendar reader silently missed half the meetings
+- **What happened:** the first version of the code that reads the Fed's meeting dates found only 4 meetings a year from 2021 on. The page gives alternate rows a different label, and the code only looked for one of them.
+- **How it was found:** the notebook checks that there are 8 scheduled meetings a year. It printed PROBLEM.
+- **Lesson:** when reading data from a web page, always check a count you already know.
+
+### 14 Dec: two news and event sources couldn't be reached
+- **What happened:**
+  - GDELT, the news database planned for headlines, rate-limited every request from this session.
+  - The official pages for US inflation (CPI) release dates refused or dropped every request.
+- **What we did:**
+  - **Headlines:** they come from Google News instead. Its older headlines carry only a date, so they are counted one day late to be safe.
+  - **CPI days:** dropped. The dates were not typed from memory, because wrong dates would quietly spoil the test.
 
 ### 13 Dec: Model A2's gains on the training years vanished on new days
 - **What happened:** steps 2–7 raised Model A2 from $3.42 to $6.79 on 2020–2024, beating buy-and-hold with about half the worst fall. Then the frozen version was scored once on 6 Aug 2024 – 26 Aug 2026. There it made $1.09, against $1.41 for buy-and-hold, $1.13 for its own control and $1.15 for Model A. It answered "no" to all five frozen questions.

@@ -134,6 +134,28 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - Every number is reported, good or bad.
 - If a new candidate is added after seeing results, it is labelled "added after seeing results" and joins the luck-check count.
 
+**Stage 1 done (14 Dec, 01:15 Kuala Lumpur time)** in `notebooks/step8_trend_family_and_futures.ipynb` (numbers in [results.md](results.md)).
+- **No candidate passed.** The 50-day trend rule stayed the best method on Bitcoin and on the 16-coin panel. The luck check supports none of the five (p from 0.67 to 0.99 against the trend rule).
+- **Shorting made things worse,** badly so on the 16 coins.
+- **Temperature sizing** raised the Sharpe ratio and cut the worst fall in all five comparisons, but made less money without leverage.
+- **CME basis:** it couldn't be measured day by day from Yahoo's data, so the CME cost model uses a constant 5% a year (0% and 10% as sensitivity).
+- **CPI release days:** they couldn't be collected, so the "event tomorrow" input uses Fed decision days only.
+
+**Round 2: added after seeing Stage 1's results (frozen 14 Dec, 01:25 Kuala Lumpur time, before running).** Everything in Round 2 carries the label "added after seeing results".
+- **Why:** temperature sizing helped the blend's risk every time, but the blend was the weaker base. So put it on the stronger base.
+- **P5 Trend-50 + temperature sizing:** B1's position × min(1, typical Temperature ÷ Temperature). No leverage.
+- **P6 Trend-50 + temperature targeting, up to 2× leverage:** B1's position × min(2, typical Temperature ÷ Temperature).
+  - **Why:** it asks whether a risk-adjusted edge can be turned into more money by holding more in calm times.
+  - **Cost:** the part above 1 is held as a futures long and pays real funding (CME model: 5% a year).
+  - **Liquidation:** if the day's low takes a leveraged position's loss to 90% or more, everything is lost that day.
+  - **Where:** only where funding data exists.
+- **Report only:** the single trend lengths 20, 100 and 200 days, to see why the blend lost.
+- **Judged by** the same measures and the same Tier rule, plus:
+  - the luck check over all **seven** candidates tried so far;
+  - a Sharpe-ratio version of the luck check (same resamples; the statistic is the best Sharpe lead), because P5 can only win on risk-adjusted terms;
+  - consistency: on how many of the 16 coins, in how many years, and in both halves of the period, each one beats B1.
+- **Its real test is paper trading** (Stage 3), because the idea came from data it is then scored on.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).

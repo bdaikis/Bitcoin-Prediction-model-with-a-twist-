@@ -1,0 +1,19 @@
+,$1 became,Sharpe,worst fall %,avg position %
+P3 Blend long/short | CME basis 0%,9.7941,0.7473,-58.0429,70.1499
+P4 Blend long/short + temperature | CME basis 0%,16.0559,0.9405,-42.8645,61.251
+F1 Trend-50 long/short | CME basis 0%,33.7235,0.9349,-63.1721,99.9694
+P3 Blend long/short | CME basis 10%,13.203,0.8114,-56.2195,70.1499
+P4 Blend long/short + temperature | CME basis 10%,20.7091,1.0078,-41.8313,61.251
+F1 Trend-50 long/short | CME basis 10%,52.4296,1.0129,-61.1609,99.9694
+B1 Trend-50 | all on perpetual swaps,12.7241,1.1114,-58.1624,54.711
+P1 Blend | all on perpetual swaps,5.5363,0.8472,-57.8093,55.8195
+P2 Blend + temperature | all on perpetual swaps,4.7861,0.8682,-50.9235,50.6804
+P3 Blend long/short | all on perpetual swaps,2.73,0.5371,-62.9084,70.1108
+P4 Blend long/short + temperature | all on perpetual swaps,4.3736,0.7181,-47.6019,61.8482
+F1 Trend-50 long/short | all on perpetual swaps,11.8536,0.8976,-61.9572,99.9604
+B1 Trend-50 | fee 0.25%,20.1264,1.2723,-58.7337,54.711
+P1 Blend | fee 0.25%,8.698,1.0193,-54.3618,55.8195
+P2 Blend + temperature | fee 0.25%,6.6913,1.0184,-48.9852,50.6804
+P3 Blend long/short | fee 0.25%,3.1985,0.5829,-60.7991,70.1108
+P4 Blend long/short + temperature | fee 0.25%,4.6312,0.7376,-45.833,61.8482
+F1 Trend-50 long/short | fee 0.25%,15.3445,0.96,-63.8601,99.9604

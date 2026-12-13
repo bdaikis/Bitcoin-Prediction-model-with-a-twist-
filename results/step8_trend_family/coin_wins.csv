@@ -1,0 +1,6 @@
+,more money than B0,more money than B1,higher Sharpe than B0,higher Sharpe than B1,beats both on money AND Sharpe
+P1 Blend,12,5,9,5,3
+P2 Blend + temperature,13,9,9,6,4
+P3 Blend long/short,5,4,5,4,4
+P4 Blend long/short + temperature,6,4,6,4,4
+F1 Trend-50 long/short,5,0,6,2,0

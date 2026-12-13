@@ -1,0 +1,30 @@
+,,$1 became,Sharpe,worst fall %,avg position %,verdict
+Bitcoin full history,B0,212.9081,1.033,-83.399,99.9765,baseline
+Bitcoin full history,B1,715.6348,1.4268,-58.4696,56.9415,baseline
+Bitcoin full history,P1,403.2953,1.3727,-54.0121,57.6815,no win
+Bitcoin full history,P2,225.2666,1.5322,-46.3582,49.7929,Tier 2: risk-adjusted win
+Bitcoin perp window,B0,8.2601,0.8166,-76.6346,99.9604,baseline
+Bitcoin perp window,B1,24.5439,1.3437,-57.2097,54.711,baseline
+Bitcoin perp window,P1,10.7806,1.1023,-51.6829,55.8195,no win
+Bitcoin perp window,P2,8.2795,1.1151,-46.3582,50.6804,no win
+Bitcoin perp window,P3,4.9215,0.7085,-57.3715,70.1108,no win
+Bitcoin perp window,P4,7.0629,0.8859,-42.41,61.8482,no win
+Bitcoin perp window,F1,22.8652,1.0579,-61.3855,99.9604,no win
+Bitcoin CME window,B0,3.4823,0.5407,-81.5327,99.9694,baseline
+Bitcoin CME window,B1,29.9823,1.1152,-57.2097,50.7038,baseline
+Bitcoin CME window,P1,13.5157,0.9422,-51.6829,51.7365,no win
+Bitcoin CME window,P2,12.475,1.0438,-46.3582,46.1596,no win
+Bitcoin CME window,P3,11.3716,0.7793,-57.1408,70.1499,no win
+Bitcoin CME window,P4,18.2348,0.9741,-42.1584,61.251,no win
+Bitcoin CME window,F1,42.0495,0.9739,-62.1194,99.9694,no win
+Panel A,B0,0.7054,0.3499,-86.499,99.9678,baseline
+Panel A,B1,6.0821,0.6923,-61.4404,41.9422,baseline
+Panel A,P1,4.9435,0.6483,-66.5866,40.9196,no win
+Panel A,P2,5.0188,0.7141,-53.6677,35.702,Tier 2: risk-adjusted win
+Panel B,B0,2.925,0.6008,-86.2388,99.887,baseline
+Panel B,B1,7.1399,0.8265,-60.7775,44.6262,baseline
+Panel B,P1,4.767,0.7191,-65.3627,44.2472,no win
+Panel B,P2,4.6474,0.7883,-52.6214,38.4008,no win
+Panel B,P3,0.9935,0.2775,-78.0845,70.2581,no win
+Panel B,P4,1.7723,0.4062,-62.8617,62.0156,no win
+Panel B,F1,1.7512,0.4497,-77.6108,99.887,no win

@@ -1,0 +1,15 @@
+STEP 8: the physics trend family and futures (Stage 1 of the overnight plan)
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit 73d251a.
+Notebook:      notebooks/step8_trend_family_and_futures.ipynb
+Data:          data/btc_daily_2014_to_dec2026.csv (fingerprint checked); data/panel/ (16 coins); data/funding_daily.csv;
+               data/btc_cme_futures.csv
+Strategies:    B0 buy-and-hold; B1 close > 50-day average; P1 blend of 20/50/100/200-day signals;
+               P2 = P1 x min(1, typical Temperature / Temperature); P3 = 2 x P1 - 1; P4 = P3 x the same factor;
+               F1 = +1/-1 on the 50-day average
+               Temperature = 14-day Garman-Klass volatility; typical = median over all earlier days (at least 200)
+Costs:         fee 0.1% per full buy or sell; shorts as futures: perpetual swap with real Binance funding,
+               or CME with a constant 5% a year basis (Bitcoin only); liquidation if the high is 90% above the last close
+Windows:       Bitcoin full 2015-04-18 to 2026-12-12; perp 2020-01-01 to 2026-11-30; CME 2018-01-01 to 2026-12-12
+               Panel A 2018-06-10 to 2026-12-12; Panel B each coin's funding days (2020-01-01 to 2026-11-30)
+Luck check:    White's Reality Check, stationary bootstrap, 5000 resamples, mean block 20 days, seed 42
+Versions:      pandas 3.0.5, numpy 2.2.6
