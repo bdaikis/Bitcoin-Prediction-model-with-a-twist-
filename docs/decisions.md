@@ -162,6 +162,16 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **P6 (up to 2×) does not pass.** It made more money on Bitcoin, but was worse on the 16 coins, with deeper worst falls everywhere.
 - **Status: P5 is "slightly better on paper, risk-adjusted, not proven".** It goes into the paper-trading log.
 
+**Round 3: the AI filter on the 16 coins (frozen 14 Dec, 01:32 Kuala Lumpur time, before Stage 2 was run).**
+- **Why:** Stage 2 tests the AI filter on Bitcoin, where every day has been looked at before. The Bitcoin model's "sell" vote is a statement about the whole crypto market, and the 16 coins have never been used with any AI or event filter. So they can check whether the filter helps beyond Bitcoin.
+- **Candidates,** for each of the 16 coins (all long-only, so no funding is needed):
+  - **X0, X1:** the coin's 50-day trend rule (B1), in cash whenever the **Bitcoin** Model A2 (X0) or Model A3 (X1) votes "sell" (at least 3 of 5 seeds).
+  - **Y0, Y1:** the same filters on the coin's P5 position.
+- **Window:** the walk-forward days, 19 Oct 2020 – 12 Dec 2026.
+- **It runs whatever Stage 2 shows on Bitcoin,** and is reported either way.
+- **Judged by** the same Tier rule against B0 and B1 on the 16-coin panel, plus the luck check over every candidate computable on that window.
+- **A caution fixed in advance:** the 16 coins move with Bitcoin, so this is a robustness check, not independent proof.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
