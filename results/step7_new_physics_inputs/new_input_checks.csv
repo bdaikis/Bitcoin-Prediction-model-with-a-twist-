@@ -1,0 +1,5 @@
+input,no look-ahead,units,"typical value (median, training days)"
+Spring_Stiffness,OK,none,0.06255303545489437
+Temperature,OK,none,0.02570317054119128
+Kinetic_Energy,OK,none,3.4898819702301794e-05
+Close_Location,OK,none,0.5372059870258125

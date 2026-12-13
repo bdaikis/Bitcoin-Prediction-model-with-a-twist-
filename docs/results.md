@@ -316,6 +316,52 @@ A challenger would replace the forest only with a higher median **and** ahead on
 
 Full tables: `results/step6_challengers/`.
 
+## Step 7 for Model A2: new physics inputs (exploratory)
+
+From `notebooks/step7_new_physics_inputs.ipynb`, run on 13 Dec. It starts from Model A2 after step 6 and adds new inputs one at a time, with the usual keep rule. It uses step 3's 1,380 days, a 0.1% fee, a 1-day hold and 5 seeds. **The test period was not used.** Every new input passed the look-ahead and units checks.
+
+Over these days, buy-and-hold turned $1 into $5.69 and the trend rule into $9.56.
+
+| Change | $1 became: median (lowest–highest seed) | Test 2 | Decision |
+| --- | --- | --- | --- |
+| Model A2 after step 6 | $5.85 ($5.18–6.02) | 98% | starting point |
+| + spring stiffness θ (60-day fit) | $5.55 ($4.83–5.77) | 98% | dropped (1 of 5) |
+| **+ temperature** (Garman–Klass volatility, 14 days) | **$6.79** ($5.46–7.83) | 99% | **kept** (5 of 5) |
+| + kinetic energy ½v² | $6.12 ($5.38–7.02) | 99% | dropped (2 of 5) |
+| + close location in the day's range | $4.75 ($4.61–5.00) | 97% | dropped (0 of 5) |
+| Control: final version without any physics inputs | $3.89 ($3.69–4.33) | 93% | control |
+
+**The whole journey** (same days, retrained every quarter, 0.1% fee; models are the median over 5 seeds):
+
+| Strategy | $1 became | Max drawdown | Sharpe ratio | Days in Bitcoin (of 1,380) |
+| --- | --- | --- | --- | --- |
+| Model A (settled inputs) | $3.42 | −28% | 1.09 | 438 |
+| **Model A2, final** | **$6.79** | **−40%** | **1.54** | 452 |
+| Its control (no physics inputs) | $3.89 | −30% | 1.14 | 507 |
+| Buy-and-hold | $5.69 | −77% | 1.04 | 1,379 |
+| Trend rule (50-day average) | $9.56 | −57% | 1.54 | 756 |
+
+**Trend rule by length** (same days and fee): 20 days $2.90 (Sharpe 0.86); 50 days $9.56 (1.54); 100 days $7.80 (1.39); 200 days $5.69 (1.20).
+
+**Fees** (what $1 became at 0% / 0.1% / 0.25% / 0.5% / 1% per trade):
+- Model A2 (67 trips into Bitcoin): $7.75 / $6.79 / $5.57 / $4.00 / $2.05.
+- Trend rule (34 trips): $10.22 / $9.56 / $8.64 / $7.30 / $5.21.
+- Buy-and-hold: about $5.69 at every fee.
+
+**A physics result:** the spring's half-life (ln 2 / θ) is about **11 days** on a typical day (middle half of days: 8–17 days). In strong trends it goes slack, with half-lives of 40–60+ days. Chart: `results/step7_new_physics_inputs/spring_half_life.png`.
+
+**What it shows:**
+- **Temperature was the biggest single gain in the plan.**
+- **The physics inputs beat their control by +$2.93,** ahead on all 5 seeds.
+- **Against buy-and-hold and the trend rule:**
+  - Model A2 beats buy-and-hold on 4 of 5 seeds, with about half the worst fall.
+  - It matches the trend rule's Sharpe ratio with a smaller worst fall.
+  - But it ends with less money than the trend rule, and it is more sensitive to fees.
+- **2022 is still weak:** $0.65.
+- **Not yet a result.** About 22 versions have been tried on these days, so the final score is optimistic until it's tested once on unseen data (Open in [decisions.md](decisions.md)).
+
+Full tables: `results/step7_new_physics_inputs/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).

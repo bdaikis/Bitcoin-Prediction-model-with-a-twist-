@@ -219,3 +219,22 @@ For changes 2–4, the option with the best median was compared with the current
 - **Logistic regression:** inputs standardised first (average 0, spread 1), balanced class weights, `C = 1`.
 
 The settings were fixed before running. A challenger would replace the Random Forest only with a higher median and ahead on at least 4 of 5 seeds. Neither did. Each model was also compared with itself without the physics inputs.
+
+## 17. Step 7 for Model A2: new physics inputs
+
+`notebooks/step7_new_physics_inputs.ipynb` (13 Dec, exploratory) keeps everything from step 6 and tries four new inputs, one at a time, with the usual keep rule. All four have no units, and none uses future prices (both checked).
+
+| Change | Input | Formula | Kept? |
+| --- | --- | --- | --- |
+| 1 | `Spring_Stiffness` (θ) | Fit x(t) ≈ φ·x(t−1) over the last 60 days, where x = `Spring_Stretch`: φ = Σ x(t)x(t−1) ÷ Σ x(t−1)², kept between 0.01 and 0.999. Then θ = −ln φ per day. Half-life = ln 2 / θ | No |
+| 2 | `Temperature` | Garman–Klass volatility: square root of the 14-day average of ½[ln(H/L)]² − (2 ln 2 − 1)[ln(C/O)]² | **Yes** |
+| 3 | `Kinetic_Energy` | ½ × `Velocity_log`² | No |
+| 4 | `Close_Location` | (Close − Low) ÷ (High − Low); 0.5 if High = Low | No |
+
+**Model A2, final:**
+- **Inputs:** RSI, three MACD columns, `Velocity_log`, `Acceleration_log`, `Spring_Stretch`, `Temperature` (from the 2014 file).
+- **Label:** first touch, 5 days, ± 1.5 × ATR(14).
+- **Model:** Random Forest (500 trees, depth 5, balanced), retrained every 91 days on everything since 20 Oct 2019, with a 5-day gap.
+- **Trading:** hold 1 day after a buy.
+
+Its control drops every physics input.

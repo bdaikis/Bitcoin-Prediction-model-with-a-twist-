@@ -21,7 +21,9 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Feature (input)** | A number the model looks at to make its prediction. | A has 7, B has 4 (see [method.md](method.md)). |
 | **Feature importance** | How much a Random Forest relied on each input. | `results/feature_importance_A.png`, `_B.png`. |
 | **Max drawdown** | The worst fall from a previous peak, in %. Buy-and-hold Bitcoin fell 77% at worst in 2020–2024. | Reported from step 5. Funds are judged on it. |
+| **Garman–Klass volatility** | An estimate of how much the price jiggles each day, using the open, high, low and close, not just the close. | Model A2's `Temperature` input (step 7). |
 | **Gradient boosting** | Building trees one after another, each one fixing the mistakes of the trees so far. XGBoost is a popular version. | Tried in step 6 as a challenger; lost to the Random Forest. |
+| **Half-life** | How long something takes to fall to half its size. For the spring: ln 2 ÷ stiffness θ. | A stretch from the 25-day average halves in about 11 days on a typical day (step 7). |
 | **Hooke's law** | A spring pulls back with a force proportional to how far it's stretched: F = −kx. | The idea behind Spring_Stretch: prices far from their average tend to snap back. |
 | **Hyperparameter** | A setting chosen before training, not learned from data (number of trees, depth...). | Model A keeps Dr. Raif's: 100 trees, depth 5. |
 | **Label (target)** | The right answer the model learns to predict. | +1 buy, 0 hold, −1 sell, from the price 5 days later. |
@@ -47,6 +49,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **SMA (Simple Moving Average)** | The average closing price over the last N days. | SMA_25 is the "equilibrium" for Spring_Stretch. |
 | **Spring stretch** | (Close − SMA_25) ÷ SMA_25: how far the price is from its 25-day average, as a fraction. | A physics input in Model A. |
 | **Swing point** | A moment just before the price makes a big move up or down. | What the models try to predict. Defined by the label rule. |
+| **Temperature** | In a gas, how hard the molecules jiggle. Here: how hard the price jiggles (Garman–Klass volatility). | Model A2's best new input (step 7). |
 | **Test period** | The last 30% of dates, kept hidden while training: 6 Aug 2024 to 26 Aug 2026. | All official scores come from here. |
 | **Training period** | The first 70% of dates, which the model learns from: 20 Oct 2019 to 5 Aug 2024. | |
 | **Trend following** | Owning an asset while its price is rising, e.g. while it's above its 50-day average. | Model A mostly behaves like this (step 1, 12 Dec). |
