@@ -177,6 +177,24 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **A timing control for every AI filter.** Round 2 showed that a strategy can look safer just by holding less. So each filter is also compared with 1,000 copies of itself whose sell days are slid to random places on the calendar (at least 30 days away, seed 42). The count of sell days and how they clump stay the same; only the timing is broken. A filter whose timing carries information should beat 95% or more of the copies. About 50% means its timing is worth nothing.
 - **The headline file uses the full collection.** The collector asks for one day at a time, in three passes. The first plan was to stop after two passes to save time. A check of the saved file showed that two passes cover the dates unevenly (one date in three is asked for twice, the others once). So the run waits for all three passes, where every date is asked for twice.
 
+**Stage 2 and Round 3 were run once (14 Dec, 03:49–04:00 Kuala Lumpur time; the raw output is commit `0b42f27`).** In short: the event inputs made Model A2 worse; the AI filter hurt on Bitcoin; on the 16 coins the Model A2 filter passed the frozen Tier rule over the whole window. The full record is under "Stage 2 and Round 3 done" below.
+
+**Round 4: Bitcoin's own trend as the filter (frozen 14 Dec, 04:05 Kuala Lumpur time, before anything was run on days before 19 Oct 2020).**
+- **Where it came from.** A first check split Round 3's result at 29 Jul 2024, the last day used to design Model A2. The Model A2 filter's lead was all in the design years. After them it lost to the plain 50-day rule ($0.88 against $1.27). As a one-line control, the same test was run with **Bitcoin's own 50-day trend** as the filter. The control held on both sides of the split ($3.89 against $2.52 before, $1.38 against $1.27 after).
+- **So this round is "added after seeing results".** The candidates below have been seen on 19 Oct 2020 – 12 Dec 2026. Nothing has been looked at before 19 Oct 2020.
+- **Candidates,** for each of the 16 coins (all long-only):
+  - **Z1:** the coin's 50-day trend rule (B1), in cash whenever Bitcoin's close is not above Bitcoin's own 50-day average.
+  - **Z2:** the same filter on the coin's P5 position.
+  - **W1** (report only): hold the coin whenever Bitcoin is above its 50-day average, ignoring the coin's own trend.
+- **The test:** the same Tier rule against B0 and B1 on the 16-coin panel, on
+  - **the unseen block,** 10 Jun 2018 – 18 Oct 2020;
+  - the whole panel window, 10 Jun 2018 – 12 Dec 2026.
+- **To be called "better on paper", a candidate must pass on both.** If it fails on the unseen block, it is dropped.
+- **Also reported:** each calendar year, the count of coins, the timing control (1,000 copies of Bitcoin's trend signal slid to random times), and the luck check over every long-only strategy tried on the panel that can be worked out from 2018 (P1, P2, P5, the three single trend lengths, Z1, Z2, W1 = 9). The AI filters need the model, which starts in Oct 2020, so they are not in this count.
+- **Limits fixed in advance:**
+  - For Bitcoin itself this filter changes nothing (Z1 on Bitcoin is just B1). It can only say something about trading other coins.
+  - The panel has been used several times tonight. Only the 2018–2020 block is new for this rule, and it is short (2.4 years).
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
