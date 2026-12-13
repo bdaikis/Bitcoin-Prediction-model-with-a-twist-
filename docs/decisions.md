@@ -195,6 +195,20 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
   - For Bitcoin itself this filter changes nothing (Z1 on Bitcoin is just B1). It can only say something about trading other coins.
   - The panel has been used several times tonight. Only the 2018–2020 block is new for this rule, and it is short (2.4 years).
 
+**Stage 2 and Round 3 done (14 Dec)** in `notebooks/step9_events_and_ai.ipynb`, checked in `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb` (numbers in [results.md](results.md)).
+- **The event inputs are dropped.** Model A3 was behind Model A2 on 5 of 5 seeds ($2.63 against $6.96).
+- **The AI filter is dropped on Bitcoin.** It cut the 50-day rule from $14.29 to $6.05, and was behind in every stretch.
+- **Shorting on the model's sell signal is not supported.** Sell precision was 16.8%, below the base rate of 17.8%.
+- **Nothing beat the 50-day rule on Bitcoin.** Luck check over 14 candidates: p = 0.92.
+- **Round 3's pass is not accepted.** On the 16 coins the Model A2 filter (X0) passed the frozen Tier rule over the whole window ($4.98 against $3.22). A split at 29 Jul 2024, the last day used to design Model A2, shows all of the lead is in the design years. After them X0 lost ($0.88 against $1.27) and beat only 32% of its slid copies. **Status: overfitting, dropped.**
+- **What was wrong with Round 3's plan:** its window included Model A2's design years. The 16 coins move with Bitcoin, so they were not new information for those years.
+
+**Round 4 done (14 Dec)** in `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb` (numbers in [results.md](results.md)).
+- **Z1 and Z2 pass the frozen rule:** Tier 1 on the unseen block ($2.54 against $1.87 for the 50-day rule) and on the whole window ($13.73 against $6.08).
+- **Checks that support it:** more money than the coin's own rule on 14 of 16 coins in the unseen block; it beat 98.8% of its slid copies there; it holds with a 0.25% fee and with the filter one day late.
+- **Checks that weaken it:** with Bitcoin's 20-day or 200-day average as the filter it did worse than the plain rule. The luck check against the 50-day rule gives p = 0.28 to 0.43.
+- **Status: Z1 and Z2 are "better on paper, not proven".** This is the strongest lead so far. It applies to other coins only (on Bitcoin, Z1 is just the 50-day rule). Both go into the paper-trading log from 14 Dec 2026.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
@@ -255,7 +269,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Control for "more inputs" (before or after the pitch, group to decide):** a Model C with Model B's 4 inputs plus 3 columns of random noise. If A beats C, the physics features help beyond just adding columns, which directly answers the expected Q&A question. Cheap to add with `run_model`. **Bhanu, 1 Dec: not building it for now.** If adopted later, run it many times with fresh noise and see where Model A ranks.
 - **Cross-check the data source (optional, any time):** compare `data/btc_daily.csv` closes with one exchange's daily closes (e.g. Coinbase or Binance BTC-USD, same UTC day) and report the typical % difference. Yahoo's BTC-USD is an average across exchanges (from CoinMarketCap), not one exchange's tradeable price; a small difference supports the choice in Q&A. The models keep using the Yahoo file either way.
 - **Walk-forward testing (after the pitch):** train up to year N, test on N+1, repeat.
-- **Event table (after the pitch):** ~40–80 hand-built, sourced events in a CSV (`date, type, description`): Fed decisions, CPI releases, halvings, ETF approval, FTX collapse, Ukraine war, Middle East escalations.
+- **Event table (after the pitch):** *Partly done 14 Dec: `data/event_calendar.csv` holds the scheduled Fed decision days, and step 9 tested them with news and market-mood inputs (see Decided). The hand-built table below is still open.* ~40–80 hand-built, sourced events in a CSV (`date, type, description`): Fed decisions, CPI releases, halvings, ETF approval, FTX collapse, Ukraine war, Middle East escalations.
 - **Model A2: a plan to make Model A better and more consistent (suggestion, 12 Dec; group to decide).** Event and news data are left out on purpose. Model A, Model B and their files stay frozen as the 8 Dec record. A2 is a new model built next to them.
   - **Keep the physics test fair.** Model B is the baseline for Model A's recipe only. If A2 changes the label, the algorithm, the settings or MACD, a gap between A2 and B could come from those changes rather than from the physics. So every A2 version gets its own control, "B2": the same recipe without the physics inputs. B2 is new; Model B is not touched.
   - **The test period is used up.** About 75 versions have already been scored on 6 Aug 2024 – 26 Aug 2026. Choose A2 on walk-forward folds inside the training years only. Then score it once on data nobody has seen (Sep 2026 onwards), next to Model A and B2.
@@ -305,9 +319,9 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
   - **Report the negative result honestly.** "We improved the model a lot on the years we tuned it on, and the improvement vanished on new years" is a real, teachable finding about overfitting. It fits the research review: ML edges on daily Bitcoin data are fragile.
   - **Take the trend rule seriously as the baseline to beat.** It beat buy-and-hold in both final-check stretches, with about half the worst fall. Any future model should be judged against it first.
   - **Fewer tries, stronger tests.** Next time, decide a small number of versions in advance, and test on several separate periods (for example yearly walk-forward from 2016), not one.
-  - **Event and news data** (the abstract's stated novelty) is still to come. Judge it the same way: a frozen plan, against the trend rule and buy-and-hold.
-  - **Keep collecting new days.** From 13 Dec 2026, every new day is unseen. A frozen model could be paper-traded forward (no real money).
-- **Trade futures instead of spot: long on a buy, short on a sell (suggestion, 13 Dec; brainstorm, group to decide).** Today a sell signal means cash. With futures it could mean a short position, so the model's −1 class finally gets a job.
+  - **Event and news data** (the abstract's stated novelty) is still to come. Judge it the same way: a frozen plan, against the trend rule and buy-and-hold. *Done 14 Dec (step 9): the nine event inputs made Model A2 worse and were dropped.*
+  - **Keep collecting new days.** From 13 Dec 2026, every new day is unseen. A frozen model could be paper-traded forward (no real money). *Done 14 Dec: see `paper_trading/`.*
+- **Trade futures instead of spot: long on a buy, short on a sell (suggestion, 13 Dec; brainstorm, group to decide).** *Tested 14 Dec (steps 8 and 9, see Decided): shorting lost on Bitcoin and on the 16 coins, and the model's sell signal was no better than a guess.* Today a sell signal means cash. With futures it could mean a short position, so the model's −1 class finally gets a job.
   - **What changes:**
     - buy = long, sell = short, hold = flat;
     - costs: exchange fees, plus perpetual-swap **funding** (paid every 8 hours; usually longs pay shorts) or the CME futures **basis**;
@@ -322,4 +336,11 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
     - measure money, max drawdown, Sharpe ratio and the two random-trader tests, with shorts counted as trips;
     - the 2024–2026 and Sep–Dec 2026 days have now been looked at, so a clean check means **paper trading forward** from 13 Dec 2026.
   - **No real money.** Check what Malaysia's Securities Commission allows before ever using an exchange: offshore leveraged exchanges are often not authorised there.
+- **After the overnight search: what next? (suggestions, 14 Dec; group to decide)**
+  - **Tell the news result as it is.** The abstract's novelty was tested with a frozen plan and it made the model worse. Say so, with the limits: headlines only, one source, daily data, news counted a day late.
+  - **If news is tried again, change the question.** Don't feed it to the forest. Measure what the price did in the hours after each kind of event (an "event study"). That needs headlines with exact times and hourly prices.
+  - **Follow the Fed-day lead carefully.** Bitcoin rose 1.16% on average on scheduled Fed decision days (63 days). It is one of 17 groups looked at, so treat it as a lead to test on new days, not a finding.
+  - **Treat the Bitcoin-trend filter (Z1) as the main lead.** Keep the paper-trading log running. Decide in advance how long to wait and what result would drop it.
+  - **Decide whether other coins belong in the project.** The title is about Bitcoin. Z1 is about using Bitcoin's trend to trade other coins. It could be a "further work" section rather than a main result.
+  - **Stop adding strategies to the same data.** Tonight about 30 were tried on Bitcoin and the 16 coins. Each new try makes every result harder to trust. New claims need new days.
 

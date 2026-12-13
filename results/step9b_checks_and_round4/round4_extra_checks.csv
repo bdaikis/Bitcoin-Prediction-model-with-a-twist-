@@ -1,0 +1,19 @@
+,,$1 became,Sharpe,worst fall %
+B1 Trend-50 (no filter),unseen block,1.8736,0.8256,-38.166
+B1 Trend-50 (no filter),whole window,6.0821,0.6923,-61.4404
+Z1 as frozen,unseen block,2.5362,1.1393,-29.3677
+Z1 as frozen,whole window,13.7346,0.9345,-54.2896
+"B1, fee 0.25%",unseen block,1.7494,0.7592,-39.4723
+"B1, fee 0.25%",whole window,4.5126,0.6162,-64.333
+"Z1, fee 0.25%",unseen block,2.4022,1.0852,-29.5958
+"Z1, fee 0.25%",whole window,10.3999,0.8581,-56.3607
+"Z2, fee 0.25%",unseen block,2.3439,1.1126,-28.9245
+"Z2, fee 0.25%",whole window,7.5735,0.8366,-53.8064
+"Z1, filter one day late",unseen block,2.4019,1.0875,-29.7696
+"Z1, filter one day late",whole window,16.3569,0.978,-51.2472
+Z1 with Bitcoin's 20-day average,unseen block,1.6478,0.7258,-33.981
+Z1 with Bitcoin's 20-day average,whole window,5.3385,0.6874,-52.4084
+Z1 with Bitcoin's 100-day average,unseen block,2.2943,1.0581,-38.995
+Z1 with Bitcoin's 100-day average,whole window,15.4027,0.9619,-48.5603
+Z1 with Bitcoin's 200-day average,unseen block,1.3063,0.4945,-39.4144
+Z1 with Bitcoin's 200-day average,whole window,5.7896,0.7041,-60.5644

@@ -473,6 +473,102 @@ From `notebooks/step8b_round2_temperature_on_trend.ipynb`, run on 14 Dec. The id
 
 Full tables: `results/step8b_round2/`.
 
+## Step 9: news, events and the AI feature (exploratory)
+
+From `notebooks/00e_get_news_sentiment.ipynb` and `notebooks/step9_events_and_ai.ipynb`, run once on 14 Dec. The plan was pushed first ([decisions.md](decisions.md)). Fee 0.1%.
+
+**Facts about the news data:**
+- 2,722 daily requests to Google News for "bitcoin", 1 Jul 2019 – 12 Dec 2026; 83,006 headlines returned; **44,769** after removing duplicates.
+- Headlines per day: about 6 in 2019–2020, 38 in 2026.
+- About 97 in 100 headlines carry only a date, so they count one day late.
+- FinBERT's average score was −0.03; 54% of headlines are close to neutral (within ±0.2).
+- The 7-day tone was −0.10 in the week of the March 2020 crash, −0.19 after the May 2021 crash and −0.29 in the FTX week, against an average of −0.02.
+
+**Does the event block help Model A2?** Bitcoin, 19 Oct 2020 – 12 Dec 2026, median of 5 seeds:
+
+| Model | $1 became | Range over seeds | Sharpe ratio | Worst fall | Buy precision (base 21.3%) | Random traders beaten |
+| --- | --- | --- | --- | --- | --- | --- |
+| A2 (control) | $6.96 | $5.46–8.42 | 1.17 | −40% | 25.3% | 100% |
+| A3 = A2 + nine event inputs | $2.63 | $1.99–3.29 | 0.69 | −42% | 21.8% | 91% |
+| A2 + sentiment only | $2.81 | $2.47–3.08 | 0.72 | −43% | 23.4% | 94% |
+| A2 + market mood only | $4.75 | $3.87–5.50 | 1.00 | −34% | 22.8% | 99% |
+
+Buy-and-hold $4.05; 50-day trend rule $14.29.
+
+- **Dropped by the frozen keep rule:** Model A3 was behind Model A2 on 5 of 5 seeds, over the whole period and in each of the three stretches.
+- **The forest used the event inputs** (42% of its importance; the Fed-day flag 0.0%), but using them did not pay.
+- **Model A2's $6.96 is not a win.** Most of it comes from its design years (to 29 Jul 2024). After them it lost to buy-and-hold (the final check).
+
+**The AI model as a filter on Bitcoin** (in cash whenever at least 3 of 5 seeds say "sell"), same days:
+
+| Strategy | $1 became | Sharpe ratio | Worst fall | Slid copies beaten (money) |
+| --- | --- | --- | --- | --- |
+| B1 Trend-50, no filter | $14.29 | 1.28 | −57% | |
+| H0: B1 with the Model A2 filter | $6.05 | 1.09 | −52% | 82% |
+| H1: B1 with the Model A3 filter | $3.66 | 0.83 | −48% | 42% |
+| P1 Blend, no filter | $8.15 | 1.10 | −52% | |
+| G0: P1 with the Model A2 filter | $3.93 | 0.91 | −42% | 79% |
+| G1: P1 with the Model A3 filter | $2.62 | 0.68 | −47% | 41% |
+
+- **The filter hurt on Bitcoin,** in the whole period and in every stretch.
+- **Sell signals carry no information.** Model A2's sell precision was 16.8% (base rate 17.8%). Bitcoin rose 0.09% on average the day after a sell signal, against 0.11% on all days. Long/short on Model A2's signals made $2.00, against $6.96 long-only (Model A3: $0.45 against $2.63).
+- **Luck check on Bitcoin, 14 candidates, 19 Oct 2020 – 30 Nov 2026:** against the trend rule p = 0.92 (money) and 0.99 (Sharpe ratio). Nothing beat the trend rule.
+
+**Round 3: the Bitcoin model as a filter on the 16 coins** (frozen before the run), 19 Oct 2020 – 12 Dec 2026:
+
+| Strategy | $1 became | Sharpe ratio | Worst fall | Frozen rule |
+| --- | --- | --- | --- | --- |
+| B0 Buy-and-hold | $1.38 | 0.46 | −87% | baseline |
+| B1 Trend-50 | $3.22 | 0.64 | −61% | baseline |
+| P5 | $3.08 | 0.68 | −59% | Tier 2 |
+| X0: B1 with the Model A2 filter | $4.98 | 0.89 | −43% | Tier 1 |
+| Y0: P5 with the Model A2 filter | $4.81 | 1.03 | −40% | Tier 1 |
+| X1: B1 with the Model A3 filter | $2.76 | 0.64 | −47% | no win |
+| Y1: P5 with the Model A3 filter | $3.00 | 0.78 | −44% | Tier 2 |
+
+- X0 beat 95.5% of its slid copies; Y0 97.9%. Luck check (7 candidates) against the trend rule: p = 0.48 (money), 0.17 (Sharpe ratio).
+- **Don't quote X0 or Y0 as a win.** The split below shows the lead is overfitting.
+
+**Leads from the "day after" tables (no claims; 17 groups, so one or two stand out by luck):** scheduled Fed decision days +1.16% (63 days), against +0.12% on other days; "greed" days (56–75) +0.28%; the most negative third of news tone +0.25%.
+
+Full tables: `results/step9_events_and_ai/`.
+
+## Step 9b: the AI filter checked, and Round 4 (exploratory, added after seeing results)
+
+From `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, run on 14 Dec. 16-coin panel, fee 0.1%.
+
+**Part 1. Round 3 split at 29 Jul 2024, the last day used to design Model A2:**
+
+| 16-coin panel | B1 Trend-50 | X0 | Y0 | X0: slid copies beaten |
+| --- | --- | --- | --- | --- |
+| Design years, 19 Oct 2020 – 29 Jul 2024: $1 became (Sharpe) | $2.52 (0.73) | $5.64 (1.25) | $4.94 (1.42) | 99.7% |
+| After, 30 Jul 2024 – 12 Dec 2026: $1 became (Sharpe) | $1.27 (0.46) | $0.88 (−0.18) | $0.97 (0.02) | 32% |
+
+- **All of X0's lead is in the design years.** After them it lost money while the plain rule made 27%.
+- **The signal vanished.** The day after a sell vote the 16 coins averaged −0.13% in the design years (+0.33% on other days), and +0.02% after them (+0.01% on other days).
+- **Not a matter of small choices:** with 1 to 5 seeds needed for a sell vote, X0 made $0.82 to $1.00 after the design years, always below $1.27.
+
+**Part 2. Round 4: Bitcoin's own trend as the filter.** Z1 = each coin's 50-day rule, in cash whenever Bitcoin is not above its own 50-day average. Z2 = the same on P5. The plan was frozen (commit `871f869`) before anything was run on days before 19 Oct 2020.
+
+| 16-coin panel | B0 Buy-and-hold | B1 Trend-50 | Z1 | Z2 |
+| --- | --- | --- | --- | --- |
+| **Unseen block,** 10 Jun 2018 – 18 Oct 2020: $1 became / Sharpe / worst fall | $0.50 / 0.09 / −81% | $1.87 / 0.83 / −38% | $2.54 / 1.14 / −29% | $2.48 / 1.17 / −28% |
+| **Whole window,** 10 Jun 2018 – 12 Dec 2026 | $0.71 / 0.35 / −87% | $6.08 / 0.69 / −61% | $13.73 / 0.93 / −54% | $9.97 / 0.93 / −52% |
+| Already seen, 19 Oct 2020 – 12 Dec 2026 | $1.38 / 0.46 / −87% | $3.22 / 0.64 / −61% | $5.38 / 0.85 / −54% | $3.99 / 0.82 / −52% |
+
+**What it shows:**
+- **Z1 and Z2 pass the frozen rule** (Tier 1 on the unseen block and on the whole window): "better on paper".
+- **Breadth:** more money than the coin's own 50-day rule on 14 of 16 coins (unseen block) and 16 of 16 (whole window). Ahead in 6 of 9 calendar years, level in 2020 and 2024, behind in 2025.
+- **Timing control:** Z1 beat 98.8% of 1,000 slid copies in the unseen block and 99.5% over the whole window (on money; 95.2% and 98.3% on the Sharpe ratio).
+- **Robust to:** a 0.25% fee ($2.40 against $1.75; $10.40 against $4.51) and Bitcoin's trend taken one day late ($2.40; $16.36).
+- **Not robust to the length:** with Bitcoin's 100-day average, $2.29 and $15.40. With the 20-day average, $1.65 and $5.34; with the 200-day average, $1.31 and $5.79. Both are below the plain rule.
+- **Not proven:** the luck check over nine long-only strategies gives p = 0.41 (money) and 0.28 (Sharpe ratio) against the trend rule over the whole window, and 0.38 and 0.43 in the unseen block. Against buy-and-hold the Sharpe-ratio lead is supported (p = 0.03).
+- **Checked twice:** separately written code with plain loops gives the same numbers for B1 and Z1.
+
+**How to describe Z1:** the strongest lead so far. It is a rule for other coins, using Bitcoin's trend as a filter. It is better on paper, passed one test on unseen days, and is not proven. On Bitcoin itself it changes nothing.
+
+Full tables: `results/step9b_checks_and_round4/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).
@@ -485,7 +581,7 @@ These are draft points for the documentation team's limitations list. The reason
 - **Price source:** Yahoo's BTC-USD is an average across many exchanges (from CoinMarketCap), not one exchange's tradeable price.
 - **The 5-day label overlaps the train/test boundary slightly** (a small effect over about 2,500 days).
 - **The first ~10 weeks of training data have unsettled inputs.** `data/btc_daily.csv` starts on 1 Sep 2019, so RSI, MACD and ATR are still settling in Oct–Dec 2019 (up to about 14–25% off). This affects Models A and B; Model A2 calculates its inputs from the 2014 file instead (13 Dec).
-- **Event and news data aren't in the models yet.** They are the abstract's stated novelty and come after the pitch.
+- **Event and news data aren't in Models A and B.** They were tested after the pitch (step 9, 14 Dec) and made Model A2 worse. That test used headlines only, one news source, and news counted a day late.
 - **These are learning models, not ready for trading.**
 
 ## Don't quote
@@ -494,4 +590,6 @@ These are draft points for the documentation team's limitations list. The reason
 - **The classification report and backtest printed inside Dr. Raif's main cell** (Step 3 of `model_A_vs_B.ipynb`). They are a first look only. His backtest also treats a sell signal as a short sale, so it disagrees with the group's cash rule.
 - **The best setting on the test period from the ATR table.** Picking the best of 20 on the test period is data snooping (see [failures.md](failures.md)).
 - **$1.75 / 98% or any other experiment lead, as a result.**
+- **X0's or Y0's "Tier 1 clear win" on the 16 coins (step 9).** The lead is all in the years Model A2 was designed on; after them the filter lost (step 9b).
+- **Model A2's $6.96 in step 9, as a win.** It is the control there, and most of it comes from its design years.
 - **The $6.63 from the leaky indicator.** It's fake by construction; quote it only as a warning.
