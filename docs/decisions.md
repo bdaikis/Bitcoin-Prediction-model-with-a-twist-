@@ -31,6 +31,33 @@ Models A and B are learning models, built to understand the method; better model
 - **What stays frozen:** Model A, Model B, their files in `results/`, and `data/btc_daily.csv` remain the 8 Dec record.
 - **Data:** new data goes in **new files**. `data/btc_daily_2014.csv` (Yahoo BTC-USD from 17 Sep 2014) was added on 13 Dec. It is identical to `data/btc_daily.csv` on every shared day.
 
+### Final check of Model A2: plan frozen before running (13 Dec)
+Written and committed **before** the new data was downloaded and before Model A2 was scored on any of these days. Recipe as of commit `7858fa0` (step 7).
+
+- **Model A2, frozen:**
+  - **Inputs:** RSI_14, MACD_12_26_9, MACDh_12_26_9, MACDs_12_26_9, Velocity_log, Acceleration_log, Spring_Stretch, Temperature (Garman–Klass, 14 days). All are calculated from the full price history since 17 Sep 2014.
+  - **Label:** first touch within 5 days, ± 1.5 × ATR(14).
+  - **Model:** RandomForestClassifier(n_estimators=500, max_depth=5, min_samples_leaf=1, max_features="sqrt", class_weight="balanced"), seeds 42, 1, 2, 3, 4.
+  - **Walk-forward:** learns from 20 Oct 2019. Retrained every 91 days on the same grid as steps 1–7, continued forward, on every day so far minus a 5-day gap.
+  - **Trading:** buy = own Bitcoin the next day for 1 day; hold or sell = cash; 0.1% fee per buy or sell.
+- **Compared with (all frozen):**
+  - Model A2's control (the same without the physics inputs);
+  - Model A with settled inputs (Dr. Raif's 100-tree forest and 5-day label, retrained the same way);
+  - buy-and-hold;
+  - the 50-day trend rule.
+  - For stretch (a) only, also Model A as frozen on 8 Dec (`results/predictions_A.csv`, trained once).
+- **Two stretches, scored once, reported separately:**
+  - **(a)** 6 Aug 2024 – 26 Aug 2026 (Model A's test period, in the existing data). No Model A2 version has been scored here. But this period was used for Model A experiments before 8 Dec, and some ideas behind Model A2 were first seen there. So (a) is not fully clean.
+  - **(b)** 1 Sep 2026 to the latest complete daily close, from a **new data file**. It must match `data/btc_daily_2014.csv` exactly on every shared day. Nobody has looked at these days. It is only about 3 months long, so it's noisy.
+- **What we report:** what $1 became (median over 5 seeds); random-trader tests 1 and 2 (2,000 traders, seed 42); buy precision against the base rate; max drawdown; Sharpe ratio; days in Bitcoin; year by year; the fee table.
+- **The questions, answered yes or no for each stretch:**
+  1. Does Model A2 beat buy-and-hold (median $1 became)?
+  2. Does it beat its control on at least 4 of 5 seeds (the physics test)?
+  3. Does it beat Model A on at least 4 of 5 seeds?
+  4. Does it beat the trend rule?
+  5. Does it beat at least 95% of random traders in test 2 (the Task Briefs' bar for skill)?
+- **Rules:** nothing is changed after seeing the results. Every number is reported, whether good or bad.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
