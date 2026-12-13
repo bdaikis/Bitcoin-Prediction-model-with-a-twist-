@@ -21,10 +21,12 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Feature (input)** | A number the model looks at to make its prediction. | A has 7, B has 4 (see [method.md](method.md)). |
 | **Feature importance** | How much a Random Forest relied on each input. | `results/feature_importance_A.png`, `_B.png`. |
 | **Max drawdown** | The worst fall from a previous peak, in %. Buy-and-hold Bitcoin fell 77% at worst in 2020–2024. | Reported from step 5. Funds are judged on it. |
+| **Gradient boosting** | Building trees one after another, each one fixing the mistakes of the trees so far. XGBoost is a popular version. | Tried in step 6 as a challenger; lost to the Random Forest. |
 | **Hooke's law** | A spring pulls back with a force proportional to how far it's stretched: F = −kx. | The idea behind Spring_Stretch: prices far from their average tend to snap back. |
 | **Hyperparameter** | A setting chosen before training, not learned from data (number of trees, depth...). | Model A keeps Dr. Raif's: 100 trees, depth 5. |
 | **Label (target)** | The right answer the model learns to predict. | +1 buy, 0 hold, −1 sell, from the price 5 days later. |
 | **Log return** | ln(today's price ÷ an earlier price). For small moves it's almost the % change. It has no units, so it means the same at $5k and $100k. | Step 2's `Velocity_log` and `Acceleration_log`, kept in Model A2. |
+| **Logistic regression** | The simplest classifier: a weighted sum of the inputs, turned into a probability for each label. | Tried in step 6 as a challenger; lost to the Random Forest. |
 | **Look-ahead (leak)** | When an input secretly uses information from the future. It makes results look far better than they could ever be in real trading. | 13 pandas-ta indicators leak; one alone fakes $1 → $6.63. |
 | **Look-elsewhere effect** | Search in enough places and something will look significant by chance. A physics term from particle searches. | Why the best of 20 ATR settings on the test period means little. |
 | **MACD** | Moving Average Convergence Divergence: a fast (12-day) price average minus a slow (26-day) one, plus its smoothed "signal line" and the gap between them ("histogram"). | Three inputs in both models. In dollars. |

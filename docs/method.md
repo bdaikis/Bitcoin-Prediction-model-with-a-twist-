@@ -211,3 +211,11 @@ The keep rule is the same as step 2's. The final version is compared with a cont
 | 4 | Confidence threshold: a buy counts only if P(buy) ≥ t | none → 0.40 or 0.50 | No |
 
 For changes 2–4, the option with the best median was compared with the current version using the usual keep rule. The notebook also reports **maximum drawdown** (worst fall from a previous peak) and the **Sharpe ratio** (mean daily return ÷ its standard deviation × √365) for the models and the benchmarks.
+
+## 16. Step 6 for Model A2: challengers
+
+`notebooks/step6_challengers.ipynb` (13 Dec, exploratory) keeps everything from step 5 and swaps only the kind of model:
+- **XGBoost, held back:** 300 trees, each 2 questions deep, learning rate 0.05, 80% of days and 80% of inputs per tree, `min_child_weight = 5`. It uses the two fixes from 3 Dec: labels shifted to 0/1/2, and balanced sample weights.
+- **Logistic regression:** inputs standardised first (average 0, spread 1), balanced class weights, `C = 1`.
+
+The settings were fixed before running. A challenger would replace the Random Forest only with a higher median and ahead on at least 4 of 5 seeds. Neither did. Each model was also compared with itself without the physics inputs.

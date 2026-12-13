@@ -283,6 +283,39 @@ Over these days, buy-and-hold turned $1 into $5.69 and the trend rule into $9.56
 
 Full tables: `results/step5_forest_tuning/`.
 
+## Step 6 for Model A2: challengers to the Random Forest (exploratory)
+
+From `notebooks/step6_challengers.ipynb`, run on 13 Dec. Same inputs, label, days and yardstick as step 5: settled inputs, the first-touch label, step 3's 1,380 days, a 0.1% fee, a 1-day hold and 5 seeds. **The test period was not used.**
+
+The challengers' settings were fixed before running, not tuned:
+- **XGBoost:** 300 trees, 2 questions deep, learning rate 0.05, 80% of days and inputs per tree.
+- **Logistic regression:** inputs standardised, balanced class weights.
+
+A challenger would replace the forest only with a higher median **and** ahead on at least 4 of 5 seeds.
+
+| Model | $1 became: median (range) | Test 2 | Buy precision | Max drawdown | Sharpe ratio | Decision |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Random Forest, 500 trees (Model A2)** | **$5.85** ($5.18–6.02) | 98% | 27.5% | −43% | 1.42 | **stays** |
+| XGBoost, held back | $3.46 ($2.94–3.93) | 93% | 27.6% | −36% | 1.11 | doesn't replace it (0 of 5 seeds) |
+| Logistic regression | $2.11 (same every seed) | 76% | 28.1% | −33% | 0.83 | doesn't replace it (0 of 5) |
+| Buy-and-hold | $5.69 | — | — | −77% | 1.04 | benchmark |
+| Trend rule (50-day average) | $9.56 | — | — | −57% | 1.54 | benchmark |
+
+**Physics inputs, by model** (each model against itself without the three physics inputs; report only):
+
+| Model | Gain in $1 became | Seeds ahead |
+| --- | --- | --- |
+| Random Forest | +$1.85 | 5 of 5 |
+| XGBoost | +$0.30 | 3 of 5 |
+| Logistic regression | +$0.81 | (no randomness) |
+
+**What it shows:**
+- **The Random Forest stays.** Neither challenger beat it on any seed.
+- **Precision was almost the same for all three.** The forest's lead comes from *when* it buys.
+- **The challengers lost less in 2022** ($0.77 and $0.79, against $0.61), but trailed in every other year.
+
+Full tables: `results/step6_challengers/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).

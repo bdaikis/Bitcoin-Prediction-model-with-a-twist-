@@ -1,0 +1,8 @@
+,$1 became,$1 became,$1 became,test 2 %,test 2 %,test 2 %,benchmarks,benchmarks
+version,Random Forest (Model A2),"XGBoost, held back",Logistic regression,Random Forest (Model A2),"XGBoost, held back",Logistic regression,buy-and-hold,trend rule
+year,,,,,,,,
+2020,1.5766,1.2335,1.2056,85.8,69.65,2.35,2.4699,2.4675
+2021,2.0672,1.423,0.9681,92.05,71.35,39.15,1.5764,2.2353
+2022,0.6072,0.7735,0.7869,16.45,62.25,38.3,0.347,0.5096
+2023,1.7973,1.614,1.6044,84.15,76.2,55.7,2.5423,2.3873
+2024,1.6378,1.4442,1.4327,99.4,95.3,90.3,1.5129,1.3431

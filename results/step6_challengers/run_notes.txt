@@ -1,0 +1,15 @@
+STEP 6 FOR MODEL A2: challengers to the Random Forest
+EXPLORATORY. NOT OFFICIAL RESULTS. Model A, Model B, their files and both data files are unchanged.
+Notebook:        notebooks/step6_challengers.ipynb
+Data:            data/btc_daily_2014.csv, fingerprint fb94db8a3d2e7f571e142329e655fab546f14dad509ce7411fb114e156be5ab2 (SHA-256)
+Test days:       step 3's: 1380 days, 2020-10-19 to 2024-07-29, 16 quarters
+Yardstick:       learn from 2019-10-20, retrain every 91 days, gap 5, fee 0.1%,
+                 hold 1 day, seeds [42, 1, 2, 3, 4], 2000 random traders (seed 42); test period NOT used
+Inputs, label:   ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch']; first-touch label (5 days, 1.5 x ATR(14))
+Champion:        Random Forest {'n_estimators': 500, 'max_depth': 5, 'min_samples_leaf': 1, 'max_features': 'sqrt'}, class_weight balanced
+Challengers:     XGBoost {'n_estimators': 300, 'max_depth': 2, 'learning_rate': 0.05, 'subsample': 0.8, 'colsample_bytree': 0.8, 'min_child_weight': 5}, labels shifted to 0/1/2, balanced sample weights
+                 Logistic regression (inputs standardised) {'C': 1.0, 'max_iter': 2000}, class_weight balanced
+Replace rule:    higher median $1 became over 5 seeds AND higher on at least 4 of 5 seeds (set before running)
+Step 6 version:  Random Forest (Model A2)
+Benchmarks:      buy-and-hold $5.69; trend rule (own BTC after a close above SMA_50) $9.56
+Versions:        pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1, xgboost 3.4.1
