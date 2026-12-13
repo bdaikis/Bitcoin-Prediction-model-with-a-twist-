@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 14 Dec | The headline file was almost frozen one request short, with uneven coverage | Bug | Caught by a coverage check before any result was seen; the full collection is used |
 | 14 Dec | Shorting lost money on the 16 other coins, with 18 wipe-outs | Method | Reported; shorts dropped from further candidates |
 | 14 Dec | The CME futures premium can't be measured day by day from Yahoo data | Data | A constant 5% a year used instead, with sensitivity |
 | 14 Dec | The Fed calendar reader silently missed half the meetings | Bug | Caught by a count check; fixed |
@@ -51,7 +52,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
   - GDELT, the news database planned for headlines, rate-limited every request from this session.
   - The official pages for US inflation (CPI) release dates refused or dropped every request.
 - **What we did:**
-  - **Headlines:** they come from Google News instead. Its older headlines carry only a date, so they are counted one day late to be safe.
+  - **Headlines:** they come from Google News instead. About 97 in 100 of its headlines carry only a date, not a time. Those are counted one day late to be safe, so the news tone is about a day old.
   - **CPI days:** dropped. The dates were not typed from memory, because wrong dates would quietly spoil the test.
 
 ### 13 Dec: Model A2's gains on the training years vanished on new days
@@ -133,6 +134,12 @@ Finding problems is part of doing science; several of these make good Q&A answer
 - **What happened:** uncommented as written, the XGBoost line stops with an error. XGBoost needs the classes numbered 0, 1, 2, but our labels are −1, 0, +1. With only the labels shifted, it runs, but says "hold" on 672 of 751 test days, because XGBoost has no `class_weight='balanced'` option.
 - **Fix:** shift the labels by +1 for training (and back by −1 after predicting), and pass `sample_weight=compute_sample_weight('balanced', y)`.
 - **Lesson:** a commented-out line in a starter notebook is an idea, not tested code.
+
+### 14 Dec: the headline file was almost frozen one request short, with uneven coverage
+- **What happened:** the collector asks Google News for one day at a time, in three passes. To save time, a copy was to be frozen after two passes, at "1,814 requests". The right count was 1,815, so the copy missed the request for 10 Dec 2026. A second check showed that two passes also cover the dates unevenly: one date in three is asked for twice, the others once.
+- **How it was found:** before the file was used, its request days were compared with the list of days the two passes should contain.
+- **Fix:** the collector was left to finish all three passes, so every date is asked for twice. No result had been looked at.
+- **Lesson:** don't count by hand what the code can count. Check a data file against what it should contain before using it.
 
 ### 2 Dec: Colab got stuck in a restart loop
 - **What happened:** Dr. Raif's install cell uses `pip install "numpy<2.3" --force-reinstall`, which reinstalls numpy every time it runs. Each reinstall asks Colab to restart, and "Run all" after the restart ran the install again, in a loop.
