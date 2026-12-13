@@ -62,6 +62,78 @@ Written and committed **before** the new data was downloaded and before Model A2
   - **Stretch (b): "yes" to 1 and 2, "no" to 3–5.** It mostly stayed in cash during a crash ($0.95 against buy-and-hold's $0.61).
   - **Conclusion:** Model A2's gains on 2020–2024 were mostly overfitting. **Model A2 is not an improvement we can claim.**
 
+### Overnight search for something better: plan frozen before running (14 Dec, 00:58 Kuala Lumpur time)
+Written and pushed **before** any candidate below was computed on any data. Asked for by the group on 13 Dec: keep working until something performs at least slightly better than the other methods, test futures (both perpetual swaps and CME), add the news/events/AI feature, and be honest.
+
+**The problem with testing.** Every Bitcoin day up to 12 Dec 2026 has now been looked at, so no clean Bitcoin history is left. This plan handles that in three ways:
+1. **A small family of candidates, fixed now,** each with a reason from physics or published research.
+2. **Confirmation on 16 other coins** that this project has never touched.
+3. **A luck check that counts every candidate tried** (White's Reality Check, below).
+
+The only fully clean test is the future, so the plan ends by starting a paper-trading log.
+
+**Data (all saved as new files; nothing is overwritten):**
+- **Bitcoin:** `data/btc_daily_2014_to_dec2026.csv`.
+- **16 confirmation coins,** chosen by a rule fixed before looking at their prices. Start from the top 20 by market value on CoinMarketCap's snapshot of 12 Nov 2017, the first weekly snapshot after Yahoo's coin data begins. Take out Bitcoin, the stablecoin Tether, and two coins Yahoo doesn't have for those years (IOTA and HyperCash). That leaves ETH, BCH, XRP, DASH, LTC, XMR, NEO, XEM, ETC, QTUM, ZEC, OMG, LSK, ADA, EOS and XLM. Several of these later collapsed; they stay in, so the list isn't just survivors. Daily data from 9 Nov 2017.
+- **Futures costs:** real perpetual-swap funding rates from Binance's public files, and CME Bitcoin futures prices from Yahoo (`BTC=F`).
+- **Events and sentiment:** the Crypto Fear & Greed Index, market mood from Yahoo (VIX, US dollar index, S&P 500, 10-year US yield), scheduled Fed decision days and CPI release days from official pages, and Bitcoin news headlines scored by FinBERT (an AI language model trained on financial text). If a source can't be collected, its input is dropped and that is reported.
+
+**Trading rules for every strategy:**
+- Decide at the day's close; hold the position the next day.
+- Fee: 0.1% of the money for each full buy or sell (in proportion for part changes).
+- No leverage: the position is always between −1 and +1.
+- A long position is held as the coin itself. A short position is held as a futures short. Its daily return is −(position size) × the coin's return, plus the funding it receives (perpetual swap) or the basis it earns (CME, Bitcoin only).
+- If a day's high is 90% or more above the previous close, an open short loses all of its margin (liquidation).
+
+**Baselines:**
+- **B0:** buy-and-hold.
+- **B1:** the 50-day trend rule (own the coin the day after a close above its 50-day average).
+
+**Stage 1 candidates (the "physics trend family"):**
+
+| Name | Position | Why |
+| --- | --- | --- |
+| **P1 Blend** | The average of four trend signals: is the close above its 20-, 50-, 100- and 200-day average? (0, ¼, ½, ¾ or 1) | Velocity over several time scales; doesn't depend on one lucky length |
+| **P2 Blend + temperature sizing** | P1 × min(1, T_typical ÷ T). T is the 14-day Garman–Klass volatility (Model A2's Temperature). T_typical is the median of T over all of that coin's earlier days (at least 200) | Hold less when the price jiggles hard; published support (volatility-managed portfolios) |
+| **P3 Blend long/short** | 2 × P1 − 1 (from −1 to +1) | Earn in downtrends too: the futures question |
+| **P4 Blend long/short + temperature sizing** | P3 × min(1, T_typical ÷ T) | Both ideas together |
+| **F1 Trend-50 long/short** (reference) | +1 above the 50-day average, −1 below | The direct answer to "what if we short?" |
+
+- Short legs use real perpetual-swap funding, on the days funding data exists. For Bitcoin, the CME cost model is also run.
+- Report only, not candidates: everything held on perpetual swaps (the long leg pays funding too), and a 0.25% fee.
+
+**Measures:** what $1 became, Sharpe ratio, worst fall from a peak, share of days in the market, and a year-by-year table.
+
+**What counts as "better" (fixed now):**
+- Against **both** baselines (B0 and B1):
+  - **Tier 1, clear win:** more final money **and** a higher Sharpe ratio.
+  - **Tier 2, risk-adjusted win:** a higher Sharpe ratio **and** a smaller worst fall, but less money.
+- Judged separately on (i) Bitcoin and (ii) the **16-coin panel** (each day, the plain average of the 16 coins' strategy returns). A candidate must pass on the **panel** to be called better. Bitcoin is reported too, but it was used to design the candidates.
+- **Luck check:** White's Reality Check on daily log-return differences against each baseline, over **all** candidates tried (stationary block bootstrap, average block 20 days, 5,000 resamples, seed 42). Below 5% = "statistically supported". Otherwise the most we can say is "better on paper, not proven".
+- Also reported: on how many of the 16 coins, and in how many calendar years, each candidate beats each baseline.
+
+**Stage 2: events and the AI feature (Bitcoin, 19 Oct 2020 – 12 Dec 2026):**
+- **Nine event inputs,** each known by the day's close:
+  - Fear & Greed level, and its 7-day change;
+  - news tone over the last 7 days, and the last 3 days minus the last 30 days (FinBERT score = chance positive − chance negative, averaged over headlines);
+  - VIX against its 60-day average;
+  - 20-day change in the dollar index, the S&P 500 and the 10-year yield;
+  - whether a scheduled Fed decision or CPI release is tomorrow.
+- **News timing:** a headline with an exact time counts on its own day (UTC). A headline with only a date counts one day later, so it can't leak the future.
+- **Model A3** = Model A2 + the nine event inputs, as one block. The control is Model A2. Same walk-forward as the final check (learn from 20 Oct 2019, retrain every 91 days, 5-day gap, 500 trees, 5 seeds, hold 1 day, 0.1% fee).
+- **Keep rule:** A3 is better than A2 if the median final money is higher and it's ahead on at least 4 of 5 seeds, over the whole walk-forward. Stretches are reported separately.
+- **AI as a filter on the trend strategy:** G0 = P1, but in cash whenever Model A2 says "sell"; G1 = the same with Model A3. These join the candidate count for the luck check.
+- **Sell-signal check:** Model A2's sell precision against its base rate, the average next-day return on sell days, and "Model A2 long/short" as a reference.
+- **Exploratory tables** (no claims): next-day return by Fear & Greed bucket, VIX level, event days and news tone.
+- Bitcoin 2020–2026 has been looked at before, so Stage 2 can show promise, not proof.
+
+**Stage 3: paper trading.** Freeze the baselines and candidates and start a dated log of their daily positions from 13 Dec 2026. No real money. This is the only fully clean test.
+
+**Rules:**
+- Nothing above changes after results are seen.
+- Every number is reported, good or bad.
+- If a new candidate is added after seeing results, it is labelled "added after seeing results" and joins the luck-check count.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
