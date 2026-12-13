@@ -1,0 +1,6 @@
+,more money than B1,higher Sharpe than B1,smaller worst fall than B1
+"X0 Trend-50, Bitcoin Model A2 filter",12,13,16
+"X1 Trend-50, Bitcoin Model A3 filter",10,8,15
+"Y0 P5, Bitcoin Model A2 filter",13,14,16
+"Y1 P5, Bitcoin Model A3 filter",11,12,16
+P5 Trend-50 + temperature,11,11,16

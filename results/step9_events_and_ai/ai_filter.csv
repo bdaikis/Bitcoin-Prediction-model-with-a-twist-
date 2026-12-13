@@ -1,0 +1,33 @@
+,,$1 became,Sharpe,worst fall %,avg position %
+whole walk-forward,B0 Buy-and-hold,4.05,0.6827,-76.6346,99.9555
+whole walk-forward,B1 Trend-50,14.2922,1.2826,-57.2097,53.74
+whole walk-forward,P1 Blend,8.1496,1.1026,-51.6829,53.9626
+whole walk-forward,P5 Trend-50 + temperature,9.5719,1.2624,-54.3353,48.6387
+whole walk-forward,"G0 Blend, Model A2 filter",3.9277,0.912,-42.3083,28.3393
+whole walk-forward,"G1 Blend, Model A3 filter",2.6154,0.6841,-46.8952,27.382
+whole walk-forward,"H0 Trend-50, Model A2 filter [added after step 8]",6.0498,1.0889,-52.3232,28.7177
+whole walk-forward,"H1 Trend-50, Model A3 filter [added after step 8]",3.6554,0.8316,-48.2096,27.5601
+2020-10 to 2024-07 (tuning years),B0 Buy-and-hold,5.6851,1.0442,-76.6346,99.9275
+2020-10 to 2024-07 (tuning years),B1 Trend-50,9.557,1.5399,-57.2097,54.7826
+2020-10 to 2024-07 (tuning years),P1 Blend,6.2834,1.3533,-51.6829,56.4312
+2020-10 to 2024-07 (tuning years),P5 Trend-50 + temperature,6.3149,1.5145,-54.3353,47.3333
+2020-10 to 2024-07 (tuning years),"G0 Blend, Model A2 filter",4.1856,1.2615,-42.3083,34.6558
+2020-10 to 2024-07 (tuning years),"G1 Blend, Model A3 filter",3.7659,1.1917,-46.8952,33.1159
+2020-10 to 2024-07 (tuning years),"H0 Trend-50, Model A2 filter [added after step 8]",6.344,1.4877,-52.3232,35.0725
+2020-10 to 2024-07 (tuning years),"H1 Trend-50, Model A3 filter [added after step 8]",5.1404,1.3563,-48.2096,33.2609
+2024-08 to 2026-08,B0 Buy-and-hold,1.4089,0.5924,-53.06,99.8668
+2024-08 to 2026-08,B1 Trend-50,1.5845,0.9187,-25.5114,51.9308
+2024-08 to 2026-08,P1 Blend,1.4654,0.8427,-23.1038,49.1678
+2024-08 to 2026-08,P5 Trend-50 + temperature,1.6057,0.9645,-25.2398,50.3868
+2024-08 to 2026-08,"G0 Blend, Model A2 filter",1.0056,0.0967,-24.9978,19.7403
+2024-08 to 2026-08,"G1 Blend, Model A3 filter",0.8024,-0.5868,-33.0358,17.3435
+2024-08 to 2026-08,"H0 Trend-50, Model A2 filter [added after step 8]",1.022,0.1473,-27.0939,20.1065
+2024-08 to 2026-08,"H1 Trend-50, Model A3 filter [added after step 8]",0.8224,-0.4514,-32.9853,18.1092
+2026-09 to 2026-12,B0 Buy-and-hold,0.6144,-2.8005,-50.3269,99.0291
+2026-09 to 2026-12,B1 Trend-50,1.0484,0.7731,-6.9633,49.5146
+2026-09 to 2026-12,P1 Blend,0.9733,-0.2489,-12.1964,52.6699
+2026-09 to 2026-12,P5 Trend-50 + temperature,1.0485,0.7744,-6.9633,49.4529
+2026-09 to 2026-12,"G0 Blend, Model A2 filter",0.9536,-2.9547,-4.8652,3.8835
+2026-09 to 2026-12,"G1 Blend, Model A3 filter",0.9403,-1.1388,-7.5697,21.3592
+2026-09 to 2026-12,"H0 Trend-50, Model A2 filter [added after step 8]",0.9536,-2.9547,-4.8652,3.8835
+2026-09 to 2026-12,"H1 Trend-50, Model A3 filter [added after step 8]",0.955,-0.8444,-7.2605,17.4757

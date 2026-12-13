@@ -1,0 +1,17 @@
+,$1 became,Sharpe,worst fall %,against both baselines
+B0 Buy-and-hold,5.0653,0.7498,-76.6346,baseline
+B1 Trend-50,14.2922,1.286,-57.2097,baseline
+P1 Blend,8.1496,1.1056,-51.6829,no win
+P2 Blend + temperature,6.3102,1.1212,-46.3582,no win
+P3 Blend long/short,6.0744,0.8592,-57.3715,no win
+P4 Blend long/short + temperature,6.5562,0.9824,-42.41,no win
+F1 Trend-50 long/short,16.7435,1.0932,-61.3855,no win
+P5 Trend-50 + temperature,9.5719,1.2658,-54.3353,no win
+"P6 Trend-50 + temperature, up to 2x",15.3643,1.2807,-61.0176,no win
+Model A2 (5-seed average),7.1326,1.1931,-41.2033,no win
+Model A3 (5-seed average),2.6282,0.7124,-38.2104,no win
+"G0 Blend, Model A2 filter",3.9277,0.9145,-42.3083,no win
+"G1 Blend, Model A3 filter",2.6154,0.6859,-46.8952,no win
+"H0 Trend-50, Model A2 filter [added after step 8]",6.0498,1.0919,-52.3232,no win
+"H1 Trend-50, Model A3 filter [added after step 8]",3.6554,0.8339,-48.2096,no win
+Model A2 long/short (5-seed average),1.9734,0.4708,-47.7099,no win

@@ -1,0 +1,18 @@
+STEP 9: news, events and the AI feature (Stage 2 of the overnight plan)
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit 73d251a.
+Notebook:      notebooks/step9_events_and_ai.ipynb
+Data:          data/btc_daily_2014_to_dec2026.csv; data/fear_greed.csv; data/macro_daily.csv; data/event_calendar.csv;
+               data/news_sentiment_daily.csv (FinBERT on Google News headlines); data/funding_daily.csv
+Event inputs:  ['FNG', 'FNG_chg7', 'News_tone7', 'News_tone_chg', 'VIX_rel', 'DXY_ret20', 'SPX_ret20', 'Rate_chg20', 'Event_tomorrow']
+Models:        Random Forest {'n_estimators': 500, 'max_depth': 5, 'min_samples_leaf': 1, 'max_features': 'sqrt'}, balanced; seeds [42, 1, 2, 3, 4]; first-touch label (5 days, 1.5 x ATR(14));
+               learn from 2019-10-20, retrain every 91 days, gap 5; hold 1 day after a buy; fee 0.1%
+               A2 = ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature']; A3 = A2 + the nine event inputs
+Check:         Model A2 reproduces the final check's per-seed numbers on 2024-08-06 to 2026-08-26
+Walk-forward:  2020-10-19 to 2026-12-12 (2246 days)
+Filters:       G0/G1 = P1 x (model does not vote sell); H0/H1 = B1 x the same (H0/H1 added after seeing step 8's results);
+               "votes sell" = at least 3 of 5 seeds predict -1
+Round 3:       X0/X1 = each coin's B1 x (Bitcoin model does not vote sell); Y0/Y1 = each coin's P5 x the same;
+               16-coin panel, 2020-10-19 to 2026-12-12; frozen before this notebook ran (commit a8e3fdc)
+Control:       each filter against 1000 copies of itself slid to random times (seed 42); added before the run
+Luck check:    14 candidates on 2020-10-19 to 2026-11-30; White's Reality Check, 5000 resamples
+Versions:      pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

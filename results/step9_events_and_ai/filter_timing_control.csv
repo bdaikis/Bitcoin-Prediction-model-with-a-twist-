@@ -1,0 +1,9 @@
+,no filter: $1 became,real filter,slid filters (median),slid filters beaten on money %,no filter: Sharpe,real filter Sharpe,slid Sharpe (median),slid filters beaten on Sharpe %
+"G0 Blend, Model A2 filter",8.15,3.93,2.69,78.8,1.1,0.91,0.73,76.5
+"G1 Blend, Model A3 filter",8.15,2.62,2.94,40.8,1.1,0.68,0.76,38.4
+"H0 Trend-50, Model A2 filter [added after step 8]",14.29,6.05,3.63,81.9,1.28,1.09,0.87,79.6
+"H1 Trend-50, Model A3 filter [added after step 8]",14.29,3.66,4.09,41.5,1.28,0.83,0.91,39.4
+"X0 Trend-50, Bitcoin Model A2 filter",3.22,4.98,1.63,95.5,0.64,0.89,0.4,94.0
+"X1 Trend-50, Bitcoin Model A3 filter",3.22,2.76,1.81,74.9,0.64,0.64,0.45,74.2
+"Y0 P5, Bitcoin Model A2 filter",3.08,4.81,1.61,97.9,0.68,1.03,0.42,97.6
+"Y1 P5, Bitcoin Model A3 filter",3.08,3.0,1.73,82.4,0.68,0.78,0.46,84.4

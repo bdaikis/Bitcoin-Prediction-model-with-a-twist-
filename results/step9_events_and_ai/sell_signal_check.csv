@@ -1,0 +1,10 @@
+,Model A2,Model A3
+sell signals (median),1027 of 2246 days,968 of 2246 days
+sell precision % (base rate),16.8 (17.8),18.1 (17.8)
+"avg next-day return after a sell, %",+0.09,+0.15
+"after a buy, %",+0.42,+0.26
+"on all days, %",+0.11,+0.11
+long/short: $1 became,$2.00 ($1.29-2.70),$0.45 ($0.29-0.53)
+"long only, same days",$6.96,$2.63
+long/short Sharpe / worst fall %,0.48 / -54,-0.09 / -77
+long only Sharpe / worst fall %,1.17 / -40,0.69 / -42

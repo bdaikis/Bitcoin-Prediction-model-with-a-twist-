@@ -1,0 +1,18 @@
+,importance %,group
+MACD_12_26_9,10.6,Model A2
+MACDs_12_26_9,10.5,Model A2
+Temperature,10.5,Model A2
+RSI_14,8.6,Model A2
+Rate_chg20,7.8,event
+News_tone7,6.6,event
+DXY_ret20,6.4,event
+VIX_rel,6.3,event
+Spring_Stretch,6.0,Model A2
+MACDh_12_26_9,5.6,Model A2
+FNG,5.5,event
+SPX_ret20,3.8,event
+Velocity_log,3.2,Model A2
+FNG_chg7,3.0,event
+Acceleration_log,2.9,Model A2
+News_tone_chg,2.6,event
+Event_tomorrow,0.0,event

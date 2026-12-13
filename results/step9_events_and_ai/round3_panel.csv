@@ -1,0 +1,10 @@
+,$1 became,Sharpe,worst fall %,against both baselines
+B0,1.3847,0.4571,-86.499,baseline
+B1,3.223,0.6424,-61.4404,baseline
+P1,2.791,0.5977,-66.5866,no win
+P2,2.8125,0.6608,-53.6677,Tier 2: risk-adjusted win
+P5,3.0813,0.6824,-59.4453,Tier 2: risk-adjusted win
+X0,4.9759,0.8895,-42.9141,Tier 1: clear win
+X1,2.7576,0.636,-46.7257,no win
+Y0,4.8084,1.0326,-40.4579,Tier 1: clear win
+Y1,2.9952,0.7808,-44.0697,Tier 2: risk-adjusted win
