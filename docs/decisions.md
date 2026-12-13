@@ -157,7 +157,8 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Its real test is paper trading** (Stage 3), because the idea came from data it is then scored on.
 
 **Round 2 done (14 Dec)** in `notebooks/step8b_round2_temperature_on_trend.ipynb` (numbers in [results.md](results.md)).
-- **P5 passes on the panel as a Tier 2 (risk-adjusted) win:** a higher Sharpe ratio and a smaller worst fall than both baselines on both panels, and a smaller worst fall on all 16 coins. It makes less money than the trend rule.
+- **P5 passes on the panel as a Tier 2 (risk-adjusted) win:** a higher Sharpe ratio and a smaller worst fall than both baselines on both panels. It makes less money than the trend rule.
+- **A control shows what is real.** The smaller worst fall is mechanical: the trend rule at a constant smaller size does even better on that measure. The Sharpe lead (about 0.05 on the panels) does come from the timing of the sizing, and it holds for other Temperature windows (12 of 12 cases).
 - **It is not proven.** The Sharpe-ratio luck check over the seven candidates gives p = 0.57 to 0.81 on the panels.
 - **P6 (up to 2×) does not pass.** It made more money on Bitcoin, but was worse on the 16 coins, with deeper worst falls everywhere.
 - **Status: P5 is "slightly better on paper, risk-adjusted, not proven".** It goes into the paper-trading log.

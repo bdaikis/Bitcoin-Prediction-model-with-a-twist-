@@ -460,11 +460,14 @@ From `notebooks/step8b_round2_temperature_on_trend.ipynb`, run on 14 Dec. The id
 **What it shows:**
 - **P5 earns a Tier 2 (risk-adjusted) win on both panels** by the frozen rule: a higher Sharpe ratio and a smaller worst fall than both baselines. It makes less money than the trend rule in total.
 - **Consistency:** against the trend rule, P5 had a smaller worst fall on 16 of 16 coins, a higher Sharpe ratio on 12, and more money on 12. Its worst fall was smaller in all 8 half-periods; its Sharpe ratio was higher in 6, equal in 1 and lower in 1.
+- **The smaller worst fall is mechanical.** The trend rule held at a constant size equal to P5's average (a control) had an even smaller worst fall than P5 in all three datasets (−53%, −56%, −55% against P5's −54%, −59%, −59%). Holding less always shrinks falls.
+- **The Sharpe lead is the real content.** The control has exactly the trend rule's Sharpe ratio; P5's is higher, and P5 ended with more money than the control ($415 against $354 on Bitcoin; $5.85 against $5.42 and $6.51 against $6.26 on the panels). So the timing of the sizing added a little.
+- **Not fragile in direction:** with a 7-day or 30-day Temperature, or "typical" over the last 365 days, the Sharpe ratio stayed above the trend rule's in 12 of 12 cases (by 0.02 to 0.17). Nothing was switched to those versions.
 - **Not proven:** the Sharpe-ratio luck check over all seven candidates gives p = 0.81 and 0.57 on the two panels, and 0.17 on Bitcoin's full history. Alone, P5's Sharpe lead disappears in 28% of resampled histories on the panels.
 - **P6 does not pass.** More money on Bitcoin, but worse on the 16 coins, and a deeper worst fall everywhere. No position was wiped out.
 - **Trend length (report only):** on Bitcoin the 50-day length was the best of 20/50/100/200. On the 16 coins the 20-day length was best ($8.66 against $6.08, Jun 2018 – Dec 2026). The 100- and 200-day lengths did badly on both.
 
-**How to describe P5:** a slightly safer version of the trend rule on paper, not a more profitable one, and not proven. Its real test is the paper-trading log.
+**How to describe P5:** on paper it earns a little more per unit of risk than the trend rule (Sharpe ratio higher by about 0.05 on the 16 coins). It makes less money in total, and it is not proven. Its real test is the paper-trading log.
 
 Full tables: `results/step8b_round2/`.
 
