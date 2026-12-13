@@ -307,6 +307,75 @@ Its control drops every physics input.
 
 ## 20. Paper trading
 
-`notebooks/paper_trading.ipynb` keeps a dated log (`paper_trading/positions_log.csv`) of the positions of B0, B1, P1, P2 and P5, on Bitcoin and the 16 coins, from 13 Dec 2026.
+`notebooks/paper_trading.ipynb` keeps a dated log (`paper_trading/positions_log.csv`) of the positions of B0, B1, P1, P2 and P5, on Bitcoin and the 16 coins, from 13 Dec 2026. Z1 and Z2 (section 22) were added on 14 Dec 2026, on the 16 coins only, with their own start date.
 - **Each run** downloads the newest complete days, adds new rows and never rewrites old ones.
 - **Why:** this is the only test on data nobody could have seen.
+
+## 21. Step 9: news, events and the AI feature
+
+`notebooks/00e_get_news_sentiment.ipynb` and `notebooks/step9_events_and_ai.ipynb` (14 Dec, exploratory). The plan was pushed before the run ([decisions.md](decisions.md)).
+
+**From headlines to a number (the "AI feature"):**
+1. **Collect.** `scripts/collect_google_news.py` asks Google News for "bitcoin" headlines, one day at a time, from 1 Jul 2019 to 12 Dec 2026. Every date is asked for twice. After removing duplicates there are 44,769 headlines.
+2. **Score.** FinBERT, a language model trained on financial news, reads each headline and gives the chances that it is positive, negative or neutral. **Score = chance positive − chance negative** (−1 to +1).
+3. **Time it safely.** About 97 in 100 headlines carry only a date (midnight US Pacific time), so they could have appeared after our day's close. They count **one day later**. Headlines with an exact time count on their own UTC day.
+4. **Save.** `data/news_sentiment_daily.csv` holds, for each day, the number of headlines and the sum of their scores.
+
+**Why FinBERT and not a chatbot:** it runs on a laptop for free, gives the same answer every time, and has never seen a Bitcoin price chart. A large chatbot may "remember" what happened next, which would be a hidden look-ahead.
+
+**The nine event inputs** (each known by the day's close):
+
+| Group | Input | What it is |
+| --- | --- | --- |
+| Sentiment | `FNG`, `FNG_chg7` | Crypto Fear & Greed Index (0 to 1), and its change over 7 days |
+| | `News_tone7` | average headline score over the last 7 days |
+| | `News_tone_chg` | the last 3 days' tone minus the last 30 days' |
+| Market mood | `VIX_rel` | the VIX against its 60-day average |
+| | `DXY_ret20`, `SPX_ret20` | 20-day log change of the dollar index and of the S&P 500 |
+| | `Rate_chg20` | 20-day change of the 10-year US interest rate |
+| Calendar | `Event_tomorrow` | 1 if a scheduled Fed interest-rate decision is tomorrow |
+
+- Stock-market series have no weekend values. Each day takes the latest close on or before it.
+- US inflation (CPI) release days were planned but couldn't be collected ([failures.md](failures.md)).
+
+**Models.** Model A3 = Model A2 + the nine inputs. The control is Model A2. Both use the final check's recipe (section 18): learn from 20 Oct 2019, retrain every 91 days with a 5-day gap, 5 seeds, hold 1 day after a buy, 0.1% fee, 19 Oct 2020 – 12 Dec 2026.
+- **Keep rule (fixed before running):** A3 is better only if its median final money is higher **and** it's ahead on at least 4 of 5 seeds.
+
+**AI filters.** The trend strategy decides how much to hold. The model can only say "not now": if at least 3 of its 5 seeds predict a fall, the strategy is in cash the next day.
+
+| Name | Base strategy | Filter | Tested on |
+| --- | --- | --- | --- |
+| G0, G1 | P1 (blend) | Model A2, Model A3 | Bitcoin |
+| H0, H1 (added after step 8) | B1 (50-day rule) | Model A2, Model A3 | Bitcoin |
+| X0, X1 (Round 3) | each coin's B1 | the **Bitcoin** Model A2, Model A3 | 16-coin panel |
+| Y0, Y1 (Round 3) | each coin's P5 | the **Bitcoin** Model A2, Model A3 | 16-coin panel |
+
+**The timing control.** A filter spends extra days in cash, and that alone lowers risk. So each filter is compared with 1,000 copies of itself whose sell days are slid to random places on the calendar. A filter whose timing carries information should beat 95% or more of the copies.
+
+**Checks in the notebook:**
+- Model A2 reproduces the final check's numbers, seed by seed;
+- the event inputs don't change when every source is cut off at 5 Aug 2024;
+- FinBERT gives the obvious sign to hand-written test sentences;
+- the fast code used for the timing control gives exactly the same daily returns as the main code.
+
+## 22. Step 9b: checking the AI filter, and Round 4
+
+`notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb` (14 Dec, exploratory, added after seeing step 9's results). It reads the model's saved signals, so nothing is retrained.
+
+**Part 1: the split check.** Model A2's recipe was chosen by looking at Bitcoin up to 29 Jul 2024. So a result that uses Model A2 is split into:
+- the **design years** (19 Oct 2020 – 29 Jul 2024), and
+- the days **after** (30 Jul 2024 – 12 Dec 2026).
+
+Only the days after are a fair test. The timing control (section 21) is run inside each part.
+
+**Part 2: Round 4, a filter with no model.** The plan was pushed before it was run on any day before 19 Oct 2020.
+
+| Name | Position (16 coins only) |
+| --- | --- |
+| Z1 | the coin's B1, or 0 whenever Bitcoin's close is not above Bitcoin's own 50-day average |
+| Z2 | the coin's P5, with the same filter |
+| W1 (report only) | 1 whenever Bitcoin is above its 50-day average |
+
+- **The test:** the Tier rule of section 19 against B0 and B1 on the 16-coin panel, on the **unseen block** (10 Jun 2018 – 18 Oct 2020) and on the whole window (10 Jun 2018 – 12 Dec 2026). A candidate must pass on both.
+- **Also run:** the timing control (Bitcoin's trend signal slid to random times), a count of coins and years, the luck check over the nine long-only strategies tried on the panel, a 0.25% fee, the filter one day late, and other lengths for Bitcoin's average (20, 100, 200 days).
+- **Second calculation:** B1 and Z1 were worked out again with separately written code (plain loops). The numbers match.

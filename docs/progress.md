@@ -29,21 +29,23 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Final check of Model A2 (plan frozen first) | Model building | n/a | Done 13 Dec | `notebooks/final_check_model_A2.ipynb`, `results/final_check/` |
 | Overnight plan, Stage 1: trend family and futures | Model building | n/a | Done 14 Dec (exploratory) | `notebooks/step8_trend_family_and_futures.ipynb`, `results/step8_trend_family/` |
 | Overnight plan, Round 2: temperature sizing on the trend rule | Model building | n/a | Done 14 Dec (exploratory, added after seeing results) | `notebooks/step8b_round2_temperature_on_trend.ipynb`, `results/step8b_round2/` |
-| Overnight plan, Stage 3: paper-trading log | Model building | Ongoing | Started 13 Dec 2026 | `notebooks/paper_trading.ipynb`, `paper_trading/` |
+| Overnight plan, Stage 2: news, events and the AI feature | Model building | n/a | Done 14 Dec (exploratory). The event inputs made Model A2 worse | `notebooks/00e_get_news_sentiment.ipynb`, `notebooks/step9_events_and_ai.ipynb`, `results/step9_events_and_ai/` |
+| Overnight plan, Rounds 3 and 4: filters on the 16 coins | Model building | n/a | Done 14 Dec (exploratory). AI filter: overfitting. Bitcoin-trend filter: better on paper, not proven | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, `results/step9b_checks_and_round4/` |
+| Overnight plan, Stage 3: paper-trading log | Model building | Ongoing | Started 13 Dec 2026; Z1 and Z2 added from 14 Dec | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 
 ## Against the abstract's four commitments
 
 | # | Commitment ([abstract.md](abstract.md)) | Where it stood at the 8 Dec presentation |
 | --- | --- | --- |
 | 1 | Technical-analysis features plus velocity, acceleration and spring stretch | Delivered: Model A |
-| 2 | Real-world event data as inputs (the stated novelty) | Not yet. Moved to after the pitch (decided 30 Nov) |
+| 2 | Real-world event data as inputs (the stated novelty) | Not yet. Moved to after the pitch (decided 30 Nov). **Tested 14 Dec (step 9, exploratory):** news tone, market mood and Fed days made Model A2 worse, so they were dropped |
 | 3 | Buy, sell and hold signals, judged on profit against buy-and-hold | Signals delivered. Backtest: cross-check numbers in [results.md](results.md) |
-| 4 | Show the physics and event features improve on a baseline | Physics: Model A vs Model B, cross-check numbers in [results.md](results.md). Events: after the pitch |
+| 4 | Show the physics and event features improve on a baseline | Physics: Model A vs Model B, cross-check numbers in [results.md](results.md). Events: after the pitch. **14 Dec:** the event features did not improve on the baseline (step 9) |
 
 ## Coming up
 
 - **Now that the pitch is done:** the after-pitch items in [decisions.md](decisions.md) (under Open and Limitations). The main ones:
-  - add the event and news data (the abstract's stated novelty);
+  - add the event and news data (the abstract's stated novelty): *tested 14 Dec, step 9; it made the model worse*;
   - make the dollar-based inputs dimensionless (velocity, acceleration, MACD);
   - test a label that looks 7 days ahead instead of 5;
   - walk-forward testing;
@@ -54,6 +56,11 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 14 Dec | Z1 and Z2 added to the paper-trading log, on the 16 coins, from 14 Dec 2026. No earlier row was changed. Bitcoin is below its 50-day average, so both start in cash. | `paper_trading/`, `notebooks/paper_trading.ipynb` |
+| 14 Dec | Round 4 (frozen before it ran on unseen days): the coins' 50-day rule with **Bitcoin's own trend** as a filter (Z1) passed on the unseen 2018–2020 block ($2.54 against $1.87) and on the whole window ($13.73 against $6.08). Better on paper, not proven: the luck check gives p = 0.28 to 0.43, and it fails for 20- and 200-day filters. | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, [results.md](results.md) |
+| 14 Dec | Round 3's apparent win checked and rejected. The AI filter beat the 50-day rule on the 16 coins over the whole window, but only in the years Model A2 was designed on. After them it lost ($0.88 against $1.27). | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, [failures.md](failures.md) |
+| 14 Dec | Stage 2 (frozen first): the abstract's novelty tested. Nine news, mood and calendar inputs made Model A2 worse on 5 of 5 seeds ($2.63 against $6.96). The AI model as a filter hurt on Bitcoin, and its sell signal was no better than a guess. | `notebooks/step9_events_and_ai.ipynb`, [results.md](results.md) |
+| 14 Dec | The AI feature built: 44,769 Bitcoin headlines (Jul 2019 – Dec 2026) collected from Google News and scored by FinBERT, a language model for financial news. | `notebooks/00e_get_news_sentiment.ipynb`, `data/news/`, `data/news_sentiment_daily.csv` |
 | 14 Dec | Paper-trading log started: positions of five frozen strategies on Bitcoin and 16 coins, from 13 Dec 2026. On day one nearly everything is in cash (the market is below its averages). | `paper_trading/`, `notebooks/paper_trading.ipynb` |
 | 14 Dec | Round 2 (added after seeing Stage 1): the trend rule with temperature sizing (P5) earns a risk-adjusted win on both coin panels, with a smaller worst fall on all 16 coins, but less money and no support from the luck check. A 2× leverage version does not pass. | `notebooks/step8b_round2_temperature_on_trend.ipynb`, [results.md](results.md) |
 | 14 Dec | Stage 1 of the overnight plan (frozen first): five trend strategies, including futures shorts, tested on Bitcoin and 16 never-used coins. None beat the 50-day trend rule; shorting lost badly on the 16 coins. | `notebooks/step8_trend_family_and_futures.ipynb`, [results.md](results.md) |

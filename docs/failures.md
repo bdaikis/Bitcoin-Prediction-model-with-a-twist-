@@ -8,6 +8,8 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 14 Dec | The AI filter's "clear win" on 16 coins came only from the years the model was designed on | Method | Found by a split check; the win is not accepted |
+| 14 Dec | News and event inputs made the model worse | Method | Reported as a negative result; inputs dropped |
 | 14 Dec | A check in the news notebook failed because its pass mark was stricter than its wording | Bug | Pass mark corrected and the change stated; no score changed |
 | 14 Dec | The headline file was almost frozen one request short, with uneven coverage | Bug | Caught by a coverage check before any result was seen; the full collection is used |
 | 14 Dec | Shorting lost money on the 16 other coins, with 18 wipe-outs | Method | Reported; shorts dropped from further candidates |
@@ -32,6 +34,19 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 14 Dec: the AI filter's "clear win" on 16 coins came only from the years the model was designed on
+- **What happened:** Round 3 was frozen in advance: use Bitcoin's Model A2 as a filter on the 16 coins' trend rule, over 19 Oct 2020 – 12 Dec 2026. It passed its own rule as a "Tier 1 clear win" ($4.98 against $3.22).
+- **How it was found to be wrong:** the result was split at 29 Jul 2024, the last day used to design Model A2. In the design years the filter made $5.64 against $2.52. After them it made $0.88 against $1.27.
+- **Why:** Model A2's recipe was chosen by looking at Bitcoin in 2020–2024. The 16 coins move with Bitcoin, so for those years they were not new information.
+- **What we did:** the win is not accepted. The split is in `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`.
+- **Lesson:** freezing a plan stops you changing your mind after seeing results. It does not make the plan right. A test window must only hold days that had no part in building the thing being tested, and "different coins" are not "different days".
+
+### 14 Dec: news and event inputs made the model worse
+- **What happened:** nine inputs (news tone from an AI language model, Fear & Greed, VIX, dollar, S&P 500, interest rates, Fed days) were added to Model A2. Final money fell from $6.96 to $2.63, behind on 5 of 5 seeds.
+- **Why (likely):** more inputs for the same number of days give a forest more ways to fit noise. The forest gave the new inputs 42% of its importance, so it did use them; the patterns just didn't repeat. Slow inputs such as interest rates can also act like a calendar, telling the forest *which period it is in* rather than what comes next.
+- **Limits of the test:** headlines only, one news source, daily data, and news counted a day late to rule out look-ahead.
+- **Lesson:** an input that sounds important is not always useful. Test each addition against a control, with the rule for "better" written down first.
 
 ### 14 Dec: shorting lost money on the 16 other coins
 - **What happened:** the long/short strategies were tested on 16 coins with real funding rates. Each one ended far below its long-only version (for example $1.75 against $7.14 for the 50-day rule). Shorts were wiped out 18 times, on days when a coin's high was 90% or more above the previous close.

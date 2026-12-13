@@ -51,6 +51,8 @@ Bhanu builds both Model A and Model B.
 - **After the pitch (13 Dec), the group agreed the model team may change the model freely as Model A2** (plan and steps in `docs/decisions.md`). Models A and B, their `results/` files and `data/btc_daily.csv` stay frozen as the 8 Dec record.
 - **No look-ahead.** The label uses future prices by design; features must never. Split by date, never shuffle.
 - **Same data for every run.** Both models load one saved `data/btc_daily.csv`. Model A2 may use `data/btc_daily_2014.csv` and, for its final check, `data/btc_daily_2014_to_dec2026.csv`; both match the earlier files exactly on every shared day. Never overwrite either file; new data goes in new files.
-- **Event/news data comes after the pitch**, even though it's the group's stated novelty.
+- **Event/news data comes after the pitch**, even though it's the group's stated novelty. It was tested on 14 Dec (step 9, exploratory) and made Model A2 worse; see `docs/results.md`.
+- **Later data files follow the same rule.** Steps 8 and 9 added files under `data/` (16 other coins in `data/panel/`, futures, funding, market mood, Fed days, news). Never overwrite them; new data goes in new files.
+- **Paper trading (`paper_trading/`) runs from 13 Dec 2026.** Its log only ever gains rows. Never edit or delete a logged row, and never change a logged strategy's rule; a new idea gets a new name and its own start date.
 - Don't quote the notebook's built-in t-test or "Ready for deployment" verdict as a result.
 - When proposing something new, label it as a suggestion and add it to the "Open" section of `docs/decisions.md` rather than treating it as decided.

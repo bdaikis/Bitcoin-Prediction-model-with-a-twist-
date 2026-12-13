@@ -10,11 +10,13 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Backtest** | Replay the past as if you had followed the model's signals, and see how much money you'd have made. | ML testing task 2: $1 from 6 Aug 2024 to 26 Aug 2026. |
 | **Base rate** | How often something happens anyway. A model must beat it to be useful. | 14% of test days are buy days, so buy precision has to beat 14%. |
 | **Basis** | How far a futures price is above the spot price. It shrinks to zero at the contract's expiry. | A CME short earns it; we could only measure its average, about 5% a year (step 8). |
+| **Bitcoin-trend filter** | A rule for other coins: only hold a coin while Bitcoin itself is above its own 50-day average. | Z1 and Z2 in step 9b: the strongest lead so far, not proven. |
 | **Buy-and-hold** | Buy on the first day and never sell. The simplest strategy, and the usual benchmark. | The backtest compares A and B against it: $1 became $1.41. |
 | **Class weight (balanced)** | Make mistakes on rare labels count more during training, so the model doesn't just predict the common label. | Without it, a model could say "hold" (69% of training days) all the time. |
 | **Control** | The same model without the part being tested. The difference between the two shows what that part is worth. | Model B is Model A's control; B2 was the control for MACD ÷ price in step 2. |
 | **Cross-check** | A number worked out a second time, by someone else, to see if both agree. | In [results.md](results.md), the model team's numbers to compare with the testing teams' official ones. |
 | **Data snooping** | Trying many versions on the test data and keeping the best. The winner is partly luck, so its score is too optimistic. | Why ATR settings were chosen on practice exams, not the test period. |
+| **Design years** | The days that were looked at while choosing a model's recipe. Results on them are too good to be true; only later days are a fair test. | For Model A2: up to 29 Jul 2024. The AI filter's win was all in these years (step 9b). |
 | **Dimensional analysis** | Checking the units of a quantity. Here: double every price and see if the column changes. If it does, it has units. | Used to sort the pandas-ta indicators. |
 | **Dimensionless** | Having no units: a ratio or a percentage. It means the same at any price level. | RSI and Spring_Stretch are dimensionless; Velocity, Acceleration and MACD are in dollars and drift. |
 | **Exploratory** | Results from trying ideas, not from the agreed plan. Useful as leads, not as findings. | The experiments notebook. |
