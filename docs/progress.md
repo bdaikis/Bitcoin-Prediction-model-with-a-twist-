@@ -1,6 +1,6 @@
 # Progress
 
-The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 12 Dec 2026.*
+The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 13 Dec 2026.*
 
 This page has three parts: what's due and its status, what's coming up, and a dated log of what has happened (newest first). Who did what is in [people.md](people.md). Why things were decided is in [decisions.md](decisions.md).
 
@@ -21,6 +21,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Group presentation | Everyone | 8 Dec | Done 8 Dec. Dr. Raif said it was good | |
 | Model A2, step 1: measure Model A with walk-forward tests | Model building | n/a | Done 12 Dec (exploratory) | `notebooks/step1_walk_forward_model_A.ipynb`, `results/step1_walk_forward/` |
 | Model A2, step 2: dimensionless inputs | Model building | n/a | Done 12 Dec (exploratory) | `notebooks/step2_dimensionless_inputs.ipynb`, `results/step2_dimensionless/` |
+| Model A2, step 3: the label | Model building | n/a | Done 13 Dec (exploratory) | `notebooks/step3_label.ipynb`, `results/step3_label/` |
 
 ## Against the abstract's four commitments
 
@@ -45,6 +46,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 13 Dec | Model A2, step 3 done: the first-touch (triple-barrier) label was kept ($6.02 against $4.88, ahead on all 5 seeds, on the training years). 7 days, buy only and a 5-day hold were dropped. Models A and B unchanged. | `notebooks/step3_label.ipynb`, [results.md](results.md) |
 | 12 Dec | Model A2, step 2 done: the log-price velocity and acceleration were kept ($4.88 against Model A's $4.33, on the training years); spring stretch in standard deviations and MACD ÷ price were dropped. The physics inputs beat their control on all 5 seeds. Models A and B unchanged. | `notebooks/step2_dimensionless_inputs.ipynb`, [results.md](results.md) |
 | 12 Dec | Model A2, step 1 done: Model A measured with walk-forward tests inside the training period. Retraining helps a lot; holding 5 days did worse; a one-line trend rule beat Model A. A fairer random-trader test (shuffled trips) added. Models A and B unchanged. | `notebooks/step1_walk_forward_model_A.ipynb`, [results.md](results.md) |
 | 12 Dec | Suggested a plan for Model A2, a better Model A (event data left out). Model A and Model B stay frozen. | [decisions.md](decisions.md) (Open) |

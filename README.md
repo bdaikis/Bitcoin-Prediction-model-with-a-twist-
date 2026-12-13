@@ -64,6 +64,7 @@ notebooks/
                              Exploratory: Model A measured with walk-forward tests (Model A2, step 1)
   step2_dimensionless_inputs.ipynb
                              Exploratory: dimensionless inputs for Model A2 (step 2)
+  step3_label.ipynb          Exploratory: the label for Model A2 (step 3)
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
   probability_stat_data_plot_montecarlo.ipynb
@@ -77,6 +78,7 @@ results/
   experiments/               Outputs of the exploratory notebook (not official results)
   step1_walk_forward/        Outputs of the step 1 notebook (not official results)
   step2_dimensionless/       Outputs of the step 2 notebook (not official results)
+  step3_label/               Outputs of the step 3 notebook (not official results)
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 ```
@@ -90,7 +92,7 @@ Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub).
 2. `Runtime → Restart session`. This is needed because the install swaps the numpy version: `pandas-ta` needs numpy below 2.3.
 3. `Runtime → Run all` again. When asked, upload `data/btc_daily.csv` from this repo.
 
-**`step1_walk_forward_model_A.ipynb` and `step2_dimensionless_inputs.ipynb`:** the same three steps, but upload both `data/btc_daily.csv` and `results/predictions_A.csv` when asked. Each takes about 5–8 minutes.
+**`step1_walk_forward_model_A.ipynb`, `step2_dimensionless_inputs.ipynb` and `step3_label.ipynb`:** the same three steps, but upload both `data/btc_daily.csv` and `results/predictions_A.csv` when asked. Each takes about 5–10 minutes.
 
 **`ml_testing.ipynb`:** nothing to install. `Runtime → Run all`, and upload `results/predictions_A.csv` and `results/predictions_B.csv` when asked.
 

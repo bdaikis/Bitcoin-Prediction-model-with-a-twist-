@@ -177,3 +177,16 @@ Results are in [results.md](results.md); what went wrong is in [failures.md](fai
 - **The keep rule,** set before running: a higher median final value over the 5 seeds, and ahead on at least 4 of the 5 seeds.
 - **Each new input is checked** for look-ahead (rebuilt without the future, it must not change) and for units (with every price doubled, it must not change).
 - **Change c touches MACD,** so it was compared with its own control, B2 (RSI + MACD ÷ price), as well as with Model B.
+
+## 13. Step 3 for Model A2: the label
+
+`notebooks/step3_label.ipynb` (13 Dec, exploratory) starts from step 2's version (section 12). It changes only the label, then the holding period, and keeps the measuring from section 11, with a gap equal to the label's horizon. One function, `make_label`, builds every label tried. With 5 days, k = 1.5 and "end", it gives exactly Model A's label (checked).
+
+| Change | Label or rule | Kept? |
+| --- | --- | --- |
+| 1 | 7 days ahead, k = 1.5 × √(7/5) ≈ 1.77 (√t keeps the barrier at about one random-walk standard deviation) | No |
+| 2 | **First touch (triple-barrier):** walk forward day by day for up to 5 days. +1 if a close goes above today's close + 1.5 × ATR(14) first, −1 if a close goes below today's close − 1.5 × ATR(14) first, 0 if neither | **Yes** |
+| 3 | Buy only: +1 for a big rise, 0 for everything else | No |
+| 4 | Hold Bitcoin for the label's horizon after a buy, instead of 1 day | No |
+
+The keep rule is the same as step 2's. The final version is compared with a control that has the same label and hold and Model B's inputs.

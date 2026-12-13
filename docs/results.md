@@ -1,6 +1,6 @@
 # Results
 
-The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 12 Dec 2026.*
+The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 13 Dec 2026.*
 
 ## How much to trust each number
 
@@ -154,6 +154,37 @@ Over the same days, buy-and-hold turned $1 into **$5.50** and the trend rule int
 - **Still not consistent:** in 2022, A + change a made $0.70 against Model A's $0.82, but it did better in 2023 and 2024. It's still behind buy-and-hold and the trend rule.
 
 Full tables: `results/step2_dimensionless/`.
+
+## Step 3 for Model A2: the label (exploratory)
+
+From `notebooks/step3_label.ipynb`, run on 13 Dec. It starts from step 2's version and changes only the label, then the holding period. The yardstick is step 1's: walk-forward inside the training period, a 0.1% fee and 5 seeds. **The test period was not used.**
+- **Days:** 1,380, 19 Oct 2020 to 29 Jul 2024. This step stops 2 days earlier than steps 1–2, so a 7-day label stays inside the training period.
+- **Gap:** before each test quarter, it equals the label's horizon.
+- **Keep rule,** set before running and the same as step 2's: a higher median final value, and ahead on at least 4 of the 5 seeds.
+- **Benchmarks over these days:** buy-and-hold turned $1 into **$5.69** and the trend rule into **$9.56**.
+
+| Version | $1 became: median (lowest–highest seed) | Test 2: random traders beaten | Decision |
+| --- | --- | --- | --- |
+| Step 2 version (Model A's label) | $4.88 ($2.99–5.42) | 98% | starting point |
+| + 7 days (k = 1.5 × √(7/5) ≈ 1.77) | $3.40 ($2.40–5.73) | 92% | dropped (2 of 5) |
+| **+ first touch** (triple-barrier, 5 days, 1.5 × ATR) | **$6.02** ($4.74–7.24) | 98% | **kept** (5 of 5) |
+| + first touch + buy only | $5.34 ($4.80–6.64) | 97% | dropped (2 of 5) |
+| + first touch + hold 5 days | $3.65 ($1.91–4.45) | 81% | dropped (0 of 5) |
+| Control: first touch, Model B's inputs | $4.69 ($3.66–5.59) | 96% | control |
+| Model A, for reference | $4.33 ($3.32–4.53) | 96% | — |
+
+**How often each label calls a buy** (+1 days on the walk-forward days): Model A's label 18.7%, 7 days 19.9%, first touch 23.8%.
+
+**What it shows:**
+- **First touch was the biggest gain so far:** ahead on all 5 seeds. It beat buy-and-hold on 4 of the 5 seeds.
+- **Buy precision was 26.8%, against a base rate of 23.8%.** That's 3 points above guessing; earlier versions managed about 1.5.
+- **The 6 Dec lead for 7 days didn't hold up** under this yardstick.
+- **Holding 5 days lost again.**
+- **The label helped the control too** ($3.00 → $4.69). The physics inputs still beat it on all 5 seeds (median +$1.17), but by only 2 points in test 2.
+- **2022 is still weak:** $0.70 against the control's $0.88.
+- **Still behind the trend rule.**
+
+Full tables: `results/step3_label/`.
 
 ## Limitations to state
 

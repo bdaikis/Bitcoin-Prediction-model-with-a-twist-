@@ -47,7 +47,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Training period** | The first 70% of dates, which the model learns from: 20 Oct 2019 to 5 Aug 2024. | |
 | **Trend following** | Owning an asset while its price is rising, e.g. while it's above its 50-day average. | Model A mostly behaves like this (step 1, 12 Dec). |
 | **Trip** | One unbroken stretch of days spent owning Bitcoin. | Test 2 shuffles the model's trips (step 1). |
-| **Triple-barrier label** | Set three "barriers": a price rise of a set size, a fall of a set size, and a time limit. The label is whichever is hit first. | Suggested label for Model A2. |
+| **Triple-barrier label** | Set three "barriers": a price rise of a set size, a fall of a set size, and a time limit. The label is whichever is hit first. | Step 3's label for Model A2, kept on 13 Dec ("first touch", 5 days, ±1.5 × ATR(14), using daily closes). |
 | **Velocity** | Change in price over time. Here: today's close minus the close 4 days ago. | A physics input in Model A. In dollars. |
 | **Walk-forward testing** | Train on the days so far, test on the next stretch, then move forward and repeat. It gives many test periods instead of one. | Step 1 retrains Model A every 91 days. |
 | **XGBoost** | Gradient-boosted trees: trees built one after another, each fixing the last one's mistakes. | Dr. Raif's suggestion. Tried on 3 Dec; behind the Random Forest on the practice exams. |
