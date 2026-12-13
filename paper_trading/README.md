@@ -1,0 +1,17 @@
+# Paper trading log
+
+A dated record of what each frozen strategy would hold, starting **13 Dec 2026**. No real money is involved.
+
+**Why:** every Bitcoin day up to 12 Dec 2026 was looked at while building and testing strategies. The future is the only data nobody can have peeked at, so this log is the only fully clean test. See "Stage 3" in [docs/decisions.md](../docs/decisions.md).
+
+| File | Holds |
+| --- | --- |
+| `positions_log.csv` | One row per decision: the day it was decided, the day it is held, the coin, the strategy, the position (0 to 1), and when the row was written. Rows are only ever added. |
+| `prices/` | The daily prices after 12 Dec 2026 that the decisions were based on |
+| `results_latest.csv` | Paper results so far (appears once there are at least 2 days) |
+
+**To update it:** run `notebooks/paper_trading.ipynb` (any day, as often as you like), then commit this folder. The commit date proves each position was written before its result was known.
+
+**Strategies logged:** B0 buy-and-hold, B1 the 50-day trend rule, P1 blend, P2 blend + temperature, P5 trend rule + temperature. All on Bitcoin and on the 16-coin panel. Their rules are in the notebook and never change.
+
+**When to judge:** not before about a year of days. Until then the numbers are too few to mean anything.

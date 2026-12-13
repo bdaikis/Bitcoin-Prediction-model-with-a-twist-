@@ -253,3 +253,59 @@ Its control drops every physics input.
   - buy-and-hold;
   - the 50-day trend rule.
 - **Five yes/no questions,** fixed in advance: beats buy-and-hold; beats its control on ≥ 4 of 5 seeds; beats Model A on ≥ 4 of 5 seeds; beats the trend rule; beats ≥ 95% of random traders in test 2.
+
+## 19. Steps 8 and 8b: the trend family, futures, and the luck check
+
+`notebooks/step8_trend_family_and_futures.ipynb` and `notebooks/step8b_round2_temperature_on_trend.ipynb` (14 Dec, exploratory). These are rule-based strategies, not machine learning. The plan for each was pushed before it ran ([decisions.md](decisions.md)).
+
+**Positions.** A strategy's position is a number decided at each day's close and held the next day: 1 = all money in the coin, 0 = cash, −1 = a short of the same size.
+
+| Name | Position |
+| --- | --- |
+| B0 | always 1 (buy-and-hold) |
+| B1 | 1 if Close > its 50-day average, else 0 |
+| P1 | average of that signal for 20, 50, 100 and 200 days |
+| P2 | P1 × min(1, T_typical ÷ T) |
+| P3, P4 | 2 × P1 − 1, and the same × min(1, T_typical ÷ T) |
+| F1 | +1 if Close > its 50-day average, else −1 |
+| P5 (Round 2) | B1 × min(1, T_typical ÷ T) |
+| P6 (Round 2) | B1 × min(2, T_typical ÷ T) |
+
+- **T** is the Temperature (14-day Garman–Klass volatility, section 17). **T_typical** is the median of T over all of that coin's earlier days (at least 200).
+
+**Costs and risks modelled:**
+- **Fee:** 0.1% of the money per full buy or sell (in proportion for part changes).
+- **Shorts** are held as futures: the daily return is −size × the coin's return + size × funding.
+  - **Perpetual swaps:** real Binance funding rates, summed per UTC day (2020 – Nov 2026).
+  - **CME (Bitcoin only):** a constant 5% a year. This is the long-run average; the daily basis can't be measured from Yahoo data.
+- **Liquidation:** a short loses its whole margin if the day's high is 90% or more above the last close. A leveraged long (P6) loses everything if the day's low takes its loss to 90% or more.
+- **Leverage (P6 only):** the part of a position above 1 pays the funding rate.
+
+**Where it is tested:**
+- **Bitcoin,** in three windows: from Apr 2015 (long-only); from 2020 with real funding; from 2018 with the CME cost model.
+- **A 16-coin panel:** ETH, BCH, XRP, DASH, LTC, XMR, NEO, XEM, ETC, QTUM, ZEC, OMG, LSK, ADA, EOS, XLM.
+  - **Chosen by rule:** the top 20 by market value on 12 Nov 2017 (CoinMarketCap), minus Bitcoin, Tether, and two coins Yahoo lacks.
+  - **Panel result:** the daily average over the 16 coins' strategy returns.
+  - **Two windows:** Jun 2018 – Dec 2026 (long-only), and each coin's days with funding data (2020 – Nov 2026).
+
+**What counts as better** (fixed before running), against both B0 and B1:
+- **Tier 1:** more final money and a higher Sharpe ratio.
+- **Tier 2:** a higher Sharpe ratio and a smaller worst fall, but less money.
+- A candidate must pass on the panel.
+
+**The luck check (White's Reality Check).** Several candidates were tried, so the best one may have won by luck.
+- **How:** resample the days 5,000 times in blocks (average 20 days). In each resample, measure how big the best candidate's lead would be if the true lead were zero.
+- **p-value:** the share of resamples in which that lucky lead is at least as big as the real one.
+- **Two versions:** money growth, and the Sharpe ratio.
+- **It counts every candidate tried.**
+
+**Checks in the notebooks:**
+- the code reproduces the known trend-rule and buy-and-hold figures;
+- it matches hand-worked examples (long, short, funding, fees, liquidation, leverage);
+- positions don't change when later data is removed.
+
+## 20. Paper trading
+
+`notebooks/paper_trading.ipynb` keeps a dated log (`paper_trading/positions_log.csv`) of the positions of B0, B1, P1, P2 and P5, on Bitcoin and the 16 coins, from 13 Dec 2026.
+- **Each run** downloads the newest complete days, adds new rows and never rewrites old ones.
+- **Why:** this is the only test on data nobody could have seen.

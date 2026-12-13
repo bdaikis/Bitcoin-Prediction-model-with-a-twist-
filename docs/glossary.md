@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-language meanings of the terms used in this project, in alphabetical order. *Last updated: 12 Dec 2026.* Add a term whenever someone in the group has to ask what one means.
+Plain-language meanings of the terms used in this project, in alphabetical order. *Last updated: 14 Dec 2026.* Add a term whenever someone in the group has to ask what one means.
 
 | Term | What it means | Where it matters here |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **ATR (Average True Range)** | The average size of a day's price range over the last N days (here 14), including any jump from the previous day's close. It measures how much the price usually moves. | Sets the label's threshold: 1.5 × ATR(14). |
 | **Backtest** | Replay the past as if you had followed the model's signals, and see how much money you'd have made. | ML testing task 2: $1 from 6 Aug 2024 to 26 Aug 2026. |
 | **Base rate** | How often something happens anyway. A model must beat it to be useful. | 14% of test days are buy days, so buy precision has to beat 14%. |
+| **Basis** | How far a futures price is above the spot price. It shrinks to zero at the contract's expiry. | A CME short earns it; we could only measure its average, about 5% a year (step 8). |
 | **Buy-and-hold** | Buy on the first day and never sell. The simplest strategy, and the usual benchmark. | The backtest compares A and B against it: $1 became $1.41. |
 | **Class weight (balanced)** | Make mistakes on rare labels count more during training, so the model doesn't just predict the common label. | Without it, a model could say "hold" (69% of training days) all the time. |
 | **Control** | The same model without the part being tested. The difference between the two shows what that part is worth. | Model B is Model A's control; B2 was the control for MACD ÷ price in step 2. |
@@ -20,22 +21,29 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Fat tails** | Big moves happen more often than a bell curve (Gaussian) predicts. | 5-day moves bigger than 3 × ATR happen on 10.9% of days, against 4.9% for a bell curve. |
 | **Feature (input)** | A number the model looks at to make its prediction. | A has 7, B has 4 (see [method.md](method.md)). |
 | **Feature importance** | How much a Random Forest relied on each input. | `results/feature_importance_A.png`, `_B.png`. |
-| **Max drawdown** | The worst fall from a previous peak, in %. Buy-and-hold Bitcoin fell 77% at worst in 2020–2024. | Reported from step 5. Funds are judged on it. |
+| **Funding rate** | A small fee the two sides of a perpetual swap pay each other, usually every 8 hours. When positive, longs pay shorts. | Bitcoin's averaged 11.6% a year over 2020–2026 (step 8). |
 | **Garman–Klass volatility** | An estimate of how much the price jiggles each day, using the open, high, low and close, not just the close. | Model A2's `Temperature` input (step 7). |
 | **Gradient boosting** | Building trees one after another, each one fixing the mistakes of the trees so far. XGBoost is a popular version. | Tried in step 6 as a challenger; lost to the Random Forest. |
 | **Half-life** | How long something takes to fall to half its size. For the spring: ln 2 ÷ stiffness θ. | A stretch from the 25-day average halves in about 11 days on a typical day (step 7). |
 | **Hooke's law** | A spring pulls back with a force proportional to how far it's stretched: F = −kx. | The idea behind Spring_Stretch: prices far from their average tend to snap back. |
 | **Hyperparameter** | A setting chosen before training, not learned from data (number of trees, depth...). | Model A keeps Dr. Raif's: 100 trees, depth 5. |
 | **Label (target)** | The right answer the model learns to predict. | +1 buy, 0 hold, −1 sell, from the price 5 days later. |
+| **Leverage** | Holding more than your own money by borrowing (or through futures). 2× doubles both gains and losses. | P6 used up to 2×; it made worst falls deeper (step 8b). |
+| **Liquidation** | When losses use up the money backing a futures position, the exchange closes it and that money is gone. | Shorts on the 16 coins were liquidated 18 times in step 8. |
 | **Log return** | ln(today's price ÷ an earlier price). For small moves it's almost the % change. It has no units, so it means the same at $5k and $100k. | Step 2's `Velocity_log` and `Acceleration_log`, kept in Model A2. |
 | **Logistic regression** | The simplest classifier: a weighted sum of the inputs, turned into a probability for each label. | Tried in step 6 as a challenger; lost to the Random Forest. |
+| **Long / short** | Long: you own it and gain when the price rises. Short: a bet that gains when the price falls. | Shorting lost money in step 8. |
 | **Look-ahead (leak)** | When an input secretly uses information from the future. It makes results look far better than they could ever be in real trading. | 13 pandas-ta indicators leak; one alone fakes $1 → $6.63. |
 | **Look-elsewhere effect** | Search in enough places and something will look significant by chance. A physics term from particle searches. | Why the best of 20 ATR settings on the test period means little. |
 | **MACD** | Moving Average Convergence Divergence: a fast (12-day) price average minus a slow (26-day) one, plus its smoothed "signal line" and the gap between them ("histogram"). | Three inputs in both models. In dollars. |
+| **Max drawdown** | The worst fall from a previous peak, in %. Buy-and-hold Bitcoin fell 77% at worst in 2020–2024. | Reported from step 5. Funds are judged on it. |
 | **Monte Carlo** | Answering a question by running many random simulations. | The random-trader test is a Monte Carlo. |
 | **Out-of-sample** | Data the model never saw during training. | The test period. |
 | **Overfitting** | When a model (or a series of choices) fits the quirks of the data it was tuned on, so it looks better there than it will on new data. | Model A2's gains on 2020–2024 vanished in the final check (13 Dec). |
 | **pandas-ta** | A Python library of technical-analysis indicators. | Calculates RSI, MACD, SMA and ATR; needs numpy below 2.3. |
+| **Panel** | Several assets tested side by side with the same rule. | The 16 other coins used to confirm results (step 8). |
+| **Paper trading** | Following a strategy on paper, with no real money, to see how it does on days that haven't happened yet. | The log started on 13 Dec 2026 (`paper_trading/`). |
+| **Perpetual swap** | A futures contract with no expiry date; funding payments keep its price near the real price. | The realistic way to short a coin; used in step 8 with real funding rates. |
 | **Practice exams** | Date-ordered train/test splits *inside* the training period, used to choose between versions without touching the real test period. | The experiments notebook (`TimeSeriesSplit`, 3 splits). |
 | **Pre-registration** | Writing down exactly what you'll test, and how you'll judge it, before you see the results. | The final check of Model A2 (plan committed before running). |
 | **Precision** | When the model says buy, how often it's right. | ML testing task 1. Compare with the 14% base rate. |
@@ -44,12 +52,14 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Random Forest** | Many decision trees, each trained on a random sample of the data, combining their answers. | The classifier in Models A and B. |
 | **Random trader** | A fake strategy that makes the same number of buys, holds and sells as the model, at random times. | Hypothesis testing: "Model A beat X% of random traders". |
 | **Random walk** | A path where each step is random and independent of the last. It spreads out as √t, like diffusion. | 1.5 × ATR ≈ one standard deviation of a 5-day random walk. |
+| **Reality Check (White's)** | A test of whether the best of many tried strategies could have won by luck alone. | The luck check in steps 8, 8b and 9. |
 | **Recall** | Of all the real buy days, how many the model caught. | ML testing task 1. |
 | **RSI (Relative Strength Index)** | A 0–100 score comparing recent gains with recent losses. High means it's been rising hard. | Input in both models. Dimensionless. |
-| **Sharpe ratio** | Average return ÷ how much the returns wobble (standard deviation), scaled to a year. Higher means steadier gains. | Reported from step 5: Model A2 1.42, buy-and-hold 1.04, trend rule 1.54. |
 | **Seed** | A starting number for the random number generator, so "random" results repeat exactly. | 42 in all our notebooks. |
+| **Sharpe ratio** | Average return ÷ how much the returns wobble (standard deviation), scaled to a year. Higher means steadier gains. | Reported from step 5: Model A2 1.42, buy-and-hold 1.04, trend rule 1.54. |
 | **SMA (Simple Moving Average)** | The average closing price over the last N days. | SMA_25 is the "equilibrium" for Spring_Stretch. |
 | **Spring stretch** | (Close − SMA_25) ÷ SMA_25: how far the price is from its 25-day average, as a fraction. | A physics input in Model A. |
+| **Survivorship bias** | Looking only at the things that survived, which makes the past look better than it was. | Why the 16 coins were chosen from a 2017 list, including coins that later collapsed. |
 | **Swing point** | A moment just before the price makes a big move up or down. | What the models try to predict. Defined by the label rule. |
 | **Temperature** | In a gas, how hard the molecules jiggle. Here: how hard the price jiggles (Garman–Klass volatility). | Model A2's best new input (step 7). |
 | **Test period** | The last 30% of dates, kept hidden while training: 6 Aug 2024 to 26 Aug 2026. | All official scores come from here. |
@@ -58,6 +68,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Trip** | One unbroken stretch of days spent owning Bitcoin. | Test 2 shuffles the model's trips (step 1). |
 | **Triple-barrier label** | Set three "barriers": a price rise of a set size, a fall of a set size, and a time limit. The label is whichever is hit first. | Step 3's label for Model A2, kept on 13 Dec ("first touch", 5 days, ±1.5 × ATR(14), using daily closes). |
 | **Velocity** | Change in price over time. Here: today's close minus the close 4 days ago. | A physics input in Model A. In dollars. |
-| **Warm-up (settling)** | The time a running average needs before its values stop depending on where the data started. RSI, MACD and ATR need months, not days. | `btc_daily.csv` starts on 1 Sep 2019, so these inputs were still settling in Oct–Dec 2019 (step 4). |
+| **Volatility targeting (temperature sizing)** | Holding less when the price is swinging more than usual, so the risk stays steadier. | P2 and P5 (steps 8 and 8b): it cut the worst falls. |
 | **Walk-forward testing** | Train on the days so far, test on the next stretch, then move forward and repeat. It gives many test periods instead of one. | Step 1 retrains Model A every 91 days. |
+| **Warm-up (settling)** | The time a running average needs before its values stop depending on where the data started. RSI, MACD and ATR need months, not days. | `btc_daily.csv` starts on 1 Sep 2019, so these inputs were still settling in Oct–Dec 2019 (step 4). |
 | **XGBoost** | Gradient-boosted trees: trees built one after another, each fixing the last one's mistakes. | Dr. Raif's suggestion. Tried on 3 Dec; behind the Random Forest on the practice exams. |

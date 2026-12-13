@@ -11,10 +11,11 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 
 **Group presentation:** given on **8 Dec 2026**. Dr. Raif said it was good.
 
-## Where things stand (13 Dec 2026)
+## Where things stand (14 Dec 2026)
 
 - **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec). The group presentation (8 Dec).
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
+- **Overnight search, 14 Dec:** with a plan frozen first, a family of trend strategies (including futures shorts) was tested on Bitcoin and 16 other coins. None beat the 50-day trend rule. Shorting lost. One variant (the trend rule with "temperature sizing") was slightly better risk-adjusted on paper, but not proven. A paper-trading log now runs from 13 Dec 2026.
 - **After the pitch, Model A2 (12–13 Dec):** a seven-step plan to improve Model A, built on the 2020–2024 training years. It looked much better there. Then the frozen version was scored once on days it was never chosen on (the final check). **It did not beat buy-and-hold, its control or Model A on 2024–2026, so its gains were mostly overfitting.** The simple 50-day trend rule beat buy-and-hold in both final-check stretches.
 
 Details are in [docs/progress.md](docs/progress.md).
@@ -62,6 +63,14 @@ data/
                              Up to 12 Dec 2026, for Model A2's final check; same values as btc_daily_2014.csv up to 31 Aug 2026
   btc_daily_2014_to_dec2026_notes.txt
                              Where and when it was downloaded, and its checks
+  panel/                     Daily prices of 16 other coins, 9 Nov 2017 to 12 Dec 2026 (the confirmation panel)
+  btc_cme_futures.csv        CME Bitcoin futures, daily (Yahoo BTC=F)
+  funding_daily.csv          Perpetual-swap funding rates per day, Bitcoin and the 16 coins (Binance)
+  macro_daily.csv            VIX, US dollar index, S&P 500, 10-year US yield
+  fear_greed.csv             Crypto Fear & Greed Index, daily
+  event_calendar.csv         Scheduled Fed decision days, 2019-2026
+  market_and_event_data_notes.txt
+                             Sources, dates and fingerprints for the seven items above
 notebooks/
   00_get_data.ipynb          Downloads the data and checks it (already run; don't re-run)
   00b_get_data_2014.ipynb    Downloads the longer history from 2014 and checks it (already run; don't re-run)
@@ -82,6 +91,13 @@ notebooks/
   step7_new_physics_inputs.ipynb
                              Exploratory: new physics inputs, and the final Model A2 (step 7)
   final_check_model_A2.ipynb The frozen Model A2, scored once on 2024-2026 and on Sep-Dec 2026
+  00d_get_market_and_event_data.ipynb
+                             Downloads the 16 coins, futures, funding, mood and event data (already run; don't re-run)
+  step8_trend_family_and_futures.ipynb
+                             Exploratory: trend strategies, long and short, on Bitcoin and 16 coins (plan frozen first)
+  step8b_round2_temperature_on_trend.ipynb
+                             Exploratory: temperature sizing on the 50-day rule (added after seeing step 8)
+  paper_trading.ipynb        Paper-trading log from 13 Dec 2026: re-run this one any day
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
   probability_stat_data_plot_montecarlo.ipynb
@@ -101,6 +117,10 @@ results/
   step6_challengers/         Outputs of the step 6 notebook (not official results)
   step7_new_physics_inputs/  Outputs of the step 7 notebook (not official results)
   final_check/               Outputs of the final check (not official results)
+  step8_trend_family/        Outputs of step 8 (not official results)
+  step8b_round2/             Outputs of step 8b (not official results)
+paper_trading/               The paper-trading log: positions from 13 Dec 2026, no real money
+scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 ```
@@ -119,6 +139,10 @@ Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub).
 **`step4_more_history.ipynb`:** the same, but also upload `data/btc_daily_2014.csv`. It takes about 10–15 minutes.
 
 **`step5_forest_tuning.ipynb`, `step6_challengers.ipynb` and `step7_new_physics_inputs.ipynb`:** the same three steps; upload only `data/btc_daily_2014.csv`. Each takes about 15–40 minutes.
+
+**`step8_trend_family_and_futures.ipynb` and `step8b_round2_temperature_on_trend.ipynb`:** no special libraries. `Runtime → Run all`, with the repo's `data` folder uploaded. About 3 minutes each.
+
+**`paper_trading.ipynb`:** the one notebook meant to be re-run. It downloads the newest prices and adds to `paper_trading/positions_log.csv`. Commit the `paper_trading/` folder after each run.
 
 **`final_check_model_A2.ipynb`:** the same three steps; upload `data/btc_daily_2014_to_dec2026.csv` and `results/predictions_A.csv`. It takes about 15–30 minutes.
 

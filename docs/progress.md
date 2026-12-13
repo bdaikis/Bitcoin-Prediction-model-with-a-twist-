@@ -1,6 +1,6 @@
 # Progress
 
-The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 13 Dec 2026.*
+The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 14 Dec 2026.*
 
 This page has three parts: what's due and its status, what's coming up, and a dated log of what has happened (newest first). Who did what is in [people.md](people.md). Why things were decided is in [decisions.md](decisions.md).
 
@@ -27,6 +27,9 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Model A2, step 6: challengers | Model building | n/a | Done 13 Dec (exploratory) | `notebooks/step6_challengers.ipynb`, `results/step6_challengers/` |
 | Model A2, step 7: new physics inputs (final Model A2) | Model building | n/a | Done 13 Dec (exploratory) | `notebooks/step7_new_physics_inputs.ipynb`, `results/step7_new_physics_inputs/` |
 | Final check of Model A2 (plan frozen first) | Model building | n/a | Done 13 Dec | `notebooks/final_check_model_A2.ipynb`, `results/final_check/` |
+| Overnight plan, Stage 1: trend family and futures | Model building | n/a | Done 14 Dec (exploratory) | `notebooks/step8_trend_family_and_futures.ipynb`, `results/step8_trend_family/` |
+| Overnight plan, Round 2: temperature sizing on the trend rule | Model building | n/a | Done 14 Dec (exploratory, added after seeing results) | `notebooks/step8b_round2_temperature_on_trend.ipynb`, `results/step8b_round2/` |
+| Overnight plan, Stage 3: paper-trading log | Model building | Ongoing | Started 13 Dec 2026 | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 
 ## Against the abstract's four commitments
 
@@ -51,6 +54,11 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 14 Dec | Paper-trading log started: positions of five frozen strategies on Bitcoin and 16 coins, from 13 Dec 2026. On day one nearly everything is in cash (the market is below its averages). | `paper_trading/`, `notebooks/paper_trading.ipynb` |
+| 14 Dec | Round 2 (added after seeing Stage 1): the trend rule with temperature sizing (P5) earns a risk-adjusted win on both coin panels, with a smaller worst fall on all 16 coins, but less money and no support from the luck check. A 2× leverage version does not pass. | `notebooks/step8b_round2_temperature_on_trend.ipynb`, [results.md](results.md) |
+| 14 Dec | Stage 1 of the overnight plan (frozen first): five trend strategies, including futures shorts, tested on Bitcoin and 16 never-used coins. None beat the 50-day trend rule; shorting lost badly on the 16 coins. | `notebooks/step8_trend_family_and_futures.ipynb`, [results.md](results.md) |
+| 14 Dec | New data collected as new files: 16 coins, CME futures, funding rates, market mood, Fear & Greed, Fed decision days. CPI release days and the GDELT news database could not be reached. | `notebooks/00d_get_market_and_event_data.ipynb`, `data/` |
+| 14 Dec | Overnight plan frozen before running: candidates, costs, the 16 confirmation coins and what counts as "better". | [decisions.md](decisions.md) |
 | 13 Dec | Slides drafted: a 10-slide deck on the Model A2 journey and the final check, following the 7-part presentation guideline (private until shared). Futures (long and short) logged as an open suggestion. | [SIX1022 Model A2 slides](https://claude.ai/artifact/C2hJbBP6rjCEyVUStXT7bN), [decisions.md](decisions.md) (Open) |
 | 13 Dec | Final check of Model A2, run once from a plan pushed beforehand. On 2024–2026, Model A2 made $1.09 against buy-and-hold's $1.41 and lost to its control and to Model A: its training-year gains were mostly overfitting. On 103 new days (Sep–Dec 2026) it beat buy-and-hold by mostly sitting in cash during a crash. The 50-day trend rule beat buy-and-hold in both stretches. New data file saved up to 12 Dec 2026. | `notebooks/final_check_model_A2.ipynb`, `data/btc_daily_2014_to_dec2026.csv`, [results.md](results.md) |
 | 13 Dec | Model A2, step 7 done, completing the plan: temperature (Garman–Klass volatility) kept ($6.79, ahead on all 5 seeds); spring stiffness, kinetic energy and close location dropped. Final Model A2: max drawdown −40%, Sharpe ratio 1.54 (buy-and-hold −77%, 1.04; trend rule −57%, 1.54). Next suggested: freeze it and test once on unseen data. Models A and B unchanged. | `notebooks/step7_new_physics_inputs.ipynb`, [results.md](results.md) |
