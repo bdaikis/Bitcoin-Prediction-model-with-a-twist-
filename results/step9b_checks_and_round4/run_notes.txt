@@ -1,0 +1,14 @@
+STEP 9b: checks on the AI filter, and Round 4 (Bitcoin's trend as the filter)
+EXPLORATORY. NOT OFFICIAL RESULTS. Both parts were added after seeing step 9's results.
+Notebook:      notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb
+Data:          data/btc_daily_2014_to_dec2026.csv; data/panel/*.csv (16 coins); results/step9_events_and_ai/model_signals.csv
+Part 1:        Round 3's AI filters split at 2024-07-29 (the last day used to design Model A2); timing control in each part;
+               the day after a sell vote; seeds needed (1 to 5); fee 0.25%
+Part 2:        Round 4, frozen in docs/decisions.md (commit 871f869) before anything was run on days before 2020-10-19
+               Z1 = each coin's B1 x (Bitcoin's close above Bitcoin's 50-day average); Z2 = the same on P5; W1 = hold x the same (report only)
+               unseen block 2018-06-10 to 2020-10-18; whole window 2018-06-10 to 2026-12-12
+               rule: pass the Tier rule against B0 and B1 on the unseen block AND on the whole window
+Timing control: 1000 slid copies (seed 42), at least 30 days away
+Luck check:    9 long-only strategies ['P1', 'P2', 'P5', 'T20', 'T100', 'T200', 'Z1', 'Z2', 'W1']; White's Reality Check, 5000 resamples, mean block 20 days
+Fee:           0.1% per full buy or sell
+Versions:      pandas 3.0.5, numpy 2.2.6

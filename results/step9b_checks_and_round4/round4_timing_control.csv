@@ -1,0 +1,7 @@
+,,no filter: $1 became,real filter: $1 became,slid copies (median),slid copies beaten on money %,real filter Sharpe,slid Sharpe (median),slid copies beaten on Sharpe %,days the filter says 'not now' %
+unseen block,"Z1 Trend-50, Bitcoin-trend filter",1.8736,2.5362,1.2319,98.8,1.1393,0.4518,95.2,53.0162
+unseen block,"Z2 P5, Bitcoin-trend filter",1.8842,2.4808,1.2505,98.8,1.1736,0.4833,95.1,53.0162
+whole window,"Z1 Trend-50, Bitcoin-trend filter",6.0821,13.7346,2.2866,99.5,0.9345,0.4613,98.3,48.1338
+whole window,"Z2 P5, Bitcoin-trend filter",5.8476,9.9668,2.2871,99.6,0.9254,0.4936,96.7,48.1338
+already seen,"Z1 Trend-50, Bitcoin-trend filter",3.223,5.3767,1.7158,97.9,0.8536,0.4311,93.7,46.26
+already seen,"Z2 P5, Bitcoin-trend filter",3.0813,3.9889,1.7377,97.3,0.8169,0.4684,90.2,46.26

@@ -1,0 +1,7 @@
+,,more money than B1,higher Sharpe than B1,smaller worst fall than B1
+unseen block,"Z1 Trend-50, Bitcoin-trend filter",14,14,16
+unseen block,"Z2 P5, Bitcoin-trend filter",14,14,16
+whole window,"Z1 Trend-50, Bitcoin-trend filter",16,16,15
+whole window,"Z2 P5, Bitcoin-trend filter",13,15,16
+already seen,"Z1 Trend-50, Bitcoin-trend filter",14,13,15
+already seen,"Z2 P5, Bitcoin-trend filter",13,13,16

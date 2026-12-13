@@ -1,0 +1,13 @@
+,,no filter: $1 became,real filter: $1 became,slid copies (median),slid copies beaten on money %,real filter Sharpe,slid Sharpe (median),slid copies beaten on Sharpe %,days the filter says 'not now' %
+whole walk-forward,"X0 Trend-50, Bitcoin Model A2 filter",3.223,4.9759,1.6265,95.5,0.8895,0.4018,94.0,45.9929
+whole walk-forward,"Y0 P5, Bitcoin Model A2 filter",3.0813,4.8084,1.6091,97.9,1.0326,0.4235,97.6,45.9929
+whole walk-forward,"X1 Trend-50, Bitcoin Model A3 filter",3.223,2.7576,1.8059,74.9,0.636,0.4519,74.2,42.8317
+whole walk-forward,"Y1 P5, Bitcoin Model A3 filter",3.0813,2.9952,1.7302,82.4,0.7808,0.4618,84.4,42.8317
+design years (to 29 Jul 2024),"X0 Trend-50, Bitcoin Model A2 filter",2.5216,5.6376,1.621,99.7,1.2481,0.523,99.0,39.7826
+design years (to 29 Jul 2024),"Y0 P5, Bitcoin Model A2 filter",2.5086,4.9419,1.6332,99.9,1.4151,0.5718,99.8,39.7826
+design years (to 29 Jul 2024),"X1 Trend-50, Bitcoin Model A3 filter",2.5216,4.2195,1.6444,94.1,1.0894,0.538,94.5,38.3333
+design years (to 29 Jul 2024),"Y1 P5, Bitcoin Model A3 filter",2.5086,3.806,1.6288,95.1,1.2449,0.5656,96.3,38.3333
+after (30 Jul 2024 on),"X0 Trend-50, Bitcoin Model A2 filter",1.2748,0.8826,1.0721,32.0,-0.1751,0.2437,29.2,55.8891
+after (30 Jul 2024 on),"Y0 P5, Bitcoin Model A2 filter",1.2281,0.973,1.0497,39.6,0.0177,0.2029,39.3,55.8891
+after (30 Jul 2024 on),"X1 Trend-50, Bitcoin Model A3 filter",1.2748,0.6535,1.1234,5.1,-0.8224,0.3169,2.0,50.0
+after (30 Jul 2024 on),"Y1 P5, Bitcoin Model A3 filter",1.2281,0.787,1.0914,10.0,-0.5075,0.2849,8.6,50.0

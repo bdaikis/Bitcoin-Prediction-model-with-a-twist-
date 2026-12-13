@@ -1,0 +1,22 @@
+block,strategy,$1 became,Sharpe,worst fall %,avg position %,against both baselines
+whole walk-forward,B0,1.3847,0.4571,-86.499,99.9555,baseline
+whole walk-forward,B1,3.223,0.6424,-61.4404,42.2195,baseline
+whole walk-forward,P5,3.0813,0.6824,-59.4453,36.2408,Tier 2: risk-adjusted win
+whole walk-forward,X0,4.9759,0.8895,-42.9141,23.9843,Tier 1: clear win
+whole walk-forward,Y0,4.8084,1.0326,-40.4579,20.255,Tier 1: clear win
+whole walk-forward,X1,2.7576,0.636,-46.7257,23.4333,no win
+whole walk-forward,Y1,2.9952,0.7808,-44.0697,19.7816,Tier 2: risk-adjusted win
+design years (to 29 Jul 2024),B0,1.924,0.6332,-86.499,99.9275,baseline
+design years (to 29 Jul 2024),B1,2.5216,0.7311,-61.4404,45.0906,baseline
+design years (to 29 Jul 2024),P5,2.5086,0.7999,-59.4453,38.6802,Tier 2: risk-adjusted win
+design years (to 29 Jul 2024),X0,5.6376,1.2481,-42.9141,30.1676,Tier 1: clear win
+design years (to 29 Jul 2024),Y0,4.9419,1.4151,-40.4579,25.3806,Tier 1: clear win
+design years (to 29 Jul 2024),X1,4.2195,1.0894,-46.7257,29.1304,Tier 1: clear win
+design years (to 29 Jul 2024),Y1,3.806,1.2449,-44.0697,24.4056,Tier 1: clear win
+after (30 Jul 2024 on),B0,0.7234,0.1017,-69.8931,99.8845,baseline
+after (30 Jul 2024 on),B1,1.2748,0.4645,-49.7705,37.5722,baseline
+after (30 Jul 2024 on),P5,1.2281,0.4446,-38.6663,32.2853,no win
+after (30 Jul 2024 on),X0,0.8826,-0.1751,-32.3605,14.1311,no win
+after (30 Jul 2024 on),Y0,0.973,0.0177,-28.9616,12.0871,no win
+after (30 Jul 2024 on),X1,0.6535,-0.8224,-36.2255,14.3548,no win
+after (30 Jul 2024 on),Y1,0.787,-0.5075,-26.9174,12.4131,no win

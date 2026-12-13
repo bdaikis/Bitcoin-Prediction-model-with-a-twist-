@@ -1,0 +1,16 @@
+,,X0: $1 became,Sharpe,B1 (no filter): $1 became
+at least 1 of 5,whole walk-forward,5.2361,0.9197,3.223
+at least 1 of 5,design years (to 29 Jul 2024),5.2492,1.2141,2.5216
+at least 1 of 5,after (30 Jul 2024 on),0.9975,0.0856,1.2748
+at least 2 of 5,whole walk-forward,5.0625,0.8991,3.223
+at least 2 of 5,design years (to 29 Jul 2024),5.6443,1.2509,2.5216
+at least 2 of 5,after (30 Jul 2024 on),0.8969,-0.1455,1.2748
+at least 3 of 5,whole walk-forward,4.9759,0.8895,3.223
+at least 3 of 5,design years (to 29 Jul 2024),5.6376,1.2481,2.5216
+at least 3 of 5,after (30 Jul 2024 on),0.8826,-0.1751,1.2748
+at least 4 of 5,whole walk-forward,3.1701,0.686,3.223
+at least 4 of 5,design years (to 29 Jul 2024),3.8644,1.0142,2.5216
+at least 4 of 5,after (30 Jul 2024 on),0.8203,-0.3167,1.2748
+at least 5 of 5,whole walk-forward,4.0902,0.7902,3.223
+at least 5 of 5,design years (to 29 Jul 2024),4.1061,1.0451,2.5216
+at least 5 of 5,after (30 Jul 2024 on),0.9968,0.0975,1.2748

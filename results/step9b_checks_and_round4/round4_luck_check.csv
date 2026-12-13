@@ -1,0 +1,5 @@
+,,candidates counted,money: Reality Check p,Sharpe: Reality Check p,best Sharpe lead
+unseen block,vs B0 Buy-and-hold,9,0.076,0.044,Trend-20 [report only] (+1.13)
+unseen block,vs B1 Trend-50,9,0.382,0.433,Trend-20 [report only] (+0.39)
+whole window,vs B0 Buy-and-hold,9,0.071,0.028,"Z1 Trend-50, Bitcoin-trend filter (+0.58)"
+whole window,vs B1 Trend-50,9,0.408,0.282,"Z1 Trend-50, Bitcoin-trend filter (+0.24)"

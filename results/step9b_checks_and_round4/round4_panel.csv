@@ -1,0 +1,34 @@
+block,strategy,$1 became,Sharpe,worst fall %,avg position %,against both baselines
+unseen block,B0,0.5014,0.0895,-81.2476,99.884,baseline
+unseen block,B1,1.8736,0.8256,-38.166,41.176,baseline
+unseen block,P1,1.7612,0.7915,-35.7268,38.796,no win
+unseen block,P2,1.7743,0.8371,-31.4426,36.1441,Tier 2: risk-adjusted win
+unseen block,P5,1.8842,0.8636,-37.5094,38.6866,Tier 1: clear win
+unseen block,T20,3.004,1.2177,-32.7336,44.5258,report only
+unseen block,T100,1.5764,0.6569,-45.777,36.9272,report only
+unseen block,T200,0.9305,0.1402,-52.7292,32.5551,report only
+unseen block,Z1,2.5362,1.1393,-29.3677,34.462,Tier 1: clear win
+unseen block,Z2,2.4808,1.1736,-27.8577,32.4126,Tier 1: clear win
+unseen block,W1,1.4969,0.5891,-52.1905,46.8677,report only
+whole window,B0,0.7054,0.3499,-86.499,99.9678,baseline
+whole window,B1,6.0821,0.6923,-61.4404,41.9422,baseline
+whole window,P1,4.9435,0.6483,-66.5866,40.9196,no win
+whole window,P2,5.0188,0.7141,-53.6677,35.702,Tier 2: risk-adjusted win
+whole window,P5,5.8476,0.738,-59.4453,36.9312,Tier 2: risk-adjusted win
+whole window,T20,8.6634,0.7845,-63.6954,44.1602,report only
+whole window,T100,3.6356,0.5611,-78.1493,40.1826,report only
+whole window,T200,2.0184,0.4166,-75.9307,37.3934,report only
+whole window,Z1,13.7346,0.9345,-54.2896,35.6982,Tier 1: clear win
+whole window,Z2,9.9668,0.9254,-51.967,31.803,Tier 1: clear win
+whole window,W1,13.6946,0.8436,-62.4384,51.8662,report only
+already seen,B0,1.3847,0.4571,-86.499,99.9555,baseline
+already seen,B1,3.223,0.6424,-61.4404,42.2195,baseline
+already seen,P1,2.791,0.5977,-66.5866,41.7144,no win
+already seen,P2,2.8125,0.6608,-53.6677,35.5122,Tier 2: risk-adjusted win
+already seen,P5,3.0813,0.6824,-59.4453,36.2408,Tier 2: risk-adjusted win
+already seen,T20,2.8613,0.6062,-63.6954,44.0004,report only
+already seen,T100,2.3054,0.5283,-78.1493,41.4181,report only
+already seen,T200,2.1534,0.505,-75.9307,39.2197,report only
+already seen,Z1,5.3767,0.8536,-54.2896,36.1559,Tier 1: clear win
+already seen,Z2,3.9889,0.8169,-51.967,31.5523,Tier 1: clear win
+already seen,W1,9.0035,0.9363,-62.4384,53.74,report only
