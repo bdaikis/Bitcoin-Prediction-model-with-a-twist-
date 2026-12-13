@@ -298,6 +298,7 @@ Its control drops every physics input.
 - **p-value:** the share of resamples in which that lucky lead is at least as big as the real one.
 - **Two versions:** money growth, and the Sharpe ratio.
 - **It counts every candidate tried.**
+- **Checked on simulated data** where the truth is known: with no truly better candidate it raised a false alarm (p below 0.05) in 2% of 120 simulated worlds; with one clearly better candidate it found it every time. It can only detect large edges: a small one looks the same as luck.
 
 **Checks in the notebooks:**
 - the code reproduces the known trend-rule and buy-and-hold figures;

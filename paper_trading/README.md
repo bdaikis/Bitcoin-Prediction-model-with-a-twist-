@@ -14,4 +14,4 @@ A dated record of what each frozen strategy would hold, starting **13 Dec 2026**
 
 **Strategies logged:** B0 buy-and-hold, B1 the 50-day trend rule, P1 blend, P2 blend + temperature, P5 trend rule + temperature. All on Bitcoin and on the 16-coin panel. Their rules are in the notebook and never change.
 
-**When to judge:** not before about a year of days. Until then the numbers are too few to mean anything.
+**When to judge:** not before about a year of days, and then only for big differences (for example, against buy-and-hold). A small edge like P5's over the trend rule would take many years to tell from luck (see "Can an edge this small ever be proven?" in [docs/results.md](../docs/results.md)).

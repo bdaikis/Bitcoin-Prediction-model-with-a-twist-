@@ -467,7 +467,9 @@ From `notebooks/step8b_round2_temperature_on_trend.ipynb`, run on 14 Dec. The id
 - **P6 does not pass.** More money on Bitcoin, but worse on the 16 coins, and a deeper worst fall everywhere. No position was wiped out.
 - **Trend length (report only):** on Bitcoin the 50-day length was the best of 20/50/100/200. On the 16 coins the 20-day length was best ($8.66 against $6.08, Jun 2018 – Dec 2026). The 100- and 200-day lengths did badly on both.
 
-**How to describe P5:** on paper it earns a little more per unit of risk than the trend rule (Sharpe ratio higher by about 0.05 on the 16 coins). It makes less money in total, and it is not proven. Its real test is the paper-trading log.
+**How to describe P5:** on paper it earns a little more per unit of risk than the trend rule (Sharpe ratio higher by about 0.05 on the 16 coins). It makes less money in total, and it is not proven.
+
+**Can an edge this small ever be proven?** Not soon. P5's daily returns move almost exactly with the trend rule's (correlation 0.94 on Bitcoin, 0.97 on the panel). For a Sharpe lead of this size to stand two standard errors clear of zero would take roughly **16 years** of Bitcoin data (lead 0.17), or about **110 years** on the panel (lead 0.05). So the paper-trading log can catch a big difference, but it can't settle P5 against the trend rule in a year or two.
 
 Full tables: `results/step8b_round2/`.
 
