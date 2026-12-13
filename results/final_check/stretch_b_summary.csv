@@ -1,0 +1,6 @@
+,$1 became,test 1 %,test 2 %,buy precision % (base),max drawdown %,Sharpe,days in BTC
+Model A2 (frozen),$0.95 ($0.95-0.97),31,9 (7-13),0.0 (13.3),-5,-2.97,3 of 103
+Model A2's control,$0.81 ($0.79-0.88),18,18 (11-41),5.9 (13.3),-23,-4.07,17 of 103
+Model A (settled inputs),$1.06 ($0.99-1.12),93,89 (68-94),0.0 (6.1),-4,1.32,15 of 103
+Buy-and-hold,$0.61,,,,-50,-2.81,102 of 103
+Trend rule (50-day average),$1.05,,,,-7,0.78,51 of 103

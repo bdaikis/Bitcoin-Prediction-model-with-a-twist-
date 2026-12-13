@@ -57,6 +57,10 @@ Written and committed **before** the new data was downloaded and before Model A2
   4. Does it beat the trend rule?
   5. Does it beat at least 95% of random traders in test 2 (the Task Briefs' bar for skill)?
 - **Rules:** nothing is changed after seeing the results. Every number is reported, whether good or bad.
+- **Done 13 Dec** in `notebooks/final_check_model_A2.ipynb` (numbers in [results.md](results.md)).
+  - **Stretch (a): "no" to all five questions.** Model A2 made $1.09; buy-and-hold $1.41, its control $1.13, Model A $1.15, the trend rule $1.58.
+  - **Stretch (b): "yes" to 1 and 2, "no" to 3–5.** It mostly stayed in cash during a crash ($0.95 against buy-and-hold's $0.61).
+  - **Conclusion:** Model A2's gains on 2020–2024 were mostly overfitting. **Model A2 is not an improvement we can claim.**
 
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
@@ -151,7 +155,7 @@ Written and committed **before** the new data was downloaded and before Model A2
        - **Done 13 Dec** in `notebooks/step7_new_physics_inputs.ipynb` (numbers in [results.md](results.md)). Exploratory. **Temperature (Garman–Klass volatility) was kept**: $6.79 against $5.85, ahead on all 5 seeds. Spring stiffness, kinetic energy and close location were **dropped**.
        - **Model A2, final:** RSI, three MACD columns, `Velocity_log`, `Acceleration_log`, `Spring_Stretch` and `Temperature`, all calculated from `data/btc_daily_2014.csv`. First-touch label (5 days, ± 1.5 × ATR(14)). A 500-tree Random Forest, retrained every quarter since 20 Oct 2019. Hold 1 day after a buy. On step 3's days: $6.79, max drawdown −40%, Sharpe ratio 1.54. Its control: $3.89.
        - **The plan's seven steps are complete.**
-  - **Next: freeze Model A2 and test it once (suggestion, 13 Dec).** About 22 versions were tried on the same 2020–2024 days, so the final version's score is optimistic. Suggested final check, with everything written down before running:
+  - **Next: freeze Model A2 and test it once (suggestion, 13 Dec).** *Done: see "Final check of Model A2" under Decided.* About 22 versions were tried on the same 2020–2024 days, so the final version's score is optimistic. Suggested final check, with everything written down before running:
     - **Freeze** Model A2's recipe exactly as above, and the comparison set: Model A, Model A2's control, buy-and-hold and the 50-day trend rule, all with the step 1 yardstick.
     - **Score it once** on days no Model A2 version has been tested on:
       - **(a)** Model A's test period, 6 Aug 2024 – 26 Aug 2026. It's in the existing file. It's "used" for Model A variants, but no Model A2 version has been scored there.
@@ -164,4 +168,10 @@ Written and committed **before** the new data was downloaded and before Model A2
   - **Find each strategy's break-even fee** (the cost per trade at which its edge disappears), and count trades per year. *Checked 13 Dec (step 7): Model A2 falls to about buy-and-hold at 0.25% per trade; the trend rule stays ahead even at 1%.*
   - **Count every version tried,** and be wary of gains smaller than the seed-to-seed spread. Use the test period once.
   - **No leverage, and a cap on position size,** if anything is ever traded for real.
+- **After the final check: what next? (suggestions, 13 Dec; group to decide)**
+  - **Report the negative result honestly.** "We improved the model a lot on the years we tuned it on, and the improvement vanished on new years" is a real, teachable finding about overfitting. It fits the research review: ML edges on daily Bitcoin data are fragile.
+  - **Take the trend rule seriously as the baseline to beat.** It beat buy-and-hold in both final-check stretches, with about half the worst fall. Any future model should be judged against it first.
+  - **Fewer tries, stronger tests.** Next time, decide a small number of versions in advance, and test on several separate periods (for example yearly walk-forward from 2016), not one.
+  - **Event and news data** (the abstract's stated novelty) is still to come. Judge it the same way: a frozen plan, against the trend rule and buy-and-hold.
+  - **Keep collecting new days.** From 13 Dec 2026, every new day is unseen. A frozen model could be paper-traded forward (no real money).
 

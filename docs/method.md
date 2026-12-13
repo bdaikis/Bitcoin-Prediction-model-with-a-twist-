@@ -238,3 +238,18 @@ The settings were fixed before running. A challenger would replace the Random Fo
 - **Trading:** hold 1 day after a buy.
 
 Its control drops every physics input.
+
+## 18. The final check of Model A2
+
+`notebooks/final_check_model_A2.ipynb` (13 Dec) scores the frozen step-7 recipe **once**, following a plan committed before running (commit `a9c7331`, in [decisions.md](decisions.md)).
+- **Data:** `data/btc_daily_2014_to_dec2026.csv` (made by `00c_get_data_to_dec2026.ipynb`), identical to the earlier files up to 31 Aug 2026, plus 103 new days.
+- **One walk-forward:** a single continuous run from 19 Oct 2020 to 12 Dec 2026, on the same 91-day grid. First it reproduces step 7 on the 2020–2024 days. Then two stretches are cut out:
+  - **(a)** 6 Aug 2024 – 26 Aug 2026;
+  - **(b)** 1 Sep – 12 Dec 2026.
+- **Compared with:**
+  - Model A2's control;
+  - Model A (settled inputs, retrained quarterly);
+  - Model A as frozen on 8 Dec (stretch (a) only);
+  - buy-and-hold;
+  - the 50-day trend rule.
+- **Five yes/no questions,** fixed in advance: beats buy-and-hold; beats its control on ≥ 4 of 5 seeds; beats Model A on ≥ 4 of 5 seeds; beats the trend rule; beats ≥ 95% of random traders in test 2.

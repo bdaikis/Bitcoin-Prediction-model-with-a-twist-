@@ -34,8 +34,10 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **MACD** | Moving Average Convergence Divergence: a fast (12-day) price average minus a slow (26-day) one, plus its smoothed "signal line" and the gap between them ("histogram"). | Three inputs in both models. In dollars. |
 | **Monte Carlo** | Answering a question by running many random simulations. | The random-trader test is a Monte Carlo. |
 | **Out-of-sample** | Data the model never saw during training. | The test period. |
+| **Overfitting** | When a model (or a series of choices) fits the quirks of the data it was tuned on, so it looks better there than it will on new data. | Model A2's gains on 2020–2024 vanished in the final check (13 Dec). |
 | **pandas-ta** | A Python library of technical-analysis indicators. | Calculates RSI, MACD, SMA and ATR; needs numpy below 2.3. |
 | **Practice exams** | Date-ordered train/test splits *inside* the training period, used to choose between versions without touching the real test period. | The experiments notebook (`TimeSeriesSplit`, 3 splits). |
+| **Pre-registration** | Writing down exactly what you'll test, and how you'll judge it, before you see the results. | The final check of Model A2 (plan committed before running). |
 | **Precision** | When the model says buy, how often it's right. | ML testing task 1. Compare with the 14% base rate. |
 | **Probability threshold** | Act on a signal only when the model is at least this sure (e.g. a buy only when the forest gives buy 50% or more). | Suggested for Model A2. |
 | **Purging (gap)** | Leave out the last few training days before a test stretch, because their labels use prices from inside it. | Step 1 leaves out 5 days, the label's horizon. |

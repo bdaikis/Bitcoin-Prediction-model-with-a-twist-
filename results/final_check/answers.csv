@@ -1,0 +1,11 @@
+,question,answer,numbers
+(a),1. Beats buy-and-hold (median)?,no,$1.09 vs $1.41
+(a),2. Beats its control on at least 4 of 5 seeds?,no,ahead on 2 of 5 (median $1.09 vs $1.13)
+(a),3. Beats Model A on at least 4 of 5 seeds?,no,ahead on 2 of 5 (median $1.09 vs $1.15)
+(a),4. Beats the trend rule (median)?,no,$1.09 vs $1.58
+(a),5. Beats at least 95% of random traders (test 2)?,no,59%
+(b),1. Beats buy-and-hold (median)?,YES,$0.95 vs $0.61
+(b),2. Beats its control on at least 4 of 5 seeds?,YES,ahead on 5 of 5 (median $0.95 vs $0.81)
+(b),3. Beats Model A on at least 4 of 5 seeds?,no,ahead on 0 of 5 (median $0.95 vs $1.06)
+(b),4. Beats the trend rule (median)?,no,$0.95 vs $1.05
+(b),5. Beats at least 95% of random traders (test 2)?,no,9%

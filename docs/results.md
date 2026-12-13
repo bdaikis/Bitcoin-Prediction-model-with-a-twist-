@@ -358,9 +358,55 @@ Over these days, buy-and-hold turned $1 into $5.69 and the trend rule into $9.56
   - It matches the trend rule's Sharpe ratio with a smaller worst fall.
   - But it ends with less money than the trend rule, and it is more sensitive to fees.
 - **2022 is still weak:** $0.65.
-- **Not yet a result.** About 22 versions have been tried on these days, so the final score is optimistic until it's tested once on unseen data (Open in [decisions.md](decisions.md)).
+- **Not a result.** About 22 versions were tried on these days. The final check below shows these gains did **not** carry over to new days.
 
 Full tables: `results/step7_new_physics_inputs/`.
+
+## Final check of Model A2: the frozen version, scored once
+
+From `notebooks/final_check_model_A2.ipynb`, run on 13 Dec, following a plan committed **before** running (commit `a9c7331`; see [decisions.md](decisions.md)). Nothing was changed after seeing the results.
+- **Label:** exploratory. The testing teams didn't produce these numbers. But this is the most trustworthy measure of Model A2 we have, because it was chosen on other days.
+- **First check:** the notebook reproduces step 7's per-seed results on the 2020–2024 days.
+- **Setup:** median over 5 seeds where relevant; 0.1% fee; 1-day hold; retrained every quarter.
+
+**Stretch (a): 6 Aug 2024 – 26 Aug 2026 (751 days, Model A's test period).** Not fully clean, because it was used for Model A experiments before 8 Dec.
+
+| Strategy | $1 became | Test 2 | Buy precision (base rate) | Max drawdown | Sharpe | Days in Bitcoin |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Model A2 (frozen)** | **$1.09** ($1.07–1.24) | 59% | 19.4% (17.8%) | −27% | 0.34 | 125 |
+| Model A2's control (no physics) | $1.13 ($1.09–1.15) | 69% | 16.3% (17.8%) | −18% | 0.40 | 134 |
+| Model A, settled inputs, retrained quarterly | $1.15 ($0.92–1.19) | 77% | 15.9% (14.0%) | −11% | 0.56 | 75 |
+| Model A as frozen on 8 Dec (trained once) | $1.04 | 61% | 14.3% (14.0%) | −19% | 0.21 | 69 |
+| Buy-and-hold | $1.41 | — | — | −53% | 0.59 | 750 |
+| Trend rule (50-day average) | $1.58 | — | — | −26% | 0.92 | 390 |
+
+**Stretch (b): 1 Sep – 12 Dec 2026 (103 brand-new days).** Bitcoin fell from about $78,500 to $47,600.
+
+| Strategy | $1 became | Test 2 | Max drawdown | Sharpe | Days in Bitcoin |
+| --- | --- | --- | --- | --- | --- |
+| **Model A2 (frozen)** | **$0.95** ($0.95–0.97) | 9% | −5% | −2.97 | 3 |
+| Model A2's control | $0.81 ($0.79–0.88) | 18% | −23% | −4.07 | 17 |
+| Model A, settled inputs, retrained quarterly | $1.06 ($0.99–1.12) | 89% | −4% | 1.32 | 15 |
+| Buy-and-hold | $0.61 | — | −50% | −2.81 | 102 |
+| Trend rule (50-day average) | $1.05 | — | −7% | 0.78 | 51 |
+
+**The five frozen questions:**
+
+| Question | (a) | (b) |
+| --- | --- | --- |
+| 1. Model A2 beats buy-and-hold? | no ($1.09 vs $1.41) | yes ($0.95 vs $0.61) |
+| 2. Beats its control on ≥ 4 of 5 seeds? | no (2 of 5) | yes (5 of 5) |
+| 3. Beats Model A on ≥ 4 of 5 seeds? | no (2 of 5) | no (0 of 5) |
+| 4. Beats the trend rule? | no ($1.09 vs $1.58) | no ($0.95 vs $1.05) |
+| 5. Beats ≥ 95% of random traders (test 2)? | no (59%) | no (9%) |
+
+**What it shows:**
+- **Model A2's gains on 2020–2024 were mostly overfitting.** On (a) it lost to buy-and-hold, to its control and to Model A. It owned Bitcoin on only 17% of days.
+- **Its "wins" in (b) came from sitting in cash during a crash.** It owned Bitcoin on 3 of 103 days, and those 3 buy signals were all wrong.
+- **The physics question is not settled.** The physics inputs helped on the training years and in (b), but not in (a).
+- **The 50-day trend rule beat buy-and-hold in both stretches,** with about half the worst fall. It is the only idea in this project that held up out of sample. It is still one rule on one market path.
+
+Full tables: `results/final_check/`.
 
 ## Limitations to state
 

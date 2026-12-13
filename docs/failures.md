@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 13 Dec | Model A2's gains on the training years vanished on new days | Method | Found by the frozen final check; reported as a negative result |
 | 13 Dec | Inputs still settling in the first training months changed results by up to ±22% per seed | Method | Inputs now calculated from the 2014 file; one finding withdrawn |
 | 12 Dec | Shuffled-signal random traders are unfair when the model holds for several days | Method | Replaced by shuffled trips |
 | 12 Dec | Model A beat random traders but lost to a one-line trend rule | Method | Trend rule added as a benchmark |
@@ -25,6 +26,16 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 13 Dec: Model A2's gains on the training years vanished on new days
+- **What happened:** steps 2–7 raised Model A2 from $3.42 to $6.79 on 2020–2024, beating buy-and-hold with about half the worst fall. Then the frozen version was scored once on 6 Aug 2024 – 26 Aug 2026. There it made $1.09, against $1.41 for buy-and-hold, $1.13 for its own control and $1.15 for Model A. It answered "no" to all five frozen questions.
+- **Why:** about 22 versions were tried on the same 2020–2024 days. Each kept change passed a rule (higher median, ahead on 4 of 5 seeds), but with that many tries some changes pass by luck. They fit the quirks of those years: this is **overfitting**, also called the garden of forking paths. The look-elsewhere effect from 3 Dec, on a bigger scale.
+- **What saved us:** the plan for the final check was written and pushed before the new data was downloaded, so the result couldn't be bent after the fact.
+- **Lessons:**
+  - Every choice made by looking at results uses up some of that data's honesty. Count the choices.
+  - A rule like "ahead on 4 of 5 seeds" protects against seed noise, not against picking the best of many ideas.
+  - Always keep untouched data for one final, frozen test, and write the plan down first.
+  - A negative result honestly reported is worth more than an impressive number that won't repeat.
 
 ### 13 Dec: inputs still settling in the first training months
 - **What happened:** step 4 recalculated the inputs from the new 2014 file. On the test days they agreed with the old ones to about 1 part in 10¹¹, and the labels were identical. Yet step 3's version gave different results: −22% to +14% per seed.

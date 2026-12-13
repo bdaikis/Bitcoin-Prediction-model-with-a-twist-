@@ -1,0 +1,15 @@
+FINAL CHECK OF MODEL A2: frozen recipe, scored once
+EXPLORATORY. NOT OFFICIAL RESULTS. Model A, Model B, their files and all data files are unchanged.
+Plan:            frozen in docs/decisions.md before running (commit a9c7331, 13 Dec 2026)
+Notebook:        notebooks/final_check_model_A2.ipynb
+Data:            data/btc_daily_2014_to_dec2026.csv, fingerprint 77b7191d94896da29130acb365de5f9cb5ed90f2d5331394a99247b2dc2e17c6 (SHA-256), made by notebooks/00c_get_data_to_dec2026.ipynb
+Check:           reproduces step 7's per-seed results on step 3's days: True
+Model A2:        ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature']; first-touch label (5 days, 1.5 x ATR(14));
+                 Random Forest {'n_estimators': 500, 'max_depth': 5, 'min_samples_leaf': 1, 'max_features': 'sqrt'}, balanced; seeds [42, 1, 2, 3, 4]; learns from 2019-10-20;
+                 retrain every 91 days (same grid as steps 1-7), gap 5; hold 1 day; fee 0.1%
+Compared with:   control ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9']; Model A (settled inputs, {'n_estimators': 100, 'max_depth': 5, 'min_samples_leaf': 1, 'max_features': 'sqrt'}, 5-day end label);
+                 Model A as frozen on 8 Dec (results/predictions_A.csv, stretch (a) only); buy-and-hold; 50-day trend rule
+Stretch (a):     2024-08-06 to 2026-08-26 (751 days)
+Stretch (b):     2026-09-01 to 2026-12-12 (103 days)
+Random traders:  2000 per test, seed 42
+Versions:        pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

@@ -50,7 +50,7 @@ Bhanu builds both Model A and Model B.
 - **Before 8 Dec, Model A is Dr. Raif's notebook with only the ticker changed to BTC-USD.** Don't change its features, windows, label rule, hyperparameters or split. Fixes to comments and displayed text are allowed; changes to calculations are not.
 - **After the pitch (13 Dec), the group agreed the model team may change the model freely as Model A2** (plan and steps in `docs/decisions.md`). Models A and B, their `results/` files and `data/btc_daily.csv` stay frozen as the 8 Dec record.
 - **No look-ahead.** The label uses future prices by design; features must never. Split by date, never shuffle.
-- **Same data for every run.** Both models load one saved `data/btc_daily.csv`. Model A2 may use `data/btc_daily_2014.csv`, which matches it exactly on every shared day. Never overwrite either file; new data goes in new files.
+- **Same data for every run.** Both models load one saved `data/btc_daily.csv`. Model A2 may use `data/btc_daily_2014.csv` and, for its final check, `data/btc_daily_2014_to_dec2026.csv`; both match the earlier files exactly on every shared day. Never overwrite either file; new data goes in new files.
 - **Event/news data comes after the pitch**, even though it's the group's stated novelty.
 - Don't quote the notebook's built-in t-test or "Ready for deployment" verdict as a result.
 - When proposing something new, label it as a suggestion and add it to the "Open" section of `docs/decisions.md` rather than treating it as decided.

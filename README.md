@@ -11,10 +11,11 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 
 **Group presentation:** given on **8 Dec 2026**. Dr. Raif said it was good.
 
-## Where things stand (11 Dec 2026)
+## Where things stand (13 Dec 2026)
 
 - **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec). The group presentation (8 Dec).
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
+- **After the pitch, Model A2 (12–13 Dec):** a seven-step plan to improve Model A, built on the 2020–2024 training years. It looked much better there. Then the frozen version was scored once on days it was never chosen on (the final check). **It did not beat buy-and-hold, its control or Model A on 2024–2026, so its gains were mostly overfitting.** The simple 50-day trend rule beat buy-and-hold in both final-check stretches.
 
 Details are in [docs/progress.md](docs/progress.md).
 
@@ -57,9 +58,15 @@ data/
   btc_daily_notes.txt        Where and when it was downloaded, rows, date range
   btc_daily_2014.csv         Longer history for Model A2 (17 Sep 2014 to 31 Aug 2026); same values as btc_daily.csv from 2019
   btc_daily_2014_notes.txt   Where and when it was downloaded, and its checks
+  btc_daily_2014_to_dec2026.csv
+                             Up to 12 Dec 2026, for Model A2's final check; same values as btc_daily_2014.csv up to 31 Aug 2026
+  btc_daily_2014_to_dec2026_notes.txt
+                             Where and when it was downloaded, and its checks
 notebooks/
   00_get_data.ipynb          Downloads the data and checks it (already run; don't re-run)
   00b_get_data_2014.ipynb    Downloads the longer history from 2014 and checks it (already run; don't re-run)
+  00c_get_data_to_dec2026.ipynb
+                             Downloads data up to 12 Dec 2026 for the final check (already run; don't re-run)
   model_A_vs_B.ipynb         Builds Model A (Part 1) and Model B (Part 2): the official models
   ml_testing.ipynb           Starter notebook for the ML testing team (saved without outputs)
   experiments_atr_xgboost_indicators.ipynb
@@ -74,6 +81,7 @@ notebooks/
   step6_challengers.ipynb    Exploratory: XGBoost and logistic regression against the Random Forest (step 6)
   step7_new_physics_inputs.ipynb
                              Exploratory: new physics inputs, and the final Model A2 (step 7)
+  final_check_model_A2.ipynb The frozen Model A2, scored once on 2024-2026 and on Sep-Dec 2026
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
   probability_stat_data_plot_montecarlo.ipynb
@@ -92,6 +100,7 @@ results/
   step5_forest_tuning/       Outputs of the step 5 notebook (not official results)
   step6_challengers/         Outputs of the step 6 notebook (not official results)
   step7_new_physics_inputs/  Outputs of the step 7 notebook (not official results)
+  final_check/               Outputs of the final check (not official results)
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 ```
@@ -110,6 +119,8 @@ Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub).
 **`step4_more_history.ipynb`:** the same, but also upload `data/btc_daily_2014.csv`. It takes about 10–15 minutes.
 
 **`step5_forest_tuning.ipynb`, `step6_challengers.ipynb` and `step7_new_physics_inputs.ipynb`:** the same three steps; upload only `data/btc_daily_2014.csv`. Each takes about 15–40 minutes.
+
+**`final_check_model_A2.ipynb`:** the same three steps; upload `data/btc_daily_2014_to_dec2026.csv` and `results/predictions_A.csv`. It takes about 15–30 minutes.
 
 **`ml_testing.ipynb`:** nothing to install. `Runtime → Run all`, and upload `results/predictions_A.csv` and `results/predictions_B.csv` when asked.
 
