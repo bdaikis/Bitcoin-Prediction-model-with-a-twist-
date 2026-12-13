@@ -19,8 +19,11 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Dimensionless** | Having no units: a ratio or a percentage. It means the same at any price level. | RSI and Spring_Stretch are dimensionless; Velocity, Acceleration and MACD are in dollars and drift. |
 | **Exploratory** | Results from trying ideas, not from the agreed plan. Useful as leads, not as findings. | The experiments notebook. |
 | **Fat tails** | Big moves happen more often than a bell curve (Gaussian) predicts. | 5-day moves bigger than 3 × ATR happen on 10.9% of days, against 4.9% for a bell curve. |
+| **Fear & Greed Index** | A daily 0–100 score of the crypto market's mood, built from price swings, trading volume, social media and searches. 0 is extreme fear, 100 is extreme greed. | Two of the nine event inputs in step 9 (its level and its 7-day change). |
 | **Feature (input)** | A number the model looks at to make its prediction. | A has 7, B has 4 (see [method.md](method.md)). |
 | **Feature importance** | How much a Random Forest relied on each input. | `results/feature_importance_A.png`, `_B.png`. |
+| **Filter (AI filter)** | A rule that can only say "not now". The strategy decides how much to hold; the filter moves it to cash on days the model predicts a fall. | Step 9: G0, G1, H0, H1 on Bitcoin and X0, X1, Y0, Y1 on the 16 coins. |
+| **FinBERT** | A language model trained on financial news. It reads a sentence and gives the chances that it is positive, negative or neutral. | It scores every Bitcoin headline: the project's "AI feature" (`00e_get_news_sentiment.ipynb`). |
 | **Funding rate** | A small fee the two sides of a perpetual swap pay each other, usually every 8 hours. When positive, longs pay shorts. | Bitcoin's averaged 11.6% a year over 2020–2026 (step 8). |
 | **Garman–Klass volatility** | An estimate of how much the price jiggles each day, using the open, high, low and close, not just the close. | Model A2's `Temperature` input (step 7). |
 | **Gradient boosting** | Building trees one after another, each one fixing the mistakes of the trees so far. XGBoost is a popular version. | Tried in step 6 as a challenger; lost to the Random Forest. |
@@ -56,6 +59,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Recall** | Of all the real buy days, how many the model caught. | ML testing task 1. |
 | **RSI (Relative Strength Index)** | A 0–100 score comparing recent gains with recent losses. High means it's been rising hard. | Input in both models. Dimensionless. |
 | **Seed** | A starting number for the random number generator, so "random" results repeat exactly. | 42 in all our notebooks. |
+| **Sentiment (news tone)** | The mood of a text as a number. Here: the chance a headline is positive minus the chance it is negative (−1 to +1), averaged over the headlines of the last days. | `News_tone7` and `News_tone_chg` in step 9. |
 | **Sharpe ratio** | Average return ÷ how much the returns wobble (standard deviation), scaled to a year. Higher means steadier gains. | Reported from step 5: Model A2 1.42, buy-and-hold 1.04, trend rule 1.54. |
 | **SMA (Simple Moving Average)** | The average closing price over the last N days. | SMA_25 is the "equilibrium" for Spring_Stretch. |
 | **Spring stretch** | (Close − SMA_25) ÷ SMA_25: how far the price is from its 25-day average, as a fraction. | A physics input in Model A. |
@@ -63,11 +67,13 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Swing point** | A moment just before the price makes a big move up or down. | What the models try to predict. Defined by the label rule. |
 | **Temperature** | In a gas, how hard the molecules jiggle. Here: how hard the price jiggles (Garman–Klass volatility). | Model A2's best new input (step 7). |
 | **Test period** | The last 30% of dates, kept hidden while training: 6 Aug 2024 to 26 Aug 2026. | All official scores come from here. |
+| **Timing control (slid filter)** | A test of whether a filter's timing matters. Slide its sell days to random places on the calendar, many times, and count how often the real filter does better. | Step 9: each AI filter against 1,000 slid copies of itself. |
 | **Training period** | The first 70% of dates, which the model learns from: 20 Oct 2019 to 5 Aug 2024. | |
 | **Trend following** | Owning an asset while its price is rising, e.g. while it's above its 50-day average. | Model A mostly behaves like this (step 1, 12 Dec). |
 | **Trip** | One unbroken stretch of days spent owning Bitcoin. | Test 2 shuffles the model's trips (step 1). |
 | **Triple-barrier label** | Set three "barriers": a price rise of a set size, a fall of a set size, and a time limit. The label is whichever is hit first. | Step 3's label for Model A2, kept on 13 Dec ("first touch", 5 days, ±1.5 × ATR(14), using daily closes). |
 | **Velocity** | Change in price over time. Here: today's close minus the close 4 days ago. | A physics input in Model A. In dollars. |
+| **VIX** | The US stock market's "fear index": how big a swing in the S&P 500 traders expect over the next 30 days. | `VIX_rel` in step 9: the VIX against its own 60-day average. |
 | **Volatility targeting (temperature sizing)** | Holding less when the price is swinging more than usual, so the risk stays steadier. | P2 and P5 (steps 8 and 8b): it cut the worst falls. |
 | **Walk-forward testing** | Train on the days so far, test on the next stretch, then move forward and repeat. It gives many test periods instead of one. | Step 1 retrains Model A every 91 days. |
 | **Warm-up (settling)** | The time a running average needs before its values stop depending on where the data started. RSI, MACD and ATR need months, not days. | `btc_daily.csv` starts on 1 Sep 2019, so these inputs were still settling in Oct–Dec 2019 (step 4). |
