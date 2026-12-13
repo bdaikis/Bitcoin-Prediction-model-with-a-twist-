@@ -1,0 +1,35 @@
+Market and event data notes (for the overnight plan, frozen 14 Dec 2026)
+Downloaded on:   2026-12-13 (pandas 3.0.5, yfinance 1.8.0)
+Coins:           ETH, BCH, XRP, DASH, LTC, XMR, NEO, XEM, ETC, QTUM, ZEC, OMG, LSK, ADA, EOS, XLM (rule: CoinMarketCap top 20 on 12 Nov 2017, minus BTC, USDT, and IOTA and HC which Yahoo lacks)
+                 Yahoo Finance <COIN>-USD, daily, 2017-11-09 to 2026-12-12, no missing days
+CME futures:     Yahoo BTC=F, 2017-12-18 to 2026-12-11, 2261 rows
+Market mood:     Yahoo ^VIX, DX-Y.NYB, ^GSPC, ^TNX closes, 2017-01-03 to 2026-12-11
+Fear & Greed:    api.alternative.me, 2018-02-01 to 2026-12-12, 4 missing days
+Funding:         data.binance.vision, USDT perpetual swaps, summed per UTC day (a midnight payment belongs to the day that ended)
+                 BTC 2019-12-31 to 2026-11-30
+Fed decisions:   federalreserve.gov, scheduled FOMC meetings only, last day of each, 63 dates 2019-2026
+CPI releases:    NOT collected (official pages unreachable from this session)
+No existing file was changed.
+
+Fingerprints (SHA-256):
+260d66a7ca355a43bd4a75af8714cf55dae692e6776edc9c66fd121b184e4d06  data/panel/ETH.csv
+66034464724bde00723a61a8d41d2b1b4dbe3bbd02ceba0b4d77c19523eb5ccd  data/panel/BCH.csv
+379a5f96c219c2a53a25cfb8f4d19837e0781859bbb50aec398d962d9a10df3d  data/panel/XRP.csv
+d5dbaa7e3dddeaaf7a686ddc4550653f6bb6fcf062341826436a064047d03839  data/panel/DASH.csv
+7abd3bdedbcfeba8d741c43dba96072fdaccc00b554b4a7c4c97fb56da4a58f0  data/panel/LTC.csv
+787215d59391cfb5c443240b7965e7624220134542356d618f995252b420a594  data/panel/XMR.csv
+a08891523234d1603cfe18e27b49909fe4dd65396619dfd6b3cc4fb2aed821f6  data/panel/NEO.csv
+159d58dbaaed992d65397aa5942b98c22c85de22034bf63496d4c08a9a0e809a  data/panel/XEM.csv
+4e1ab474b2ea171befbcc250690de1925eea2d59a813fe5363ed6fbb37075ddc  data/panel/ETC.csv
+34f07291107bc0c136374afa37824f52d92455250453e26984fdec53268f36e2  data/panel/QTUM.csv
+38e378b129a5b8a525f532bbaff7acc85d8de4b0cea2b4ad8b662e42092e3b87  data/panel/ZEC.csv
+bf7fd348336d1fecc1a4e3e8321538766a969fc0fa41453a5aea475bf25780e2  data/panel/OMG.csv
+8a0227a5cd78bd956bd408130ca54b814e35ddb67b02865068f17b8e0772c377  data/panel/LSK.csv
+694b3f05931d9e6a13e03bd4627bfe81019c6c33c4dc89bb510c7cb498c96823  data/panel/ADA.csv
+9e322e18145bc87694fcf783335d4318e1895c26f7882bbcca7dd4425a16dd6d  data/panel/EOS.csv
+4b1cfbaa6d68fe094efdd17d712e61221b277a1fe16fb8b2bb9f77b282eec053  data/panel/XLM.csv
+c7909f64cbcd484eda4dd0d9bc8ccf13201b47561bac2e1671c79acbcd77a256  data/btc_cme_futures.csv
+faa4701af285f6e210c0b75f1374519ad96510bf52c0cb6c9f253c162a895177  data/macro_daily.csv
+197941de5529b4f5f7871011a8fe431197b639fdbe04045d728c13a420ca3cce  data/fear_greed.csv
+f43e321769ea01774a621efac184f64eda9d0f8529ec421445912e5f96f3ca55  data/funding_daily.csv
+a49ab75e1f0fc6bb7b8393e02ab4f27ffcdb05d95260ab3cf122ef83b3f6fc10  data/event_calendar.csv
