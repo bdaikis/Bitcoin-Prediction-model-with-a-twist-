@@ -1,0 +1,7 @@
+,"Bitcoin, full history: Sharpe",Panel A: Sharpe,Panel B: Sharpe,"Bitcoin, full history: worst fall %",Panel A: worst fall %,Panel B: worst fall %,"Bitcoin, full history: $1 became",Panel A: $1 became,Panel B: $1 became
+B1 Trend-50,1.4268,0.6923,0.8265,-58.4696,-61.4404,-60.7775,715.6348,6.0821,7.1399
+"P5 (as frozen: 14-day T, typical = all earlier days)",1.5957,0.738,0.8829,-54.3353,-59.4453,-58.7882,415.0007,5.8476,6.5099
+Control: B1 at a constant size (P5's average),1.4268,0.6944,0.8308,-52.8928,-55.967,-55.4805,353.7866,5.4222,6.2609
+P5 with a 7-day Temperature,1.5101,0.7133,0.8576,-53.2645,-57.5471,-57.3781,254.2253,5.2539,5.9051
+P5 with a 30-day Temperature,1.5327,0.7765,0.9126,-55.7207,-59.4349,-58.6606,350.7786,6.8931,7.3921
+P5 with typical = last 365 days,1.5494,0.7143,0.8629,-56.279,-60.5976,-59.997,335.5619,5.1652,5.8328
