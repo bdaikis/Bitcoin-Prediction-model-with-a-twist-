@@ -1,0 +1,15 @@
+STEP 5 FOR MODEL A2: light Random Forest tuning
+EXPLORATORY. NOT OFFICIAL RESULTS. Model A, Model B, their files and both data files are unchanged.
+Notebook:        notebooks/step5_forest_tuning.ipynb
+Data:            data/btc_daily_2014.csv, fingerprint fb94db8a3d2e7f571e142329e655fab546f14dad509ce7411fb114e156be5ab2 (SHA-256)
+Test days:       step 3's: 1380 days, 2020-10-19 to 2024-07-29, 16 quarters
+Yardstick:       learn from 2019-10-20, retrain every 91 days, gap 5, fee 0.1%,
+                 hold 1 day, seeds [42, 1, 2, 3, 4], 2000 random traders (seed 42); test period NOT used
+Start:           Model A2 after step 4: ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch'], first-touch label, Dr. Raif's forest {'n_estimators': 100, 'max_depth': 5, 'min_samples_leaf': 1, 'max_features': 'sqrt'}
+Changes tried:   1 = 500 trees (kept if it narrows the seed-to-seed spread)
+                 2 = min_samples_leaf 10 or 30;  3 = max_features 4 or 7;  4 = buy only if P(buy) >= 0.40 or 0.50
+                 (best option by median, then: higher median AND higher on at least 4 of 5 seeds; set before running)
+Step 5 version:  Model A2 (step 4) + 500 trees: trees 500, leaf 1, inputs/question sqrt, threshold None
+Control:         ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9'], same forest and threshold
+Benchmarks:      buy-and-hold $5.69; trend rule (own BTC after a close above SMA_50) $9.56
+Versions:        pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

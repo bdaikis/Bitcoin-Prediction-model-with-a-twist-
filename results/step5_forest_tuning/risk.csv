@@ -1,0 +1,7 @@
+,$1 became,max drawdown %,Sharpe ratio,days in BTC
+Model A (settled inputs),$3.42,-28,1.09,438 of 1380
+Model A2 (step 4),$5.33,-39,1.38,458 of 1380
+Model A2 (step 4) + 500 trees,$5.85,-43,1.42,467 of 1380
+Control (no physics inputs),$3.89,-30,1.14,507 of 1380
+Buy-and-hold,$5.69,-77,1.04,1379 of 1380
+Trend rule (50-day average),$9.56,-57,1.54,756 of 1380

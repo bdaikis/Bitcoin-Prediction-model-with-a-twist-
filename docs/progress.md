@@ -23,6 +23,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Model A2, step 2: dimensionless inputs | Model building | n/a | Done 12 Dec (exploratory) | `notebooks/step2_dimensionless_inputs.ipynb`, `results/step2_dimensionless/` |
 | Model A2, step 3: the label | Model building | n/a | Done 13 Dec (exploratory) | `notebooks/step3_label.ipynb`, `results/step3_label/` |
 | Model A2, step 4: more history | Model building | n/a | Done 13 Dec (exploratory) | `notebooks/step4_more_history.ipynb`, `results/step4_more_history/` |
+| Model A2, step 5: light forest tuning | Model building | n/a | Done 13 Dec (exploratory) | `notebooks/step5_forest_tuning.ipynb`, `results/step5_forest_tuning/` |
 
 ## Against the abstract's four commitments
 
@@ -47,6 +48,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 13 Dec | Model A2, step 5 done: 500 trees kept (seed spread $2.39 → $0.83, median $5.85); bigger leaves, more inputs per question and a confidence threshold dropped. Physics inputs beat the control on all 5 seeds. Max drawdown −43% against buy-and-hold's −77%. Models A and B unchanged. | `notebooks/step5_forest_tuning.ipynb`, [results.md](results.md) |
 | 13 Dec | Model A2, step 4 done: learning from 2014 and MACD ÷ price were both dropped. Found that steps 1–3 used inputs still settling in Oct–Dec 2019. Re-measured: steps 2–3's decisions hold, but the finding that Model A beats Model B on every seed is withdrawn. Model A2 now calculates its inputs from the 2014 file. | `notebooks/step4_more_history.ipynb`, [results.md](results.md), [failures.md](failures.md) |
 | 13 Dec | The group agreed the model team may change the model freely as Model A2 (Models A and B and `data/btc_daily.csv` stay frozen). Older Bitcoin data saved as a new file: 17 Sep 2014 to 31 Aug 2026, identical to `btc_daily.csv` on every shared day. Research review added: who makes money trading Bitcoin, and how. | `data/btc_daily_2014.csv`, `notebooks/00b_get_data_2014.ipynb`, [research_who_profits.md](research_who_profits.md), [decisions.md](decisions.md) |
 | 13 Dec | Model A2, step 3 done: the first-touch (triple-barrier) label was kept ($6.02 against $4.88, ahead on all 5 seeds, on the training years). 7 days, buy only and a 5-day hold were dropped. Models A and B unchanged. | `notebooks/step3_label.ipynb`, [results.md](results.md) |

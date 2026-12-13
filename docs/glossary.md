@@ -20,6 +20,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Fat tails** | Big moves happen more often than a bell curve (Gaussian) predicts. | 5-day moves bigger than 3 × ATR happen on 10.9% of days, against 4.9% for a bell curve. |
 | **Feature (input)** | A number the model looks at to make its prediction. | A has 7, B has 4 (see [method.md](method.md)). |
 | **Feature importance** | How much a Random Forest relied on each input. | `results/feature_importance_A.png`, `_B.png`. |
+| **Max drawdown** | The worst fall from a previous peak, in %. Buy-and-hold Bitcoin fell 77% at worst in 2020–2024. | Reported from step 5. Funds are judged on it. |
 | **Hooke's law** | A spring pulls back with a force proportional to how far it's stretched: F = −kx. | The idea behind Spring_Stretch: prices far from their average tend to snap back. |
 | **Hyperparameter** | A setting chosen before training, not learned from data (number of trees, depth...). | Model A keeps Dr. Raif's: 100 trees, depth 5. |
 | **Label (target)** | The right answer the model learns to predict. | +1 buy, 0 hold, −1 sell, from the price 5 days later. |
@@ -39,6 +40,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Random walk** | A path where each step is random and independent of the last. It spreads out as √t, like diffusion. | 1.5 × ATR ≈ one standard deviation of a 5-day random walk. |
 | **Recall** | Of all the real buy days, how many the model caught. | ML testing task 1. |
 | **RSI (Relative Strength Index)** | A 0–100 score comparing recent gains with recent losses. High means it's been rising hard. | Input in both models. Dimensionless. |
+| **Sharpe ratio** | Average return ÷ how much the returns wobble (standard deviation), scaled to a year. Higher means steadier gains. | Reported from step 5: Model A2 1.42, buy-and-hold 1.04, trend rule 1.54. |
 | **Seed** | A starting number for the random number generator, so "random" results repeat exactly. | 42 in all our notebooks. |
 | **SMA (Simple Moving Average)** | The average closing price over the last N days. | SMA_25 is the "equilibrium" for Spring_Stretch. |
 | **Spring stretch** | (Close − SMA_25) ÷ SMA_25: how far the price is from its 25-day average, as a fraction. | A physics input in Model A. |

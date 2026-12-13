@@ -1,0 +1,46 @@
+version,seed,$1 became,test 1 %,test 2 %,buy signals,buy precision %,days in BTC
+Model A2 (step 4),42,5.3186,99.8,97.7,455,27.4725,455
+Model A2 (step 4),1,4.535,99.25,95.2,475,26.7368,475
+Model A2 (step 4),2,6.926,99.95,99.45,461,28.6334,461
+Model A2 (step 4),3,5.3275,99.85,97.7,456,26.3158,456
+Model A2 (step 4),4,5.39,99.7,97.8,458,26.8559,458
+Model A2 (step 4) + 500 trees,42,5.8655,99.8,98.4,465,27.7419,465
+Model A2 (step 4) + 500 trees,1,5.8484,99.85,98.5,470,27.4468,470
+Model A2 (step 4) + 500 trees,2,5.1841,99.6,97.15,467,27.409,467
+Model A2 (step 4) + 500 trees,3,5.5366,99.95,97.45,470,27.6596,470
+Model A2 (step 4) + 500 trees,4,6.0186,99.85,98.8,461,27.5488,461
+Model A2 (step 4) + 500 trees + leaf 10,42,4.9137,99.8,96.1,461,27.115,461
+Model A2 (step 4) + 500 trees + leaf 10,1,5.3671,99.6,97.25,476,27.521,476
+Model A2 (step 4) + 500 trees + leaf 10,2,5.755,99.8,98.0,459,27.0153,459
+Model A2 (step 4) + 500 trees + leaf 10,3,4.9119,99.85,96.8,454,27.3128,454
+Model A2 (step 4) + 500 trees + leaf 10,4,6.2202,100.0,98.75,459,27.451,459
+Model A2 (step 4) + 500 trees + leaf 30,42,4.9895,99.75,96.55,469,30.064,469
+Model A2 (step 4) + 500 trees + leaf 30,1,4.1047,98.95,93.3,464,28.4483,464
+Model A2 (step 4) + 500 trees + leaf 30,2,5.5859,99.9,97.5,475,28.8421,475
+Model A2 (step 4) + 500 trees + leaf 30,3,3.9744,98.8,92.6,482,29.0456,482
+Model A2 (step 4) + 500 trees + leaf 30,4,5.4345,99.9,97.5,471,29.2994,471
+Model A2 (step 4) + 500 trees + 4 inputs/question,42,4.918,99.55,97.4,465,27.0968,465
+Model A2 (step 4) + 500 trees + 4 inputs/question,1,5.6755,99.85,98.8,467,27.6231,467
+Model A2 (step 4) + 500 trees + 4 inputs/question,2,5.5061,99.95,98.3,459,27.0153,459
+Model A2 (step 4) + 500 trees + 4 inputs/question,3,5.6887,100.0,98.35,464,27.1552,464
+Model A2 (step 4) + 500 trees + 4 inputs/question,4,4.8665,99.6,96.7,471,27.1762,471
+Model A2 (step 4) + 500 trees + 7 inputs/question,42,5.334,99.9,98.0,460,27.6087,460
+Model A2 (step 4) + 500 trees + 7 inputs/question,1,5.4298,99.8,98.1,451,28.6031,451
+Model A2 (step 4) + 500 trees + 7 inputs/question,2,7.0069,100.0,99.4,457,29.1028,457
+Model A2 (step 4) + 500 trees + 7 inputs/question,3,6.4006,99.9,99.0,461,28.1996,461
+Model A2 (step 4) + 500 trees + 7 inputs/question,4,4.7541,99.6,96.95,465,27.7419,465
+Model A2 (step 4) + 500 trees + threshold 0.40,42,3.9858,99.7,96.6,358,27.6536,358
+Model A2 (step 4) + 500 trees + threshold 0.40,1,4.1471,99.7,97.25,346,27.4566,346
+Model A2 (step 4) + 500 trees + threshold 0.40,2,3.179,98.65,91.45,358,26.8156,358
+Model A2 (step 4) + 500 trees + threshold 0.40,3,3.8117,99.8,96.2,352,27.2727,352
+Model A2 (step 4) + 500 trees + threshold 0.40,4,3.9133,99.75,96.7,348,27.2989,348
+Model A2 (step 4) + 500 trees + threshold 0.50,42,1.7802,96.05,85.1,146,24.6575,146
+Model A2 (step 4) + 500 trees + threshold 0.50,1,1.7638,95.75,86.1,141,24.8227,141
+Model A2 (step 4) + 500 trees + threshold 0.50,2,1.7576,95.4,85.65,140,24.2857,140
+Model A2 (step 4) + 500 trees + threshold 0.50,3,2.0185,98.05,91.55,146,24.6575,146
+Model A2 (step 4) + 500 trees + threshold 0.50,4,1.3332,84.1,64.6,138,21.7391,138
+Control (no physics inputs),42,3.8925,98.9,93.05,508,25.7874,507
+Control (no physics inputs),1,3.8649,99.05,92.0,520,25.7692,519
+Control (no physics inputs),2,4.2115,99.35,93.65,504,26.3889,504
+Control (no physics inputs),3,3.6909,98.95,91.9,501,26.5469,500
+Control (no physics inputs),4,4.3257,99.4,94.6,512,26.1719,511

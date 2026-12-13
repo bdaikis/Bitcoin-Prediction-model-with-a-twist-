@@ -198,3 +198,16 @@ The keep rule is the same as step 2's. The final version is compared with a cont
 - **Settled inputs:** RSI, MACD and ATR are calculated from the 2014 file, so they have settled by the time training starts (20 Oct 2019). Calculated from `btc_daily.csv`, they were still up to about 14–25% off in Oct–Dec 2019.
 - **Two changes tried,** with the usual keep rule: learning from Nov 2014 instead of Oct 2019 (dropped), and MACD ÷ price again (dropped).
 - **Report only:** the version that learns from 2014 is also walked forward from Jan 2016, to see how it did in the 2017 boom and the 2018 crash. No decision uses those years.
+
+## 15. Step 5 for Model A2: light Random Forest tuning
+
+`notebooks/step5_forest_tuning.ipynb` (13 Dec, exploratory) keeps step 4's inputs, label and measuring, and tries forest settings one at a time:
+
+| Change | Setting | Options | Kept? |
+| --- | --- | --- | --- |
+| 1 | `n_estimators` (number of trees) | 100 → 500 | **Yes** (kept because it narrows the seed-to-seed spread) |
+| 2 | `min_samples_leaf` (fewest days in a final group) | 1 → 10 or 30 | No |
+| 3 | `max_features` (inputs each question may choose from) | √7 ≈ 2 → 4 or 7 | No |
+| 4 | Confidence threshold: a buy counts only if P(buy) ≥ t | none → 0.40 or 0.50 | No |
+
+For changes 2–4, the option with the best median was compared with the current version using the usual keep rule. The notebook also reports **maximum drawdown** (worst fall from a previous peak) and the **Sharpe ratio** (mean daily return ÷ its standard deviation × √365) for the models and the benchmarks.

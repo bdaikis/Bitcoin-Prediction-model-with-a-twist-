@@ -70,6 +70,7 @@ notebooks/
                              Exploratory: dimensionless inputs for Model A2 (step 2)
   step3_label.ipynb          Exploratory: the label for Model A2 (step 3)
   step4_more_history.ipynb   Exploratory: more history from 2014, and settled inputs (step 4)
+  step5_forest_tuning.ipynb  Exploratory: light Random Forest tuning, plus risk measures (step 5)
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
   probability_stat_data_plot_montecarlo.ipynb
@@ -85,6 +86,7 @@ results/
   step2_dimensionless/       Outputs of the step 2 notebook (not official results)
   step3_label/               Outputs of the step 3 notebook (not official results)
   step4_more_history/        Outputs of the step 4 notebook (not official results)
+  step5_forest_tuning/       Outputs of the step 5 notebook (not official results)
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 ```
@@ -101,6 +103,8 @@ Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub).
 **`step1_walk_forward_model_A.ipynb`, `step2_dimensionless_inputs.ipynb` and `step3_label.ipynb`:** the same three steps, but upload both `data/btc_daily.csv` and `results/predictions_A.csv` when asked. Each takes about 5–10 minutes.
 
 **`step4_more_history.ipynb`:** the same, but also upload `data/btc_daily_2014.csv`. It takes about 10–15 minutes.
+
+**`step5_forest_tuning.ipynb`:** the same three steps; upload only `data/btc_daily_2014.csv`. It takes about 20–40 minutes.
 
 **`ml_testing.ipynb`:** nothing to install. `Runtime → Run all`, and upload `results/predictions_A.csv` and `results/predictions_B.csv` when asked.
 

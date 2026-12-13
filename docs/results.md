@@ -241,6 +241,48 @@ From `notebooks/step4_more_history.ipynb`, run on 13 Dec. It uses the new file `
 
 Full tables: `results/step4_more_history/`.
 
+## Step 5 for Model A2: light Random Forest tuning (exploratory)
+
+From `notebooks/step5_forest_tuning.ipynb`, run on 13 Dec. It starts from Model A2 after step 4 and changes only the forest's settings, one at a time. It uses settled inputs and is tested on step 3's days (1,380 days, 19 Oct 2020 to 29 Jul 2024), with a 0.1% fee, a 1-day hold and 5 seeds. **The test period was not used.**
+
+The rules were set before running:
+- **500 trees:** kept if it narrows the spread across the seeds.
+- **Other changes:** take the option with the best median, then keep it only if its median is higher and it's ahead on at least 4 of 5 seeds.
+
+Over these days, buy-and-hold turned $1 into $5.69 and the trend rule into $9.56.
+
+| Version | $1 became: median (lowest–highest seed) | Test 2 | Decision |
+| --- | --- | --- | --- |
+| Model A2 after step 4 (100 trees) | $5.33 ($4.54–6.93) | 98% | starting point |
+| **+ 500 trees** | **$5.85** ($5.18–6.02) | 98% | **kept** (spread $2.39 → $0.83) |
+| + at least 10 days per leaf (30 did worse) | $5.37 ($4.91–6.22) | 97% | dropped (2 of 5) |
+| + 4 inputs per question (7 did worse) | $5.51 ($4.87–5.69) | 98% | dropped (2 of 5) |
+| + buy only if P(buy) ≥ 0.40 (0.50 did worse) | $3.91 ($3.18–4.15) | 97% | dropped (0 of 5) |
+| Control: 500 trees, no physics inputs | $3.89 ($3.69–4.33) | 93% | control |
+
+**Risk** (median over 5 seeds where relevant; 0.1% fee):
+
+| Strategy | $1 became | Worst fall from a peak (max drawdown) | Sharpe ratio | Days in Bitcoin (of 1,380) |
+| --- | --- | --- | --- | --- |
+| Model A (settled inputs) | $3.42 | −28% | 1.09 | 438 |
+| **Model A2 after step 5** | **$5.85** | **−43%** | **1.42** | 467 |
+| Its control (no physics inputs) | $3.89 | −30% | 1.14 | 507 |
+| Buy-and-hold | $5.69 | −77% | 1.04 | 1,379 |
+| Trend rule (50-day average) | $9.56 | −57% | 1.54 | 756 |
+
+**What it shows:**
+- **500 trees cut the seed noise by about two-thirds,** as averaging should.
+- **The other settings and the confidence threshold made things worse.** The threshold kept the model in cash too often while Bitcoin rose.
+- **With less noise, the physics inputs clearly help Model A2's recipe:** +$1.85 over the control, ahead on all 5 seeds. (Model A against Model B, with Dr. Raif's recipe, still shows no gain.)
+- **Against buy-and-hold:**
+  - Model A2 ended about level (ahead on 3 of 5 seeds);
+  - its worst fall was much smaller (−43% against −77%);
+  - its Sharpe ratio was higher (1.42 against 1.04).
+- **The trend rule still leads on money and on Sharpe ratio.**
+- **2022 is still weak:** $0.61.
+
+Full tables: `results/step5_forest_tuning/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).
