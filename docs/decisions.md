@@ -173,6 +173,10 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Judged by** the same Tier rule against B0 and B1 on the 16-coin panel, plus the luck check over every candidate computable on that window.
 - **A caution fixed in advance:** the 16 coins move with Bitcoin, so this is a robustness check, not independent proof.
 
+**Two additions before Stage 2 was run (14 Dec, 02:55 Kuala Lumpur time; no Stage 2 result had been seen).**
+- **A timing control for every AI filter.** Round 2 showed that a strategy can look safer just by holding less. So each filter is also compared with 1,000 copies of itself whose sell days are slid to random places on the calendar (at least 30 days away, seed 42). The count of sell days and how they clump stay the same; only the timing is broken. A filter whose timing carries information should beat 95% or more of the copies. About 50% means its timing is worth nothing.
+- **The headline file uses the full collection.** The collector asks for one day at a time, in three passes. The first plan was to stop after two passes to save time. A check of the saved file showed that two passes cover the dates unevenly (one date in three is asked for twice, the others once). So the run waits for all three passes, where every date is asked for twice.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
