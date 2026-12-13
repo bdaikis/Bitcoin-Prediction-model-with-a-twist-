@@ -1,0 +1,11 @@
+,candidates counted,money: Reality Check p,Sharpe: Reality Check p,best Sharpe lead
+Panel B vs B0 Buy-and-hold,7,0.414,0.339,P5 Trend-50 + temperature (+0.28)
+Panel B vs B1 Trend-50,7,0.958,0.806,P5 Trend-50 + temperature (+0.06)
+Panel A vs B0 Buy-and-hold,3,0.115,0.052,P5 Trend-50 + temperature (+0.39)
+Panel A vs B1 Trend-50,3,0.803,0.567,P5 Trend-50 + temperature (+0.05)
+Bitcoin (perp window) vs B0 Buy-and-hold,7,0.305,0.173,"P6 Trend-50 + temperature, up to 2x (+0.52)"
+Bitcoin (perp window) vs B1 Trend-50,7,0.838,0.946,"P6 Trend-50 + temperature, up to 2x (+-0.00)"
+Bitcoin (CME window) vs B0 Buy-and-hold,7,0.17,0.082,"P6 Trend-50 + temperature, up to 2x (+0.67)"
+Bitcoin (CME window) vs B1 Trend-50,7,0.645,0.694,"P6 Trend-50 + temperature, up to 2x (+0.10)"
+Bitcoin (full history) vs B0 Buy-and-hold,3,0.395,0.005,P5 Trend-50 + temperature (+0.56)
+Bitcoin (full history) vs B1 Trend-50,3,0.956,0.167,P5 Trend-50 + temperature (+0.17)

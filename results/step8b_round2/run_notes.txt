@@ -1,0 +1,10 @@
+STEP 8b (ROUND 2): temperature sizing on the 50-day trend rule
+EXPLORATORY. NOT OFFICIAL. ADDED AFTER SEEING STEP 8'S RESULTS. Plan for this round: docs/decisions.md, commit 7671b2b.
+Notebook:      notebooks/step8b_round2_temperature_on_trend.ipynb
+New:           P5 = B1 x min(1, typical Temperature / Temperature); P6 = B1 x min(2, typical Temperature / Temperature)
+               P6: the part above 1 pays the real funding rate (CME model: 5% a year);
+               a leveraged long is wiped out (-100%) if the day's low takes its loss to 90% or more
+Report only:   Trend-20, Trend-100, Trend-200
+Everything else as in step 8 (fee 0.1%, windows, panel, bootstrap settings).
+Luck check:    counts all seven candidates (P1-P4, F1, P5, P6); money and Sharpe versions
+Versions:      pandas 3.0.5, numpy 2.2.6

@@ -443,6 +443,31 @@ From `notebooks/step8_trend_family_and_futures.ipynb`, run on 14 Dec. The plan w
 
 Full tables: `results/step8_trend_family/`.
 
+## Step 8b (Round 2): temperature sizing on the 50-day trend rule (exploratory, added after seeing results)
+
+From `notebooks/step8b_round2_temperature_on_trend.ipynb`, run on 14 Dec. The idea came from step 8's results, so every number here carries the label **added after seeing results**. The round's plan was still pushed before running (commit `7671b2b`).
+- **P5** = the trend rule's position × min(1, typical Temperature ÷ Temperature). No leverage.
+- **P6** = the same with the cap at 2 (up to 2× leverage through futures, paying real funding, with wipe-outs modelled).
+
+| Dataset | B1 Trend-50: $1 became / Sharpe / worst fall | P5: $1 became / Sharpe / worst fall | P6: $1 became / Sharpe / worst fall |
+| --- | --- | --- | --- |
+| 16-coin panel, 2020 – Nov 2026 | $7.14 / 0.83 / −61% | $6.51 / 0.88 / −59% | $6.73 / 0.82 / −71% |
+| 16-coin panel, Jun 2018 – Dec 2026 | $6.08 / 0.69 / −61% | $5.85 / 0.74 / −59% | needs futures |
+| Bitcoin, Apr 2015 – Dec 2026 | $715.63 / 1.43 / −58% | $415.00 / 1.60 / −54% | needs futures |
+| Bitcoin, 2020 – Nov 2026 | $24.54 / 1.34 / −57% | $16.17 / 1.33 / −54% | $29.56 / 1.34 / −61% |
+| Bitcoin, CME cost model, 2018 – Dec 2026 | $29.98 / 1.12 / −57% | $22.96 / 1.17 / −54% | $50.55 / 1.21 / −61% |
+
+**What it shows:**
+- **P5 earns a Tier 2 (risk-adjusted) win on both panels** by the frozen rule: a higher Sharpe ratio and a smaller worst fall than both baselines. It makes less money than the trend rule in total.
+- **Consistency:** against the trend rule, P5 had a smaller worst fall on 16 of 16 coins, a higher Sharpe ratio on 12, and more money on 12. Its worst fall was smaller in all 8 half-periods; its Sharpe ratio was higher in 6, equal in 1 and lower in 1.
+- **Not proven:** the Sharpe-ratio luck check over all seven candidates gives p = 0.81 and 0.57 on the two panels, and 0.17 on Bitcoin's full history. Alone, P5's Sharpe lead disappears in 28% of resampled histories on the panels.
+- **P6 does not pass.** More money on Bitcoin, but worse on the 16 coins, and a deeper worst fall everywhere. No position was wiped out.
+- **Trend length (report only):** on Bitcoin the 50-day length was the best of 20/50/100/200. On the 16 coins the 20-day length was best ($8.66 against $6.08, Jun 2018 – Dec 2026). The 100- and 200-day lengths did badly on both.
+
+**How to describe P5:** a slightly safer version of the trend rule on paper, not a more profitable one, and not proven. Its real test is the paper-trading log.
+
+Full tables: `results/step8b_round2/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).
