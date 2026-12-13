@@ -174,4 +174,19 @@ Written and committed **before** the new data was downloaded and before Model A2
   - **Fewer tries, stronger tests.** Next time, decide a small number of versions in advance, and test on several separate periods (for example yearly walk-forward from 2016), not one.
   - **Event and news data** (the abstract's stated novelty) is still to come. Judge it the same way: a frozen plan, against the trend rule and buy-and-hold.
   - **Keep collecting new days.** From 13 Dec 2026, every new day is unseen. A frozen model could be paper-traded forward (no real money).
+- **Trade futures instead of spot: long on a buy, short on a sell (suggestion, 13 Dec; brainstorm, group to decide).** Today a sell signal means cash. With futures it could mean a short position, so the model's −1 class finally gets a job.
+  - **What changes:**
+    - buy = long, sell = short, hold = flat;
+    - costs: exchange fees, plus perpetual-swap **funding** (paid every 8 hours; usually longs pay shorts) or the CME futures **basis**;
+    - the risk of **liquidation** if leverage is used.
+  - **Why be careful:**
+    - Bitcoin rose about 100 times from 2014 to 2026, so a short fights the drift.
+    - Model A's sell precision on 8 Dec was about the base rate (14%).
+    - Leverage multiplies volatility as well as gains. The long-run growth rate is about Lμ − L²σ²/2, so beyond a "best" leverage L* = μ/σ² more leverage *lowers* growth. With Bitcoin's high volatility and a weak edge, L* is below 1.
+  - **Suggested test, with a plan frozen before running:**
+    - 1× only (no leverage), with funding as a cost tried at 0%, 10% and 30% a year;
+    - compare long/flat with long/short, for both the 50-day trend rule and Model A2;
+    - measure money, max drawdown, Sharpe ratio and the two random-trader tests, with shorts counted as trips;
+    - the 2024–2026 and Sep–Dec 2026 days have now been looked at, so a clean check means **paper trading forward** from 13 Dec 2026.
+  - **No real money.** Check what Malaysia's Securities Commission allows before ever using an exchange: offshore leveraged exchanges are often not authorised there.
 
