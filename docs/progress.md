@@ -57,6 +57,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 14 Dec | Paper-trading log updated at 07:38 UTC, once Yahoo had the 13 Dec close: 117 new rows for the positions held on 14 Dec, including the first Z1 and Z2 rows (all 32 in cash, because Bitcoin is below its 50-day average). No earlier row changed. | `paper_trading/positions_log.csv` |
 | 14 Dec | Slides updated to 15: five new slides on the overnight search (shorting, news, the rejected AI-filter win, the Bitcoin-trend lead, the model on other coins), with the impact, next-steps and credits slides revised (private until shared). | [SIX1022 Model A2 slides](https://claude.ai/artifact/C2hJbBP6rjCEyVUStXT7bN) |
 | 14 Dec | Step 10 (decided 14 Dec, plan frozen first): Model A2 trained separately on 16 other coins. It beat buy-and-hold on 12 of 16 in the fair block, but passed the random-trader test on 1 and lost to the trend rule on 9. The physics inputs helped on 8 of 16. Also a table of how the coins differ. | `notebooks/step10_model_A2_on_other_coins.ipynb`, [results.md](results.md) |
 | 14 Dec | Paper-trading notebook run at 00:20 UTC: Yahoo had not yet published the 13 Dec close, so no rows were added. A guard against missing days was added to the notebook. The 14 Dec positions still need a later run. | `notebooks/paper_trading.ipynb`, [failures.md](failures.md) |
