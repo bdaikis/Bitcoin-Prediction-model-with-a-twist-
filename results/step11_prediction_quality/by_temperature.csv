@@ -1,0 +1,7 @@
+,,days,big rise %,big fall %,A2 balanced accuracy %,control,difference
+fair days,cold third,287.0,21.603,22.648,30.367,27.724,2.643
+fair days,medium third,287.0,16.725,17.422,34.461,30.675,3.786
+fair days,hot third,287.0,13.589,16.376,31.112,27.099,4.013
+design years,cold third,460.0,28.043,17.391,29.404,36.205,-6.801
+design years,medium third,460.0,20.0,20.0,30.435,33.068,-2.633
+design years,hot third,460.0,23.478,14.348,41.02,36.304,4.716

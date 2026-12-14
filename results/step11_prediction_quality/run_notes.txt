@@ -1,0 +1,13 @@
+STEP 11: do the physics inputs change how well the model predicts?
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit cf1a07b.
+Notebook:      notebooks/step11_physics_and_prediction_quality.ipynb
+Data:          data/btc_daily_2014_to_dec2026.csv; predictions from results/step10_other_coins/model_signals.csv (Bitcoin columns)
+Models:        Model A2 = ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature']
+               control = Model A2 without Velocity_log, Acceleration_log, Spring_Stretch, Temperature
+               Random Forest {'n_estimators': 500, 'max_depth': 5, 'min_samples_leaf': 1, 'max_features': 'sqrt'}, balanced; seeds [42, 1, 2, 3, 4]; learn from 2019-10-20, retrain every 91 days, gap 5
+Label:         first touch within 5 days of close +/- 1.5 x ATR(14): big rise (+1), big fall (-1), neither (0)
+Blocks:        fair days ('2024-07-30', '2026-12-12'); design years ('2020-10-19', '2024-07-29'); days with a known label: 2241
+Main measure:  balanced accuracy = average of the three recalls (guessing = 33.3%)
+Verdict rule:  higher median, ahead on 4 of 5 seeds, and the 95% range of the difference above zero (fair days)
+Resampling:    stationary block bootstrap, 5000 resamples, average block 20 days, seed 42
+Versions:      pandas 3.0.5, numpy 2.2.6

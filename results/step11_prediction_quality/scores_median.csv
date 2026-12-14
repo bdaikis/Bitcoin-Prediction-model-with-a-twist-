@@ -1,0 +1,7 @@
+block,model,big rise: times said,big rise: precision %,big rise: recall %,neither: times said,neither: precision %,neither: recall %,big fall: times said,big fall: precision %,big fall: recall %,balanced accuracy %,plain accuracy %
+design years,A2,452.0,27.252,37.386,387.0,63.566,30.258,542.0,15.867,36.134,34.694,33.043
+design years,control,508.0,26.172,40.426,467.0,66.806,38.13,406.0,16.256,27.731,35.489,36.884
+fair days,A2,133.0,18.939,16.779,241.0,68.775,30.727,487.0,17.864,53.704,33.717,32.636
+fair days,control,156.0,15.333,16.107,350.0,63.112,39.818,355.0,14.722,32.099,29.566,34.495
+whole,A2,584.0,25.301,30.753,628.0,65.714,30.374,1027.0,16.764,43.0,34.887,32.619
+whole,control,669.0,23.373,32.845,816.0,65.116,39.032,756.0,15.588,29.5,33.829,35.921

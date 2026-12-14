@@ -1,0 +1,9 @@
+,fair days,design years,whole
+A2 balanced accuracy % (median),33.7,34.7,34.9
+control (median),29.6,35.5,33.8
+guessing,33.3,33.3,33.3
+seeds where A2 is ahead,5 of 5,1 of 5,5 of 5
+"difference, average of seeds",4.12,-1.02,0.94
+95% range of the difference,+0.2 to +8.0,-4.5 to +2.2,-1.8 to +3.6
+resamples where the difference is zero or less %,2.1,73.1,24.6
+the physics inputs...,IMPROVE,NO MEASURABLE EFFECT,NO MEASURABLE EFFECT
