@@ -231,7 +231,28 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **What was wrong with the bar:** "beats buy-and-hold on 12 of 16" is too easy in a falling market. The random-trader test should have been the bar.
 - **Status:** Model A2 stays a negative result, now on 17 coins instead of one. The 50-day trend rule stays the baseline.
 
-## What the notebook does (facts checked from the file)
+### The project's question from here on (decided 14 Dec)
+- **The question:** how do physics features affect a model that predicts Bitcoin swing points? The model is judged on **how well it predicts**, not on how much money a trading rule makes.
+- **Bitcoin only.** No more tests on other coins: they are not this project's task. Steps 8 to 10 stay in the repo as a record of what was tried, and nothing in them is deleted.
+- **Profit is now secondary.** The abstract promises signals "judged on profit against buy-and-hold". That work exists (the final check, and steps 1 to 9), so the report keeps it as a short section. It is no longer the main result.
+- **What stays the same:** the ablation design (the same model with and without the physics inputs), no look-ahead, walk-forward testing, and plans written down before they are run.
+- **Not decided yet:** whether the paper-trading log keeps its other-coin rows going. Nothing in the log is changed meanwhile.
+
+### Step 11: do the physics inputs change how well the model predicts? (plan frozen before running, 14 Dec)
+- **What is compared.** On Bitcoin: Model A2 (8 inputs) against its control (the same recipe without velocity, acceleration, spring stretch and temperature). Their daily predictions already exist from step 10 (5 seeds each, walk-forward, 19 Oct 2020 – 12 Dec 2026). Nothing is retrained and nothing is tuned.
+- **What a prediction is scored against:** the label, known 5 days later. Each day is one of three classes: a big rise came first, a big fall came first, or neither.
+- **The main measure, fixed now: balanced accuracy.** For each class, the share of its days the model caught (recall); then the average of the three. Guessing gives 33%. It is used because the classes are unequal in size: a model that always says "neither" scores well on plain accuracy and 33% here.
+- **Also reported:** precision and recall for "big rise" and for "big fall" against their base rates, how often each model gives each answer, how often the two models agree, and who is right on the days they disagree.
+- **The fair block.** Model A2's inputs and label were chosen by looking at Bitcoin up to 29 Jul 2024, and they were chosen because they made more money there. So the design years flatter the physics inputs. **The verdict comes from the days after (30 Jul 2024 – 12 Dec 2026).**
+- **The verdict, fixed now.** On the fair days, the physics inputs **improve** prediction only if all three hold:
+  - Model A2's median balanced accuracy over the 5 seeds is higher than the control's;
+  - it is ahead on at least 4 of 5 seeds;
+  - a 95% range for the difference, from resampling the days in blocks 5,000 times (average block 20 days), lies above zero.
+  
+  If the mirror image holds they **worsen** it. Anything else is **"no measurable effect"**.
+- **Exploratory, no claims:** the same scores split by how hot the market was (temperature in thirds).
+- **Limits known in advance:** one coin and about 860 fair days, so only a large effect can show. The seeds measure the forest's randomness, not the market's; the resampling is there for that.
+
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
 - Label (swing point): the price 5 days later moves more than 1.5 × ATR.
