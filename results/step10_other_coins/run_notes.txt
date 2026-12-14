@@ -1,0 +1,16 @@
+STEP 10: Model A2 on other cryptocurrencies
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit ca0d3bc.
+Notebook:      notebooks/step10_model_A2_on_other_coins.ipynb
+Coins:         ['BTC', 'ETH', 'BCH', 'XRP', 'DASH', 'LTC', 'XMR', 'NEO', 'XEM', 'ETC', 'QTUM', 'ZEC', 'OMG', 'LSK', 'ADA', 'EOS', 'XLM']
+Data:          data/btc_daily_2014_to_dec2026.csv; data/panel/<COIN>.csv (9 Nov 2017 to 12 Dec 2026)
+Models:        Random Forest {'n_estimators': 500, 'max_depth': 5, 'min_samples_leaf': 1, 'max_features': 'sqrt'}, balanced; seeds [42, 1, 2, 3, 4]; first-touch label (5 days, 1.5 x ATR(14));
+               learn from 2019-10-20, retrain every 91 days, gap 5; hold 1 day after a buy; fee 0.1%
+               A2 = ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature']
+               control = ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9']
+               each coin's models learn only from that coin's own prices; no per-coin settings
+Signals:       results/step10_other_coins/model_signals.csv (170 runs); trained once on 14 Dec 2026
+Blocks:        whole ('2020-10-19', '2026-12-12'); design years ('2020-10-19', '2024-07-29'); after ('2024-07-30', '2026-12-12')
+Threshold:     "yes" needs 12 or more of the 16 other coins in the days after (fixed before running)
+Random traders: 2000 per run, same trips at random times, seed 42
+Checks:        Bitcoin's Model A2 reproduces the final check; Ethereum's seed-42 models retrained here match the saved signals
+Versions:      pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

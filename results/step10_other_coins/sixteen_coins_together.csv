@@ -1,0 +1,13 @@
+,,$1 became,Sharpe,worst fall %
+whole,B0 Buy-and-hold,1.3847,0.4571,-86.499
+whole,B1 Trend-50,3.223,0.6424,-61.4404
+whole,Model A2 without physics (control),1.6585,0.4301,-43.7747
+whole,Model A2,1.6916,0.4452,-43.9363
+design years,B0 Buy-and-hold,1.924,0.6332,-86.499
+design years,B1 Trend-50,2.5216,0.7311,-61.4404
+design years,Model A2 without physics (control),1.87,0.6958,-43.7747
+design years,Model A2,1.5476,0.5381,-43.9363
+after,B0 Buy-and-hold,0.7234,0.1017,-69.8931
+after,B1 Trend-50,1.2748,0.4645,-49.7705
+after,Model A2 without physics (control),0.8901,-0.0654,-43.0517
+after,Model A2,1.0988,0.2832,-41.8286

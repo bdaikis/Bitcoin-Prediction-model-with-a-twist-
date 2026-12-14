@@ -1,0 +1,5 @@
+,after,design years,whole
+coins where physics passes the keep rule (of 16),8,4,6
+coins where A2's median is higher (of 16),8,7,6
+coins where the control passes the keep rule instead (of 16),4,7,8
+Bitcoin: physics passes,True,True,True
