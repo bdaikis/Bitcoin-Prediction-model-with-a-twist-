@@ -56,6 +56,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 14 Dec | Paper-trading notebook run at 00:20 UTC: Yahoo had not yet published the 13 Dec close, so no rows were added. A guard against missing days was added to the notebook. The 14 Dec positions still need a later run. | `notebooks/paper_trading.ipynb`, [failures.md](failures.md) |
 | 14 Dec | Z1 and Z2 added to the paper-trading log, on the 16 coins, from 14 Dec 2026. No earlier row was changed. Bitcoin is below its 50-day average, so both start in cash. | `paper_trading/`, `notebooks/paper_trading.ipynb` |
 | 14 Dec | Round 4 (frozen before it ran on unseen days): the coins' 50-day rule with **Bitcoin's own trend** as a filter (Z1) passed on the unseen 2018–2020 block ($2.54 against $1.87) and on the whole window ($13.73 against $6.08). Better on paper, not proven: the luck check gives p = 0.28 to 0.43, and it fails for 20- and 200-day filters. | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, [results.md](results.md) |
 | 14 Dec | Round 3's apparent win checked and rejected. The AI filter beat the 50-day rule on the 16 coins over the whole window, but only in the years Model A2 was designed on. After them it lost ($0.88 against $1.27). | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, [failures.md](failures.md) |

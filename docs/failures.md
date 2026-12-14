@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 14 Dec | Yahoo had not published the finished day 20 minutes after midnight UTC | Data | The paper-trading notebook adds nothing until the day appears, and now skips anything after a missing day |
 | 14 Dec | The AI filter's "clear win" on 16 coins came only from the years the model was designed on | Method | Found by a split check; the win is not accepted |
 | 14 Dec | News and event inputs made the model worse | Method | Reported as a negative result; inputs dropped |
 | 14 Dec | A check in the news notebook failed because its pass mark was stricter than its wording | Bug | Pass mark corrected and the change stated; no score changed |
@@ -150,6 +151,12 @@ Finding problems is part of doing science; several of these make good Q&A answer
 - **What happened:** uncommented as written, the XGBoost line stops with an error. XGBoost needs the classes numbered 0, 1, 2, but our labels are −1, 0, +1. With only the labels shifted, it runs, but says "hold" on 672 of 751 test days, because XGBoost has no `class_weight='balanced'` option.
 - **Fix:** shift the labels by +1 for training (and back by −1 after predicting), and pass `sample_weight=compute_sample_weight('balanced', y)`.
 - **Lesson:** a commented-out line in a starter notebook is an idea, not tested code.
+
+### 14 Dec: Yahoo had not published the finished day 20 minutes after midnight UTC
+- **What happened:** the paper-trading notebook was run at 00:20 UTC on 14 Dec to log the positions for 14 Dec. Yahoo returned 12 Dec and then the unfinished 14 Dec, with 13 Dec missing. The notebook added no rows, which was right.
+- **The hidden risk:** if a day stayed missing while later days arrived, every moving average would quietly shift by one day.
+- **Fix:** the notebook now uses only the unbroken run of days after 12 Dec, and prints a message if a day is missing.
+- **Lesson:** a download can have holes. Check that the dates are consecutive before calculating anything with a window. Run the notebook a few hours after midnight UTC (after about 11am in Kuala Lumpur).
 
 ### 14 Dec: a check failed because its pass mark was stricter than its wording
 - **What happened:** the news notebook checks that FinBERT gives three test sentences "the obvious sign". The code asked for a score beyond ±0.5. "Bitcoin crashes 20% as investors panic" scored −0.48. That is clearly negative, but the check printed PROBLEM.

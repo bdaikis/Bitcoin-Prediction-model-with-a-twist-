@@ -11,7 +11,7 @@ A dated record of what each frozen strategy would hold, starting **13 Dec 2026**
 | `results_latest.csv` | Paper results so far (appears once there are at least 2 days) |
 | `results_latest_with_Z.csv` | The 16-coin panel from 14 Dec 2026, with Z1 and Z2 next to B0, B1 and P5 |
 
-**To update it:** run `notebooks/paper_trading.ipynb` (any day, as often as you like), then commit this folder. The commit date proves each position was written before its result was known.
+**To update it:** run `notebooks/paper_trading.ipynb` (any day, as often as you like), then commit this folder. Yahoo can take a few hours after midnight UTC (8am in Kuala Lumpur) to publish the finished day, so late morning or later works best. The commit date proves each position was written before its result was known.
 
 **Strategies logged:**
 - **From 13 Dec 2026,** on Bitcoin and on the 16-coin panel: B0 buy-and-hold, B1 the 50-day trend rule, P1 blend, P2 blend + temperature, P5 trend rule + temperature.
