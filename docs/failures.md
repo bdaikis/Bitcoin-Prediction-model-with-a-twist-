@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 14 Dec | The bar "beats buy-and-hold on 12 of 16 coins" was too easy for a falling market | Method | Reported next to the random-trader test, which says no skill |
 | 14 Dec | Yahoo had not published the finished day 20 minutes after midnight UTC | Data | The paper-trading notebook adds nothing until the day appears, and now skips anything after a missing day |
 | 14 Dec | The AI filter's "clear win" on 16 coins came only from the years the model was designed on | Method | Found by a split check; the win is not accepted |
 | 14 Dec | News and event inputs made the model worse | Method | Reported as a negative result; inputs dropped |
@@ -35,6 +36,12 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 14 Dec: the bar "beats buy-and-hold on 12 of 16 coins" was too easy for a falling market
+- **What happened:** step 10's plan said Model A2 "works on other coins" if it beat buy-and-hold on 12 or more of 16. It did, on exactly 12.
+- **Why that proves little:** 11 of the 16 coins fell in those days, and the model holds a coin on about 28% of days. Anything that sits mostly in cash beats buy-and-hold when prices fall. It beat buy-and-hold on 10 of the 11 coins that fell and on 2 of the 5 that rose.
+- **What the fair test said:** against random traders making the same trips at random times, the model beat 95% of them on 1 coin of 16.
+- **Lesson:** choose a bar that a do-nothing strategy can't pass. Compare with a random trader who spends the same time in the market, not with buy-and-hold alone.
 
 ### 14 Dec: the AI filter's "clear win" on 16 coins came only from the years the model was designed on
 - **What happened:** Round 3 was frozen in advance: use Bitcoin's Model A2 as a filter on the 16 coins' trend rule, over 19 Oct 2020 – 12 Dec 2026. It passed its own rule as a "Tier 1 clear win" ($4.98 against $3.22).

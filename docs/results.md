@@ -569,6 +569,58 @@ From `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, run on 14 Dec. 16
 
 Full tables: `results/step9b_checks_and_round4/`.
 
+## Step 10: Model A2 on 16 other coins (exploratory)
+
+From `notebooks/step10_model_A2_on_other_coins.ipynb`, run on 14 Dec. The plan and the "12 of 16" bar were pushed first ([decisions.md](decisions.md)). The same Model A2 recipe, with nothing changed, was trained separately on each of 17 coins (Bitcoin and the 16 of the panel), next to its control (no physics inputs). Fee 0.1%, median of 5 seeds.
+
+**Headline counts, the 16 other coins, days after Model A2 was designed (30 Jul 2024 – 12 Dec 2026):**
+
+| Measure | Count | Design years, for comparison |
+| --- | --- | --- |
+| Model A2 beat buy-and-hold | 12 of 16 | 9 |
+| Model A2 beat the 50-day trend rule | 7 of 16 | 6 |
+| Model A2 beat 95% of random traders | 1 of 16 (ETH) | not run |
+| Model A2 ended above $1 | 7 of 16 | 8 |
+| Buy precision above the base rate | 14 of 16 | 15 |
+| 50-day trend rule beat buy-and-hold | 13 of 16 | 10 |
+| Physics inputs passed the keep rule against the control | 8 of 16 | 4 |
+| The control passed it instead | 4 of 16 | 7 |
+
+**The 16 coins together** (each day, the average over the coins), what $1 became / Sharpe ratio / worst fall:
+
+| Period | Buy-and-hold | 50-day trend rule | Control (no physics) | Model A2 |
+| --- | --- | --- | --- | --- |
+| Days after | $0.72 / 0.10 / −70% | $1.27 / 0.46 / −50% | $0.89 / −0.07 / −43% | $1.10 / 0.28 / −42% |
+| Design years | $1.92 / 0.63 / −87% | $2.52 / 0.73 / −61% | $1.87 / 0.70 / −44% | $1.55 / 0.54 / −44% |
+| Whole, 19 Oct 2020 – 12 Dec 2026 | $1.38 / 0.46 / −87% | $3.22 / 0.64 / −61% | $1.66 / 0.43 / −44% | $1.69 / 0.45 / −44% |
+
+**What it shows:**
+- **No skill carried over.** The 12 of 16 against buy-and-hold just reaches the bar, but 11 of the 16 coins fell and the model is in a coin on about 28% of days. It beat buy-and-hold on 10 of the 11 that fell and on 2 of the 5 that rose. Against random traders (the fair test) the typical coin beat 59%; no skill gives 50%.
+- **The trend rule is still ahead:** Model A2 lost to it on 9 of 16 coins and on the 16 together.
+- **The physics inputs are not shown to help:** 8 of 16 pass, 4 go the other way, 4 are undecided, and the result for the 16 together flips between periods.
+- **One thing repeats:** buy precision is above its base rate on 14 of 16 coins (typically 22% against 17%). The model learns a little about the label everywhere, but not enough to earn money after fees with a 1-day hold.
+- **Bitcoin in the same block:** Model A2 $1.03, control $0.90, trend rule $1.51, buy-and-hold $0.72; it beat 75% of random traders.
+
+**How the 17 coins differ (facts about the data, 19 Oct 2020 – 12 Dec 2026):**
+
+| Property | Bitcoin | The 16 others: lowest / middle / highest |
+| --- | --- | --- |
+| Temperature (average daily Garman–Klass volatility) | 2.8% | 3.6% / 4.6% / 6.5% |
+| Correlation of daily returns with Bitcoin | 1 | 0.40 / 0.62 / 0.82 |
+| Move when Bitcoin moves 1% (beta) | 1% | 0.84% / 1.08% / 1.17% |
+| Days labelled "big rise first" | 21.3% | 14.2% / 18.4% / 22.3% |
+| Days with a move beyond 3 standard deviations (a bell curve gives 0.27%) | 1.96% | 1.43% / 1.69% / 1.92% |
+| Spring half-life (days for a stretch from the 25-day average to halve) | 13.2 | 6.0 / 9.6 / 12.0 |
+| Buy-and-hold: what $1 became | $4.05 | $0.00 / $0.78 / $10.70 |
+| Worst fall from a peak | −77% | −99.98% / −96% / −78% |
+
+- Buy-and-hold lost money on 10 of the 16 coins; 4 lost more than 90% from start to end.
+- **What the forests relied on is the same everywhere:** Temperature and two MACD columns first (12% to 19% each), velocity and acceleration last (5% to 10%). The four physics inputs took 41% to 51% of the importance.
+- **No property explains where the model did better.** The only strong link is trivial: the model's lead over buy-and-hold is biggest where the coin fell most (rank correlation −0.77).
+- The spring half-life here (13 days for Bitcoin) is measured on 2020–2026; the "about 11 days" quoted earlier came from a different period.
+
+Full tables: `results/step10_other_coins/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).
@@ -592,4 +644,5 @@ These are draft points for the documentation team's limitations list. The reason
 - **$1.75 / 98% or any other experiment lead, as a result.**
 - **X0's or Y0's "Tier 1 clear win" on the 16 coins (step 9).** The lead is all in the years Model A2 was designed on; after them the filter lost (step 9b).
 - **Model A2's $6.96 in step 9, as a win.** It is the control there, and most of it comes from its design years.
+- **"Model A2 beat buy-and-hold on 12 of 16 coins" (step 10), on its own.** Most of those coins fell and the model was mostly in cash. Quote it only with the random-trader result (1 of 16).
 - **The $6.63 from the leaky indicator.** It's fake by construction; quote it only as a warning.

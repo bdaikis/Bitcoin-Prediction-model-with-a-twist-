@@ -379,3 +379,19 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 - **The test:** the Tier rule of section 19 against B0 and B1 on the 16-coin panel, on the **unseen block** (10 Jun 2018 – 18 Oct 2020) and on the whole window (10 Jun 2018 – 12 Dec 2026). A candidate must pass on both.
 - **Also run:** the timing control (Bitcoin's trend signal slid to random times), a count of coins and years, the luck check over the nine long-only strategies tried on the panel, a 0.25% fee, the filter one day late, and other lengths for Bitcoin's average (20, 100, 200 days).
 - **Second calculation:** B1 and Z1 were worked out again with separately written code (plain loops). The numbers match.
+
+## 23. Step 10: Model A2 on other coins
+
+`notebooks/step10_model_A2_on_other_coins.ipynb` (14 Dec, exploratory). The plan was pushed before the run ([decisions.md](decisions.md)).
+
+- **What is trained:** Model A2's recipe (section 18), unchanged and with no per-coin settings, once for each of 17 coins: Bitcoin and the 16 of the panel. Each coin's model learns only from that coin's own prices. Its **control** is the same recipe without the four physics inputs. 5 seeds each, so 170 models.
+- **Saved signals:** training takes 1 to 2 hours, so every model's daily signal is saved in `results/step10_other_coins/model_signals.csv`. The notebook reads that file. It retrains two models to check the file is what the code produces.
+- **Two blocks:** the design years (19 Oct 2020 – 29 Jul 2024) and the days after (30 Jul 2024 – 12 Dec 2026). Headline counts come from the days after (section 22 explains why).
+- **Measures per coin:** what $1 became for the model, the control, buy-and-hold and the 50-day rule; buy precision against its base rate; the share of 2,000 random traders beaten (section 11).
+- **The bar, fixed before running:** 12 or more of the 16 other coins. By coin-flipping that happens about 4% of the time.
+- **Coin properties:**
+  - *moves with Bitcoin:* the correlation of daily log returns with Bitcoin's;
+  - *beta:* covariance with Bitcoin ÷ Bitcoin's variance (the % a coin moves when Bitcoin moves 1%);
+  - *fat tails:* the share of days with a log return beyond 3 standard deviations;
+  - *spring half-life:* fit x(t+1) = φ · x(t) to the spring stretch; half-life = ln 2 ÷ (−ln φ).
+- **Checks in the notebook:** Bitcoin's Model A2 reproduces the final check; Ethereum's two models retrained for seed 42 match the saved signals; all 17 coins have complete inputs on the same days.

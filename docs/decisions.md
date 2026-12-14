@@ -224,6 +224,13 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **What would count as support (fixed now):** "yes" to question 1 or 2 needs **12 or more of the 16 other coins** in the days after. By coin-flipping, 12 of 16 happens about 4% of the time. The coins move together, so even 12 would be a lead, not proof.
 - **Everything is reported,** good or bad. Exploratory, not official.
 
+**Step 10 done (14 Dec)** in `notebooks/step10_model_A2_on_other_coins.ipynb` (numbers in [results.md](results.md)).
+- **Question 1, does the model work on other coins: no skill shown.** It beat buy-and-hold on 12 of 16 coins in the days after, which just reaches the bar. But 11 of the 16 fell and the model is mostly in cash. It beat 95% of random traders on 1 coin of 16, and lost to the 50-day trend rule on 9.
+- **Question 2, do the physics inputs help: not supported.** They passed the keep rule on 8 of 16 coins (the bar was 12); the control passed on 4.
+- **Question 3, how the coins differ:** Bitcoin is the calmest and has the slowest "spring"; the others follow it; most of 2017's top coins lost money.
+- **What was wrong with the bar:** "beats buy-and-hold on 12 of 16" is too easy in a falling market. The random-trader test should have been the bar.
+- **Status:** Model A2 stays a negative result, now on 17 coins instead of one. The 50-day trend rule stays the baseline.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
@@ -356,6 +363,6 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
   - **If news is tried again, change the question.** Don't feed it to the forest. Measure what the price did in the hours after each kind of event (an "event study"). That needs headlines with exact times and hourly prices.
   - **Follow the Fed-day lead carefully.** Bitcoin rose 1.16% on average on scheduled Fed decision days (63 days). It is one of 17 groups looked at, so treat it as a lead to test on new days, not a finding.
   - **Treat the Bitcoin-trend filter (Z1) as the main lead.** Keep the paper-trading log running. Decide in advance how long to wait and what result would drop it.
-  - **Decide whether other coins belong in the project.** The title is about Bitcoin. Z1 is about using Bitcoin's trend to trade other coins. It could be a "further work" section rather than a main result.
+  - **Decide whether other coins belong in the project.** The title is about Bitcoin. Z1 is about using Bitcoin's trend to trade other coins. It could be a "further work" section rather than a main result. *Decided 14 Dec: other coins come in as a comparison (step 10, under Decided).*
   - **Stop adding strategies to the same data.** Tonight about 30 were tried on Bitcoin and the 16 coins. Each new try makes every result harder to trust. New claims need new days.
 
