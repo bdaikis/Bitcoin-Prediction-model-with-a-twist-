@@ -395,3 +395,16 @@ Only the days after are a fair test. The timing control (section 21) is run insi
   - *fat tails:* the share of days with a log return beyond 3 standard deviations;
   - *spring half-life:* fit x(t+1) = φ · x(t) to the spring stretch; half-life = ln 2 ÷ (−ln φ).
 - **Checks in the notebook:** Bitcoin's Model A2 reproduces the final check; Ethereum's two models retrained for seed 42 match the saved signals; all 17 coins have complete inputs on the same days.
+
+## 24. Step 11: scoring the predictions themselves
+
+`notebooks/step11_physics_and_prediction_quality.ipynb` (14 Dec, exploratory). From 14 Dec the project judges the model on prediction first ([decisions.md](decisions.md)). Bitcoin only.
+
+- **What is scored:** each day's prediction (big rise, neither, big fall) against the label, known 5 days later. Model A2 against its control (section 23), 5 seeds each, using the predictions saved in step 10.
+- **Recall** for a class: of the days that class really happened, the share the model caught.
+- **Precision** for a class: of the days the model said that class, the share it was right. Compare it with the class's base rate.
+- **Balanced accuracy, the main measure:** the average of the three recalls. Guessing gives 33.3%, whatever the class sizes.
+- **Why not plain accuracy:** about 6 days in 10 are "neither", so always saying "neither" scores about 60% and has learned nothing.
+- **The verdict rule (fixed before running),** on the fair days: higher median balanced accuracy, ahead on at least 4 of 5 seeds, and a 95% range for the difference that lies above zero.
+- **The 95% range:** resample the days 5,000 times in blocks (average 20 days, because neighbouring days share most of their 5-day label), work out the score each time, and take the middle 95%. The seeds only show the forest's randomness; this shows how much the score depends on which days happened.
+- **Checks in the notebook:** the predictions are the same ones step 9 saved; the scoring function matches a 6-day example worked by hand. On made-up random predictions the same code gives about 33%, as it should.

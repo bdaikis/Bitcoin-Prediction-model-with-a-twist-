@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 14 Dec | A docs edit dropped a section heading, and a commit went out half-finished | Process | Heading restored; the edit scripts now stop the commit if any step fails |
 | 14 Dec | The bar "beats buy-and-hold on 12 of 16 coins" was too easy for a falling market | Method | Reported next to the random-trader test, which says no skill |
 | 14 Dec | Yahoo had not published the finished day 20 minutes after midnight UTC | Data | The paper-trading notebook adds nothing until the day appears, and now skips anything after a missing day |
 | 14 Dec | The AI filter's "clear win" on 16 coins came only from the years the model was designed on | Method | Found by a split check; the win is not accepted |
@@ -200,6 +201,12 @@ Finding problems is part of doing science; several of these make good Q&A answer
   - p < 0.01 described as p < 0.05.
 - **Fix:** comments and printed text corrected to match the code. No calculation changed. The as-received version is commit `652239f`.
 - **Lesson:** trust the code over the comment, and check both.
+
+### 14 Dec: a docs edit dropped a section heading, and a commit went out half-finished
+- **What happened:** an edit to `decisions.md` (by an AI assistant) replaced the heading "What the notebook does" instead of inserting text above it, so that section lost its title (commit `cf1a07b`). The next docs script then failed halfway, but the commit command still ran, so commit `2d74953` held the results page without the other docs.
+- **How it was found:** the next script checks that the text it is about to replace exists exactly once. It didn't, so the script stopped.
+- **Fix:** the heading was restored and the remaining docs were finished in the next commit.
+- **Lesson:** check each edit exists exactly once before making it, and never commit after a step that failed.
 
 ### 3 Dec: experiment advice was written before reading the 2 Dec scope
 - **What happened:** the first write-up of Dr. Raif's suggestions (by an AI assistant) recommended them for the slides, without first reading the earlier sessions. There, Bhanu had set the scope on 2 Dec: better models come after the presentation, and each team keeps to one or two tasks. The write-up also didn't warn that the experiments notebook prints the random-trader scores the hypothesis testing team was meant to produce themselves.

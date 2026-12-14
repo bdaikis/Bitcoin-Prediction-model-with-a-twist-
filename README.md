@@ -15,6 +15,8 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 
 - **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec). The group presentation (8 Dec).
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
+- **The question from 14 Dec on:** how do physics features affect a model that predicts Bitcoin swing points? Bitcoin only; prediction quality first, trading profit second.
+  - **First answer (step 11):** the physics inputs change what the model says, and on the newest days it scored better with them than without (balanced accuracy 33.7% against 29.6%). But neither version can be told apart from guessing (33.3%).
 - **Overnight search, 14 Dec** (every plan frozen before it ran):
   - **Trend strategies and futures:** none beat the 50-day trend rule on Bitcoin. Shorting lost. The trend rule with "temperature sizing" (P5) was slightly better risk-adjusted on paper.
   - **News and events, the abstract's novelty:** 44,769 headlines were scored by an AI language model (FinBERT) and added to Model A2 with market-mood and Fed-day inputs. **They made the model worse.**
@@ -112,6 +114,8 @@ notebooks/
                              Exploratory: the AI filter checked, and Bitcoin's own trend as the filter (added after seeing step 9)
   step10_model_A2_on_other_coins.ipynb
                              Exploratory: Model A2 trained on 16 other coins, and how the coins differ (plan frozen first)
+  step11_physics_and_prediction_quality.ipynb
+                             Exploratory: Model A2 with and without physics, scored on prediction quality (plan frozen first)
   paper_trading.ipynb        Paper-trading log from 13 Dec 2026: re-run this one any day
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
@@ -137,6 +141,7 @@ results/
   step9_events_and_ai/       Outputs of step 9 (not official results)
   step9b_checks_and_round4/  Outputs of step 9b (not official results)
   step10_other_coins/        Outputs of step 10, with the 170 models' saved daily signals (not official results)
+  step11_prediction_quality/ Outputs of step 11 (not official results)
 paper_trading/               The paper-trading log: positions from 13 Dec 2026, no real money
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
 docs/                        Project documentation (see the map above)

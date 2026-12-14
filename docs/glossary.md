@@ -5,9 +5,11 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | Term | What it means | Where it matters here |
 | --- | --- | --- |
 | **Ablation study** | Remove one part of a model and see how much worse it gets. The drop shows what that part was worth. | Model B is Model A with the physics inputs removed. |
+| **95% range (confidence interval)** | A range that would contain the true value about 95 times in 100. Here it is found by resampling the days many times. If the range for a difference includes zero, the difference may be luck. | Step 11: the difference in balanced accuracy is +0.2 to +8.0 points on the fair days. |
 | **Acceleration** | Change in velocity over time. Here: today's Velocity minus the Velocity 4 days ago. | A physics input in Model A. In dollars. |
 | **ATR (Average True Range)** | The average size of a day's price range over the last N days (here 14), including any jump from the previous day's close. It measures how much the price usually moves. | Sets the label's threshold: 1.5 × ATR(14). |
 | **Backtest** | Replay the past as if you had followed the model's signals, and see how much money you'd have made. | ML testing task 2: $1 from 6 Aug 2024 to 26 Aug 2026. |
+| **Balanced accuracy** | The average of the recalls of each class. With three classes, guessing gives 33%. Unlike plain accuracy, it can't be raised by always naming the most common class. | Step 11's main measure: 33.7% with physics, 29.6% without, on the fair days. |
 | **Base rate** | How often something happens anyway. A model must beat it to be useful. | 14% of test days are buy days, so buy precision has to beat 14%. |
 | **Basis** | How far a futures price is above the spot price. It shrinks to zero at the contract's expiry. | A CME short earns it; we could only measure its average, about 5% a year (step 8). |
 | **Beta** | How far one thing moves when another moves 1%. A beta of 1.1 to Bitcoin: when Bitcoin rises 1%, the coin rises about 1.1% on average. | Step 10: the 16 other coins have betas of 0.84 to 1.17. |

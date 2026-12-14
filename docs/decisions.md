@@ -253,6 +253,13 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Exploratory, no claims:** the same scores split by how hot the market was (temperature in thirds).
 - **Limits known in advance:** one coin and about 860 fair days, so only a large effect can show. The seeds measure the forest's randomness, not the market's; the resampling is there for that.
 
+**Step 11 done (14 Dec)** in `notebooks/step11_physics_and_prediction_quality.ipynb` (numbers in [results.md](results.md)).
+- **Verdict by the frozen rule: the physics inputs improve prediction on the fair days.** Balanced accuracy 33.7% against 29.6%, ahead on 5 of 5 seeds, 95% range of the difference +0.2 to +8.0.
+- **It is a narrow pass, and it needs its context.** There is no effect in the design years or over the whole period. And neither model can be told apart from guessing (33.3%): the difference is "at guessing level" against "below it".
+- **What the physics inputs clearly do** is change the model's answers: it calls "big fall" much more often.
+- **Status:** "the physics inputs affect the model; weak evidence that they help; no evidence that the model predicts swing points". This is the current answer to the project's question.
+
+## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
 - Label (swing point): the price 5 days later moves more than 1.5 × ATR.

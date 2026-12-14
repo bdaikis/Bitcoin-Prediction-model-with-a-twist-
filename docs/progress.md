@@ -32,6 +32,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Overnight plan, Stage 2: news, events and the AI feature | Model building | n/a | Done 14 Dec (exploratory). The event inputs made Model A2 worse | `notebooks/00e_get_news_sentiment.ipynb`, `notebooks/step9_events_and_ai.ipynb`, `results/step9_events_and_ai/` |
 | Overnight plan, Rounds 3 and 4: filters on the 16 coins | Model building | n/a | Done 14 Dec (exploratory). AI filter: overfitting. Bitcoin-trend filter: better on paper, not proven | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, `results/step9b_checks_and_round4/` |
 | Step 10: Model A2 on 16 other coins | Model building | n/a | Done 14 Dec (exploratory). No skill carried over; physics inputs not shown to help | `notebooks/step10_model_A2_on_other_coins.ipynb`, `results/step10_other_coins/` |
+| Step 11: physics inputs and prediction quality (Bitcoin) | Model building | n/a | Done 14 Dec (exploratory). Narrow "improve" on the fair days; neither model beats guessing | `notebooks/step11_physics_and_prediction_quality.ipynb`, `results/step11_prediction_quality/` |
 | Overnight plan, Stage 3: paper-trading log | Model building | Ongoing | Started 13 Dec 2026; Z1 and Z2 added from 14 Dec | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 
 ## Against the abstract's four commitments
@@ -41,7 +42,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | 1 | Technical-analysis features plus velocity, acceleration and spring stretch | Delivered: Model A |
 | 2 | Real-world event data as inputs (the stated novelty) | Not yet. Moved to after the pitch (decided 30 Nov). **Tested 14 Dec (step 9, exploratory):** news tone, market mood and Fed days made Model A2 worse, so they were dropped |
 | 3 | Buy, sell and hold signals, judged on profit against buy-and-hold | Signals delivered. Backtest: cross-check numbers in [results.md](results.md) |
-| 4 | Show the physics and event features improve on a baseline | Physics: Model A vs Model B, cross-check numbers in [results.md](results.md). Events: after the pitch. **14 Dec:** the event features did not improve on the baseline (step 9), and across 17 coins the physics inputs helped on about half (step 10) |
+| 4 | Show the physics and event features improve on a baseline | Physics: Model A vs Model B, cross-check numbers in [results.md](results.md). Events: after the pitch. **14 Dec:** the event features did not improve on the baseline (step 9), and across 17 coins the physics inputs helped on about half (step 10). Scored on prediction, Bitcoin only (step 11): a narrow pass on the fair days, with both versions at guessing level |
 
 ## Coming up
 
@@ -57,6 +58,8 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 14 Dec | Step 11 (plan frozen first): Model A2 with and without the physics inputs, scored on prediction. On the fair days the physics version passed the pre-set test narrowly (balanced accuracy 33.7% against 29.6%), but neither can be told apart from guessing (33.3%). The physics inputs mainly make the model call "big fall" more often. | `notebooks/step11_physics_and_prediction_quality.ipynb`, [results.md](results.md) |
+| 14 Dec | The project's question reframed: how physics features affect a model that predicts Bitcoin swing points. Bitcoin only, prediction quality first, profit second. No more tests on other coins. | [decisions.md](decisions.md) |
 | 14 Dec | Paper-trading log updated at 07:38 UTC, once Yahoo had the 13 Dec close: 117 new rows for the positions held on 14 Dec, including the first Z1 and Z2 rows (all 32 in cash, because Bitcoin is below its 50-day average). No earlier row changed. | `paper_trading/positions_log.csv` |
 | 14 Dec | Slides updated to 15: five new slides on the overnight search (shorting, news, the rejected AI-filter win, the Bitcoin-trend lead, the model on other coins), with the impact, next-steps and credits slides revised (private until shared). | [SIX1022 Model A2 slides](https://claude.ai/artifact/C2hJbBP6rjCEyVUStXT7bN) |
 | 14 Dec | Step 10 (decided 14 Dec, plan frozen first): Model A2 trained separately on 16 other coins. It beat buy-and-hold on 12 of 16 in the fair block, but passed the random-trader test on 1 and lost to the trend rule on 9. The physics inputs helped on 8 of 16. Also a table of how the coins differ. | `notebooks/step10_model_A2_on_other_coins.ipynb`, [results.md](results.md) |
