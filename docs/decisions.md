@@ -209,6 +209,21 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Checks that weaken it:** with Bitcoin's 20-day or 200-day average as the filter it did worse than the plain rule. The luck check against the 50-day rule gives p = 0.28 to 0.43.
 - **Status: Z1 and Z2 are "better on paper, not proven".** This is the strongest lead so far. It applies to other coins only (on Bitcoin, Z1 is just the 50-day rule). Both go into the paper-trading log from 14 Dec 2026.
 
+### Step 10: Model A2 on other cryptocurrencies (decided 14 Dec; plan frozen before running)
+- **Decision (14 Dec):** other coins come into the project as a **comparison**. Run the model on them, to learn about the model and about how cryptocurrencies differ from each other. This answers the open question "do other coins belong in the project?".
+- **This is not a search for a winner.** Model A2 failed its final check on Bitcoin, so it is not expected to win elsewhere. The aim is insight.
+- **What runs.** The frozen Model A2 recipe, with nothing changed and no per-coin settings, trained separately on each of the 16 coins of the panel and on Bitcoin (17 in all):
+  - the same 8 inputs, first-touch label (5 days, ± 1.5 × ATR(14)), 500-tree Random Forest, learning from 20 Oct 2019, retrained every 91 days with a 5-day gap, 5 seeds, hold 1 day after a buy, 0.1% fee;
+  - tested on 19 Oct 2020 – 12 Dec 2026;
+  - **the control:** the same recipe without the four physics inputs (velocity, acceleration, spring stretch, temperature).
+- **Three questions, fixed now:**
+  1. **Does the model work on other coins?** For each coin: Model A2 against buy-and-hold and against the 50-day trend rule, buy precision against its base rate, and the random-trader test.
+  2. **Do the physics inputs help?** For each coin: Model A2 against its control, with the usual keep rule (higher median money and ahead on at least 4 of 5 seeds).
+  3. **How do the coins differ?** A table of each coin's properties: temperature (volatility), how closely it moves with Bitcoin, how often big swings happen, fat tails, and the half-life of its "spring" (how fast the price returns to its 25-day average). Plus which inputs the forest relied on for each coin.
+- **The fair block.** Model A2's recipe was chosen by looking at Bitcoin up to 29 Jul 2024, and the coins move with Bitcoin. So every result is split into the design years and the days after. **Headline counts come from the days after (30 Jul 2024 – 12 Dec 2026).**
+- **What would count as support (fixed now):** "yes" to question 1 or 2 needs **12 or more of the 16 other coins** in the days after. By coin-flipping, 12 of 16 happens about 4% of the time. The coins move together, so even 12 would be a lead, not proof.
+- **Everything is reported,** good or bad. Exploratory, not official.
+
 ## What the notebook does (facts checked from the file)
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
 - Date range: 1 Sep 2019 to 1 Sep 2026. Train ≈ Oct 2019 – early Aug 2024 (~1,750 days); test ≈ Aug 2024 – end Aug 2026 (~750 days).
