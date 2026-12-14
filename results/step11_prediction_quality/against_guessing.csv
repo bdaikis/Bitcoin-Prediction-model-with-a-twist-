@@ -1,0 +1,7 @@
+,,balanced accuracy % (average of seeds),95% range,compared with guessing (33.3%)
+fair days,Model A2 (with physics),33.6,28.5 to 38.6,cannot be told apart
+fair days,Control (no physics),29.5,25.3 to 33.7,cannot be told apart
+design years,Model A2 (with physics),34.4,29.4 to 39.7,cannot be told apart
+design years,Control (no physics),35.4,30.6 to 40.4,cannot be told apart
+whole,Model A2 (with physics),34.7,30.7 to 38.6,cannot be told apart
+whole,Control (no physics),33.8,30.1 to 37.4,cannot be told apart

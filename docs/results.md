@@ -621,6 +621,37 @@ From `notebooks/step10_model_A2_on_other_coins.ipynb`, run on 14 Dec. The plan a
 
 Full tables: `results/step10_other_coins/`.
 
+## Step 11: do the physics inputs change how well the model predicts? (exploratory)
+
+From `notebooks/step11_physics_and_prediction_quality.ipynb`, run on 14 Dec. Bitcoin only. The measure and the verdict rule were pushed first ([decisions.md](decisions.md)). Model A2 against its control (no physics inputs), scored on the label (big rise / neither / big fall), median of 5 seeds.
+
+| Balanced accuracy (guessing = 33.3%) | Model A2 (with physics) | Control (no physics) | Seeds where A2 is ahead | 95% range of the difference | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| **Fair days,** 30 Jul 2024 – 12 Dec 2026 (861 days) | 33.7% | 29.6% | 5 of 5 | +0.2 to +8.0 | improve |
+| Design years, 19 Oct 2020 – 29 Jul 2024 (1,380 days) | 34.7% | 35.5% | 1 of 5 | −4.5 to +2.2 | no measurable effect |
+| Whole period (2,241 days) | 34.9% | 33.8% | 5 of 5 | −1.8 to +3.6 | no measurable effect |
+
+**Fair days in detail** (base rates: big rise 17.3%, big fall 18.8%, neither 63.9%):
+
+| Measure | Model A2 (with physics) | Control (no physics) |
+| --- | --- | --- |
+| Plain accuracy | 32.6% | 34.5% |
+| Big rise: precision / recall / times said | 18.9% / 16.8% / 133 | 15.3% / 16.1% / 156 |
+| Big fall: precision / recall / times said | 17.9% / 53.7% / 487 | 14.7% / 32.1% / 355 |
+| Neither: precision / recall / times said | 68.8% / 30.7% / 241 | 63.1% / 39.8% / 350 |
+
+**What it shows:**
+- **The frozen verdict is "improve", narrowly.** The 95% range of the difference starts at +0.2, and the effect is absent in the design years and over the whole period.
+- **Neither model can be told apart from guessing** (added after seeing the verdict). Fair days: Model A2 33.6% (95% range 28.5% to 38.6%), control 29.5% (25.3% to 33.7%). The same holds in the design years and over the whole period.
+- **The physics inputs change what the model says.** It calls "big fall" on 487 of 861 fair days against 355, and "neither" less often. Its higher recall for falls comes mostly from saying "fall" more.
+- **Precision stays near the base rates** with physics, and slightly below them without.
+- **The two models agree on 72% of fair days** (78% in the design years). On the days they disagree the control is right more often (450 against 367, 5 seeds added), because it says "neither" more.
+- **Temperature thirds (exploratory):** on the fair days Model A2 led by 2.6 to 4.0 points in each third; in the design years it led only in the hot third.
+
+**How to describe it:** the physics inputs change the model's habits, and on the newest days the model with them scored better than the one without. But that is the difference between guessing level and below it. There is no evidence yet that either model predicts Bitcoin swing points.
+
+Full tables: `results/step11_prediction_quality/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).
