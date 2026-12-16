@@ -80,6 +80,7 @@ data/
   macro_daily.csv            VIX, US dollar index, S&P 500, 10-year US yield
   fear_greed.csv             Crypto Fear & Greed Index, daily
   event_calendar.csv         Scheduled Fed decision days, 2019-2026
+  btc_hourly_binance.csv.gz  Hourly Bitcoin bars with buy-side volume, Aug 2017 to Nov 2026 (Binance public files), with a notes file
   market_and_event_data_notes.txt
                              Sources, dates and fingerprints for the seven items above
   news_sentiment_daily.csv   News tone per day: number of Bitcoin headlines and the sum of their FinBERT scores
@@ -119,6 +120,7 @@ notebooks/
                              Exploratory: Model A2 trained on 16 other coins, and how the coins differ (plan frozen first)
   step11_physics_and_prediction_quality.ipynb
                              Exploratory: Model A2 with and without physics, scored on prediction quality (plan frozen first)
+  00f_get_hourly_data.ipynb  Downloads the hourly Bitcoin bars and checks them (already run; don't re-run)
   step12_better_model_A4.ipynb
                              Exploratory: a search for a better swing-point model, scored once on kept-back days (plan frozen first)
   paper_trading.ipynb        Live demo: logs Model A2's daily Bitcoin prediction and paper positions; re-run this one any day

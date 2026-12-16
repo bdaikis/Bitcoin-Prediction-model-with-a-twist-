@@ -352,6 +352,38 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The reason changes.** They lowered the trading result, but prediction quality did not measurably change, and nine columns of slow random noise did the same damage. So the test showed "more slow columns, same data", not "news is harmful".
 - **For any future input:** run a noise control next to it.
 
+### Step 13: new information, and a narrower question (decided 16 Dec; plan frozen before running)
+
+- **Decision (16 Dec):** try both directions from the open list: inputs that are not made from daily prices, and the narrower question "is a big move coming, either way?".
+- **Two questions, scored separately.**
+  - **Which first?** (as before): big rise, big fall or neither. Balanced accuracy over three outcomes; guessing gives 33.3%.
+  - **Swing or not?** (new): does a big move come within 5 days, in either direction? It is the same label with rise and fall merged. Balanced accuracy over two outcomes; guessing gives 50%.
+- **New data, saved as a new file:** hourly Bitcoin bars with buy-side volume from Binance's public files, Aug 2017 – Nov 2026 (`data/btc_hourly_binance.csv.gz`). Funding rates were already in `data/funding_daily.csv` (from 2020).
+- **The families of new inputs.** Each is built from one day's data and known at that day's close.
+
+  | Family | Inputs | The plain idea | Exists from |
+  | --- | --- | --- | --- |
+  | Hourly shape (4) | today's hourly volatility ÷ its 14-day average; how straight the day's path was (net move ÷ total hourly movement); the last 6 hours' move in units of the day's volatility; the biggest hourly move against the day's typical one | *How* the price moved during the day, which the daily row hides | Oct 2017 |
+  | Buying pressure (3) | share of the day's volume bought by takers; the same over 7 days; average trade size against its 20-day median | Who was pushing: buyers or sellers, small or large | Oct 2017 |
+  | Funding (3) | today's funding rate; its 7-day average; the 7-day average minus the 30-day average | What futures traders pay to stay long: a measure of crowding | Feb 2020 |
+  | Heat and squeeze (4), for "swing or not" only | as in step 12 | Made for exactly this question. It was dropped in step 12 for "which first" and is not retried there | 2015 |
+
+- **The starting model** for both questions is Model A4's 10 inputs with the same forest.
+- **Each family is tested on its own** against the starting model, on the same development days (walk-forward test days up to 29 Jul 2024; from Oct 2018 for the hourly families and heat, from Feb 2021 for funding).
+- **The keep rule, stricter than before.** A family is kept only if all three hold on the development days:
+  1. the median balanced accuracy over 5 seeds is higher than the starting model's;
+  2. it is ahead on at least 4 of 5 seeds;
+  3. it also beats a **noise control**: the same number of columns of slow random numbers, tried three times. The family's median must be above all three.
+- **Why the noise control:** the news diagnosis showed that adding columns changes a model even when the columns are random. A family must do better than that.
+- **The finished models:** Model A4's inputs plus every kept family, learning from the first day all its inputs exist. **Model A5** answers "which first?" (only if a family is kept; otherwise Model A4 stands and nothing new is scored). **Model S1** answers "swing or not?".
+- **Kept-back days: 30 Jul 2024 – 30 Nov 2026,** scored once per finished model. They end on 30 Nov because the hourly and funding files do.
+- **Honest limit:** these days were already used once, for Model A4. We know both earlier models sat at guessing level there for "which first?". Nothing about "swing or not?" or about the new inputs has been looked at on them.
+- **Targets, fixed now.**
+  - **Model A5** ("which first?"): the same three conditions as Model A4's target.
+  - **Model S1** ("swing or not?"): (1) its balanced accuracy has a 95% range wholly above 50%; (2) its "swing" calls are right more often than the base rate, with a 95% range for that gap above zero.
+- **The physics comparison:** each finished model is also scored without its physics inputs.
+- **Known in advance:** development days for funding are short (about 3.5 years), so that family is tested with less power.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
@@ -395,7 +427,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 
 ## Open (suggested, not yet adopted)
 
-- **After step 12: where a better model could come from (suggestions, 16 Dec; group to decide).** Re-mixing daily prices and volume has now been tried about 40 ways without beating guessing on recent days. Three directions that bring something new:
+- **After step 12: where a better model could come from (suggestions, 16 Dec).** *The first two are being tried in step 13 (see Decided); "let the model forget" is still open.* Re-mixing daily prices and volume has now been tried about 40 ways without beating guessing on recent days. Three directions that bring something new:
   - **New information, not new arithmetic.** Inputs that are not made from daily price and volume: what futures traders are paying to hold positions (the funding rate, already in `data/funding_daily.csv` from 2020), or prices by the hour instead of by the day.
   - **A narrower question.** "Will a big move come in the next 5 days, either way?" is about volatility, which is easier to predict than direction. It is still a swing-point prediction, but the group must agree it answers the project's question.
   - **Let the model forget.** The model predicted well in 2016–2020 and not since. A model that learns only from the last few years, or weights recent days more, may fit today's market better.
