@@ -346,6 +346,12 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The physics inputs again separated "at guessing level" from "below it"** on the kept-back days (+4.3 points, 95% range +1.0 to +7.6).
 - **Status:** Model A2 stays the model in the demo. Model A4 is recorded, not adopted. The kept-back days have now been used once for this model family; a second model scored on them is no longer a clean test.
 
+**Step 9 re-read (16 Dec):** a diagnosis of why the news and event inputs did not help is in [why_news_did_not_help.md](why_news_did_not_help.md).
+
+- **The decision stands:** the nine event inputs stay out of the model. Nothing shows that they help.
+- **The reason changes.** They lowered the trading result, but prediction quality did not measurably change, and nine columns of slow random noise did the same damage. So the test showed "more slow columns, same data", not "news is harmful".
+- **For any future input:** run a noise control next to it.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
@@ -484,7 +490,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
     - the 2024–2026 and Sep–Dec 2026 days have now been looked at, so a clean check means **paper trading forward** from 13 Dec 2026.
   - **No real money.** Check what Malaysia's Securities Commission allows before ever using an exchange: offshore leveraged exchanges are often not authorised there.
 - **After the overnight search: what next? (suggestions, 14 Dec; group to decide)**
-  - **Tell the news result as it is.** The abstract's novelty was tested with a frozen plan and it made the model worse. Say so, with the limits: headlines only, one source, daily data, news counted a day late.
+  - **Tell the news result as it is.** *Corrected 16 Dec: it lowered the trading result, did not measurably change prediction quality, and random noise columns did the same; see [why_news_did_not_help.md](why_news_did_not_help.md).* The abstract's novelty was tested with a frozen plan and it made the model worse. Say so, with the limits: headlines only, one source, daily data, news counted a day late.
   - **If news is tried again, change the question.** Don't feed it to the forest. Measure what the price did in the hours after each kind of event (an "event study"). That needs headlines with exact times and hourly prices.
   - **Follow the Fed-day lead carefully.** Bitcoin rose 1.16% on average on scheduled Fed decision days (63 days). It is one of 17 groups looked at, so treat it as a lead to test on new days, not a finding.
   - **Treat the Bitcoin-trend filter (Z1) as the main lead.** Keep the paper-trading log running. Decide in advance how long to wait and what result would drop it.

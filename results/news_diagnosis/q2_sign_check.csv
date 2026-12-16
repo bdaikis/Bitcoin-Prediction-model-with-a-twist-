@@ -1,0 +1,10 @@
+,"rise share, high - low (pp)","fall share, high - low (pp)",rank corr with next-5-day return
+FNG,+++  (1 of 3 ranges exclude zero),++-  (0 of 3 ranges exclude zero),+++  (0 of 3 ranges exclude zero)
+FNG_chg7,++-  (1 of 3 ranges exclude zero),-+-  (0 of 3 ranges exclude zero),+--  (0 of 3 ranges exclude zero)
+News_tone7,--+  (0 of 3 ranges exclude zero),++-  (1 of 3 ranges exclude zero),--+  (1 of 3 ranges exclude zero)
+News_tone_chg,-+-  (1 of 3 ranges exclude zero),++-  (0 of 3 ranges exclude zero),-+-  (0 of 3 ranges exclude zero)
+VIX_rel,+++  (0 of 3 ranges exclude zero),--+  (0 of 3 ranges exclude zero),++-  (0 of 3 ranges exclude zero)
+DXY_ret20,--+  (0 of 3 ranges exclude zero),-++  (1 of 3 ranges exclude zero),+--  (0 of 3 ranges exclude zero)
+SPX_ret20,++-  (0 of 3 ranges exclude zero),+-+  (0 of 3 ranges exclude zero),-+-  (0 of 3 ranges exclude zero)
+Rate_chg20,+-+  (0 of 3 ranges exclude zero),++-  (1 of 3 ranges exclude zero),+-+  (0 of 3 ranges exclude zero)
+Event_tomorrow,+--  (0 of 3 ranges exclude zero),--+  (1 of 3 ranges exclude zero),+--  (0 of 3 ranges exclude zero)

@@ -1,0 +1,10 @@
+,most related A2 input,rank corr,"R^2 from A2 inputs, blocked folds %"
+FNG,MACD_12_26_9,0.79,56.6
+FNG_chg7,MACDh_12_26_9,0.6,40.5
+News_tone7,MACD_12_26_9,0.55,29.3
+News_tone_chg,MACDh_12_26_9,0.48,21.8
+VIX_rel,MACD_12_26_9,-0.33,-27.0
+DXY_ret20,RSI_14,-0.2,-25.3
+SPX_ret20,MACDs_12_26_9,0.42,-16.4
+Rate_chg20,MACDs_12_26_9,0.14,-21.0
+Event_tomorrow,RSI_14,0.02,-4.6

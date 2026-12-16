@@ -341,7 +341,7 @@ Its control drops every physics input.
 
 1. **Collect.** `scripts/collect_google_news.py` asks Google News for "bitcoin" headlines, one day at a time, from 1 Jul 2019 to 12 Dec 2026. Every date is asked for twice. After removing duplicates there are 44,769 headlines.
 2. **Score.** FinBERT, a language model trained on financial news, reads each headline and gives the chances that it is positive, negative or neutral. **Score = chance positive − chance negative** (−1 to +1).
-3. **Time it safely.** About 97 in 100 headlines carry only a date (midnight US Pacific time), so they could have appeared after our day's close. They count **one day later**. Headlines with an exact time count on their own UTC day.
+3. **Time it safely.** About 96 in 100 headlines carry only a date (midnight US Pacific time), so they could have appeared after our day's close. They count **one day later**. Headlines with an exact time count on their own UTC day.
 4. **Save.** `data/news_sentiment_daily.csv` holds, for each day, the number of headlines and the sum of their scores.
 
 **Why FinBERT and not a chatbot:** it runs on a laptop for free, gives the same answer every time, and has never seen a Bitcoin price chart. A large chatbot may "remember" what happened next, which would be a hidden look-ahead.

@@ -505,7 +505,7 @@ From `notebooks/00e_get_news_sentiment.ipynb` and `notebooks/step9_events_and_ai
 
 - 2,722 daily requests to Google News for "bitcoin", 1 Jul 2019 – 12 Dec 2026; 83,006 headlines returned; **44,769** after removing duplicates.
 - Headlines per day: about 6 in 2019–2020, 38 in 2026.
-- About 97 in 100 headlines carry only a date, so they count one day late.
+- About 96 in 100 headlines carry only a date (95.6% after removing duplicates), so they count one day late.
 - FinBERT's average score was −0.03; 54% of headlines are close to neutral (within ±0.2).
 - The 7-day tone was −0.10 in the week of the March 2020 crash, −0.19 after the May 2021 crash and −0.29 in the FTX week, against an average of −0.02.
 
@@ -521,6 +521,7 @@ From `notebooks/00e_get_news_sentiment.ipynb` and `notebooks/step9_events_and_ai
 Buy-and-hold $4.05; 50-day trend rule $14.29.
 
 - **Dropped by the frozen keep rule:** Model A3 was behind Model A2 on 5 of 5 seeds, over the whole period and in each of the three stretches.
+- **How to read this (added 16 Dec, from [why_news_did_not_help.md](why_news_did_not_help.md)):** the event inputs lowered the *money*, not the *prediction score*. Balanced accuracy on the fair days was 33.1% for A3 against 33.7% for A2 (difference −0.5 points, 95% range −4.4 to +3.6). Nine columns of slow random noise in place of the event inputs left $1.72 to $2.43, the same damage. So "news made the model worse" is too strong: this test cannot tell news from noise.
 - **The forest used the event inputs** (42% of its importance; the Fed-day flag 0.0%), but using them did not pay.
 - **Model A2's $6.96 is not a win.** Most of it comes from its design years (to 29 Jul 2024). After them it lost to buy-and-hold (the final check).
 
@@ -753,7 +754,7 @@ These are draft points for the documentation team's limitations list. The reason
 - **Price source:** Yahoo's BTC-USD is an average across many exchanges (from CoinMarketCap), not one exchange's tradeable price.
 - **The 5-day label overlaps the train/test boundary slightly** (a small effect over about 2,500 days).
 - **The first ~10 weeks of training data have unsettled inputs.** `data/btc_daily.csv` starts on 1 Sep 2019, so RSI, MACD and ATR are still settling in Oct–Dec 2019 (up to about 14–25% off). This affects Models A and B; Model A2 calculates its inputs from the 2014 file instead (13 Dec).
-- **Event and news data aren't in Models A and B.** They were tested after the pitch (step 9, 14 Dec) and made Model A2 worse. That test used headlines only, one news source, and news counted a day late.
+- **Event and news data aren't in Models A and B.** They were tested after the pitch (step 9, 14 Dec): Model A2's trading result fell, but its prediction quality did not measurably change. That test used headlines only, one news source, and news counted a day late, and it could not tell news from random noise columns.
 - **These are learning models, not ready for trading.**
 
 ## Don't quote

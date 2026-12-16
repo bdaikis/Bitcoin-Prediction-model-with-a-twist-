@@ -1,0 +1,17 @@
+seed 42 done in 371 s
+seed 1 done in 381 s
+                              design years: change in balanced accuracy (pp)  fair days: change in balanced accuracy (pp)  whole: change in balanced accuracy (pp)
+shuffled in the test quarter                                                                                                                                      
+all 9 event columns                                                    -1.62                                        -2.89                                    -2.30
+4 sentiment columns                                                    -1.22                                        -2.50                                    -1.86
+5 market-mood columns                                                  -1.07                                        -0.51                                    -0.85
+the 8 Model A2 columns                                                 -0.23                                        -0.95                                    -0.77
+FNG                                                                     0.07                                         0.09                                     0.08
+FNG_chg7                                                               -0.02                                        -0.68                                    -0.31
+News_tone7                                                             -0.94                                        -2.31                                    -1.59
+News_tone_chg                                                          -0.19                                        -0.42                                    -0.26
+VIX_rel                                                                -1.45                                        -0.68                                    -1.19
+DXY_ret20                                                               0.43                                        -0.47                                     0.10
+SPX_ret20                                                              -0.01                                        -0.48                                    -0.20
+Rate_chg20                                                              0.38                                        -0.48                                     0.10
+Event_tomorrow                                                          0.00                                        -0.01                                    -0.00

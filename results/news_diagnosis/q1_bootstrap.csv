@@ -1,0 +1,22 @@
+,,,point (mean of seeds),95% low,95% high,seeds behind A2,resamples diff>=0 %
+design years,A2,vs guessing 33.3%,34.38,29.4,39.7,,
+design years,A3,vs guessing 33.3%,34.07,29.4,38.6,,
+design years,A2 + sentiment,vs guessing 33.3%,34.98,30.3,39.9,,
+design years,A2 + market mood,vs guessing 33.3%,34.87,30.0,39.6,,
+design years,A3,minus A2,-0.31,-4.0,3.3,3.0,43.1
+design years,A2 + sentiment,minus A2,0.6,-2.2,3.6,0.0,66.0
+design years,A2 + market mood,minus A2,0.49,-3.2,4.0,1.0,59.5
+fair days,A2,vs guessing 33.3%,33.61,28.5,38.6,,
+fair days,A3,vs guessing 33.3%,33.11,28.4,38.2,,
+fair days,A2 + sentiment,vs guessing 33.3%,33.79,29.3,38.6,,
+fair days,A2 + market mood,vs guessing 33.3%,30.91,26.1,36.2,,
+fair days,A3,minus A2,-0.5,-4.4,3.6,5.0,41.6
+fair days,A2 + sentiment,minus A2,0.18,-3.8,4.3,2.0,52.9
+fair days,A2 + market mood,minus A2,-2.7,-5.2,-0.1,5.0,1.9
+whole,A2,vs guessing 33.3%,34.71,30.7,38.6,,
+whole,A3,vs guessing 33.3%,34.1,30.5,37.7,,
+whole,A2 + sentiment,vs guessing 33.3%,34.96,31.3,38.6,,
+whole,A2 + market mood,vs guessing 33.3%,33.96,30.3,37.7,,
+whole,A3,minus A2,-0.61,-3.4,2.2,5.0,34.8
+whole,A2 + sentiment,minus A2,0.25,-2.1,2.8,1.0,58.2
+whole,A2 + market mood,minus A2,-0.75,-3.3,1.9,4.0,28.1

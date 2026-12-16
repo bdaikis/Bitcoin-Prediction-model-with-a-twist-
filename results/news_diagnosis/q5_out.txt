@@ -1,0 +1,34 @@
+seed 42 | A2: whole BA 34.89, design 34.69, fair 33.72, train 67.5 | saved match: True | 42.0 s
+seed 42 | A3: whole BA 34.38, design 34.40, fair 33.23, train 74.6 | saved match: True | 61.0 s
+seed 42 | A2 + sentiment: whole BA 34.41, design 34.75, fair 32.76, train 71.0 | saved match: True | 40.5 s
+seed 42 | A2 + market mood: whole BA 33.76, design 35.10, fair 30.01, train 74.2 | saved match: True | 47.3 s
+seed 42 | event inputs only (9): whole BA 33.19, design 33.44, fair 33.02, train 73.9 | saved match: - | 47.5 s
+seed 42 | A2 + 9 white-noise columns (draw 1): whole BA 33.85, design 32.89, fair 33.82, train 70.4 | saved match: - | 42.2 s
+seed 42 | A2 + 9 shuffled real inputs (draw 1): whole BA 34.41, design 33.59, fair 34.20, train 70.0 | saved match: - | 50.5 s
+seed 42 | A2 + 9 real inputs slid by 2109 days (draw 1): whole BA 33.80, design 32.74, fair 35.35, train 76.0 | saved match: - | 36.8 s
+seed 42 | A2 + 9 white-noise columns (draw 2): whole BA 35.52, design 35.41, fair 34.31, train 70.5 | saved match: - | 68.8 s
+seed 42 | A2 + 9 shuffled real inputs (draw 2): whole BA 35.06, design 35.64, fair 32.82, train 71.0 | saved match: - | 47.1 s
+seed 42 | A2 + 9 real inputs slid by 893 days (draw 2): whole BA 34.10, design 34.68, fair 32.73, train 75.1 | saved match: - | 34.5 s
+seed 42 | A2 + 9 white-noise columns (draw 3): whole BA 34.81, design 34.00, fair 34.31, train 70.7 | saved match: - | 43.0 s
+seed 42 | A2 + 9 shuffled real inputs (draw 3): whole BA 34.18, design 33.74, fair 33.00, train 69.8 | saved match: - | 53.7 s
+seed 42 | A2 + 9 real inputs slid by 1686 days (draw 3): whole BA 36.46, design 36.12, fair 35.68, train 76.1 | saved match: - | 34.5 s
+seed 42 | A2 + 9 slow-noise columns, autocorr 0.96 (draw 1): whole BA 35.30, design 34.67, fair 36.77, train 76.8 | saved match: - | 66.7 s
+seed 42 | A2 + 9 slow-noise columns, autocorr 0.96 (draw 2): whole BA 34.71, design 33.99, fair 34.88, train 76.5 | saved match: - | 50.1 s
+seed 42 | A2 + 9 slow-noise columns, autocorr 0.96 (draw 3): whole BA 32.86, design 33.79, fair 31.16, train 76.1 | saved match: - | 43.9 s
+seed 1 | A2: whole BA 34.96, design 34.79, fair 33.72, train 67.5 | saved match: True | 62.7 s
+seed 1 | A3: whole BA 34.31, design 34.45, fair 33.08, train 74.8 | saved match: True | 50.6 s
+seed 1 | A2 + sentiment: whole BA 35.24, design 35.15, fair 34.39, train 70.8 | saved match: True | 35.1 s
+seed 1 | A2 + market mood: whole BA 33.68, design 34.49, fair 30.76, train 74.1 | saved match: True | 32.0 s
+seed 1 | event inputs only (9): whole BA 32.71, design 32.77, fair 32.87, train 73.7 | saved match: - | 34.8 s
+seed 1 | A2 + 9 white-noise columns (draw 1): whole BA 33.86, design 32.87, fair 33.82, train 70.2 | saved match: - | 35.1 s
+seed 1 | A2 + 9 shuffled real inputs (draw 1): whole BA 34.52, design 34.33, fair 33.12, train 69.8 | saved match: - | 32.7 s
+seed 1 | A2 + 9 real inputs slid by 2109 days (draw 1): whole BA 35.31, design 34.35, fair 37.00, train 76.1 | saved match: - | 33.6 s
+seed 1 | A2 + 9 white-noise columns (draw 2): whole BA 35.30, design 35.32, fair 34.01, train 70.1 | saved match: - | 34.4 s
+seed 1 | A2 + 9 shuffled real inputs (draw 2): whole BA 35.15, design 35.39, fair 33.52, train 70.8 | saved match: - | 35.6 s
+seed 1 | A2 + 9 real inputs slid by 893 days (draw 2): whole BA 34.24, design 34.64, fair 32.87, train 75.2 | saved match: - | 34.2 s
+seed 1 | A2 + 9 white-noise columns (draw 3): whole BA 34.83, design 34.04, fair 34.25, train 70.2 | saved match: - | 35.0 s
+seed 1 | A2 + 9 shuffled real inputs (draw 3): whole BA 34.35, design 33.43, fair 34.23, train 69.7 | saved match: - | 32.6 s
+seed 1 | A2 + 9 real inputs slid by 1686 days (draw 3): whole BA 37.03, design 36.39, fair 36.87, train 76.1 | saved match: - | 34.3 s
+seed 1 | A2 + 9 slow-noise columns, autocorr 0.96 (draw 1): whole BA 35.76, design 35.50, fair 36.79, train 76.8 | saved match: - | 32.5 s
+seed 1 | A2 + 9 slow-noise columns, autocorr 0.96 (draw 2): whole BA 33.96, design 32.98, fair 34.69, train 76.4 | saved match: - | 34.5 s
+seed 1 | A2 + 9 slow-noise columns, autocorr 0.96 (draw 3): whole BA 34.60, design 34.95, fair 33.93, train 76.3 | saved match: - | 35.3 s

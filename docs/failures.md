@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 16 Dec | "News made the model worse" was too strong a conclusion | Method | Corrected: the money fell, the prediction score did not; random noise did the same damage |
 | 16 Dec | A longer history and 14 intuitive new inputs did not give a better model | Method | Reported as a negative result; the model predicted well only in older years |
 | 16 Dec | A markdown auto-fix rewrote a formula as if it were a broken link | Documentation | Caught by reading the diff; formula restored |
 | 14 Dec | A docs edit dropped a section heading, and a commit went out half-finished | Process | Heading restored; the edit scripts now stop the commit if any step fails |
@@ -40,6 +41,16 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 ## Look-ahead and method traps
 
+### 16 Dec: "news made the model worse" was too strong a conclusion
+
+- **What was claimed (14 Dec):** adding nine news and event inputs made Model A2 worse, because $1 became $2.63 instead of $6.96, and the forest "used" the new inputs (42% of its importance).
+- **What a closer look showed** ([why_news_did_not_help.md](why_news_did_not_help.md)):
+  - The prediction score did not measurably change: 33.1% balanced accuracy against 33.7% on the fair days.
+  - Nine columns of slow random noise, which cannot know anything, did the same damage to the money ($1.72 to $2.43) and got even more importance (49%).
+  - Model A2's money came from a recipe picked on its design years. Almost any change to it, even noise, makes the money look worse.
+- **Also found:** the news tone follows the price. It is tied to yesterday's and today's move (correlation +0.18) and not to tomorrow's (+0.02).
+- **Lesson:** when testing a new input, run a noise control next to it. "The model got worse" means little until you know what adding useless columns does. And a forest's importance shows what it split on, not what was useful.
+
 ### 16 Dec: a longer history and 14 intuitive new inputs did not give a better model
 
 - **What happened:** step 12 tried seven ideas that all sound sensible (is the market heating up, day of the week, volume, trend, place in the range, two forests, a steadier forest). Only volume passed the keep rule, by 0.4 points. The finished Model A4 scored the same as Model A2 on the kept-back days, at guessing level.
@@ -62,6 +73,8 @@ Finding problems is part of doing science; several of these make good Q&A answer
 - **Lesson:** freezing a plan stops you changing your mind after seeing results. It does not make the plan right. A test window must only hold days that had no part in building the thing being tested, and "different coins" are not "different days".
 
 ### 14 Dec: news and event inputs made the model worse
+
+*Corrected on 16 Dec: see the entry "news made the model worse was too strong a conclusion" above.*
 
 - **What happened:** nine inputs (news tone from an AI language model, Fear & Greed, VIX, dollar, S&P 500, interest rates, Fed days) were added to Model A2. Final money fell from $6.96 to $2.63, behind on 5 of 5 seeds.
 - **Why (likely):** more inputs for the same number of days give a forest more ways to fit noise. The forest gave the new inputs 42% of its importance, so it did use them; the patterns just didn't repeat. Slow inputs such as interest rates can also act like a calendar, telling the forest *which period it is in* rather than what comes next.
@@ -92,7 +105,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
   - GDELT, the news database planned for headlines, rate-limited every request from this session.
   - The official pages for US inflation (CPI) release dates refused or dropped every request.
 - **What we did:**
-  - **Headlines:** they come from Google News instead. About 97 in 100 of its headlines carry only a date, not a time. Those are counted one day late to be safe, so the news tone is about a day old.
+  - **Headlines:** they come from Google News instead. About 96 in 100 of its headlines carry only a date, not a time. Those are counted one day late to be safe, so the news tone is about a day old.
   - **CPI days:** dropped. The dates were not typed from memory, because wrong dates would quietly spoil the test.
 
 ### 13 Dec: Model A2's gains on the training years vanished on new days

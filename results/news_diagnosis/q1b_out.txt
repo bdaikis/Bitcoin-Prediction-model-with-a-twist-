@@ -1,0 +1,48 @@
+A. $1 became, median of 5 seeds (same rule as step 9)
+                               $1 became (median)   min   max
+design years A2                              6.79  5.46  7.83
+             A3                              3.39  2.75  4.23
+             A2 + sentiment                  3.71  3.31  3.75
+             A2 + market mood                4.94  4.17  5.24
+             buy-and-hold                    5.69   NaN   NaN
+fair days    A2                              1.03  1.00  1.18
+             A3                              0.76  0.72  0.84
+             A2 + sentiment                  0.75  0.74  0.83
+             A2 + market mood                0.94  0.89  1.13
+             buy-and-hold                    0.72   NaN   NaN
+whole        A2                              6.96  5.46  8.42
+             A3                              2.63  1.99  3.29
+             A2 + sentiment                  2.81  2.47  3.08
+             A2 + market mood                4.75  3.87  5.50
+             buy-and-hold                    4.05   NaN   NaN
+
+B. Block bootstrap of the daily log-growth gap (5-seed average returns), 5000 resamples, mean block 20 days
+  design years: A3 minus A2, total log growth -0.66 (95% range -1.39 to +0.04); resamples where A3 is ahead: 3.5%
+  design years: A2 + sentiment minus A2, total log growth -0.61 (95% range -1.28 to +0.01); resamples where A2 + sentiment is ahead: 2.8%
+  design years: A2 + market mood minus A2, total log growth -0.30 (95% range -1.00 to +0.41); resamples where A2 + market mood is ahead: 19.6%
+  fair days: A3 minus A2, total log growth -0.34 (95% range -0.68 to -0.02); resamples where A3 is ahead: 1.8%
+  fair days: A2 + sentiment minus A2, total log growth -0.33 (95% range -0.73 to +0.04); resamples where A2 + sentiment is ahead: 4.1%
+  fair days: A2 + market mood minus A2, total log growth -0.08 (95% range -0.38 to +0.22); resamples where A2 + market mood is ahead: 29.2%
+  whole: A3 minus A2, total log growth -1.00 (95% range -1.79 to -0.22); resamples where A3 is ahead: 0.6%
+  whole: A2 + sentiment minus A2, total log growth -0.94 (95% range -1.71 to -0.22); resamples where A2 + sentiment is ahead: 0.4%
+  whole: A2 + market mood minus A2, total log growth -0.40 (95% range -1.13 to +0.40); resamples where A2 + market mood is ahead: 15.1%
+
+C. Which days make the gap? Days where A2 holds Bitcoin and A3 does not, and the other way round (seed by seed, then averaged)
+                           days (avg of seeds)  avg next-day return %  sum of next-day returns, % points
+design years both buy                    325.0                  0.474                              153.8
+             only A2 buys                126.0                  0.605                               74.8
+             only A3 buys                 66.0                  0.037                                2.2
+             neither buys                863.0                  0.020                               17.3
+fair days    both buy                     74.0                  0.025                                1.7
+             only A2 buys                 60.0                  0.281                               16.9
+             only A3 buys                 67.0                 -0.244                              -16.2
+             neither buys                665.0                 -0.013                               -8.9
+whole        both buy                    399.0                  0.391                              155.5
+             only A2 buys                186.0                  0.498                               91.7
+             only A3 buys                133.0                 -0.106                              -14.0
+             neither buys               1528.0                  0.005                                8.5
+
+D. The biggest single days: share of Bitcoin's whole-period log growth that came from its 20 best days
+  total log growth 1.42; 20 best days sum to 2.13; 20 worst days sum to -2.43 (of 2246 days)
+  A2: held Bitcoin on 46% of the 20 best days and 30% of the 20 worst days
+  A3: held Bitcoin on 30% of the 20 best days and 20% of the 20 worst days

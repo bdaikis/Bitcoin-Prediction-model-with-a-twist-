@@ -1,0 +1,22 @@
+corr of delayed and not-delayed inputs: tone7 0.948, tone_chg 0.746
+seed 42 | A3 (news one day late, as used): whole BA 34.38, fair 33.23, $ 2.63 | 28 s
+seed 42 | A3 with news NOT delayed (unsafe): whole BA 33.89, fair 32.81, $ 2.93 | 28 s
+seed 42 | A2 + sentiment (as used): whole BA 34.41, fair 32.76, $ 2.86 | 28 s
+seed 42 | A2 + sentiment, news NOT delayed (unsafe): whole BA 34.20, fair 35.32, $ 2.64 | 28 s
+seed 1 | A3 (news one day late, as used): whole BA 34.31, fair 33.08, $ 1.99 | 28 s
+seed 1 | A3 with news NOT delayed (unsafe): whole BA 32.87, fair 31.21, $ 2.80 | 27 s
+seed 1 | A2 + sentiment (as used): whole BA 35.24, fair 34.39, $ 2.81 | 27 s
+seed 1 | A2 + sentiment, news NOT delayed (unsafe): whole BA 34.22, fair 33.81, $ 3.14 | 26 s
+model                               A2 + sentiment (as used)  A2 + sentiment, news NOT delayed (unsafe)  A3 (news one day late, as used)  A3 with news NOT delayed (unsafe)
+design years: balanced accuracy %                      34.95                                      33.28                            34.42                              33.52
+design years: big rise precision %                     25.66                                      24.04                            24.33                              23.48
+design years: big rise recall %                        29.79                                      27.05                            29.33                              27.66
+design years: $1 became                                 3.73                                       2.81                             3.21                               3.50
+fair days: balanced accuracy %                         33.58                                      34.56                            33.16                              32.01
+fair days: big rise precision %                        17.28                                      17.31                            15.82                              14.39
+fair days: big rise recall %                           15.77                                      13.76                            15.44                              12.42
+fair days: $1 became                                    0.76                                       1.03                             0.72                               0.82
+whole: balanced accuracy %                             34.83                                      34.21                            34.34                              33.38
+whole: big rise precision %                            23.46                                      22.41                            22.05                              21.22
+whole: big rise recall %                               25.42                                      22.91                            25.00                              22.91
+whole: $1 became                                        2.83                                       2.89                             2.31                               2.87

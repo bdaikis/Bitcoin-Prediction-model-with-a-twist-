@@ -1,0 +1,104 @@
+runs: 34 | seeds: [np.int64(1), np.int64(42)]
+A2, A3, A2 + sentiment, A2 + market mood refits equal the saved step 9 signals: True
+
+A. AVERAGE OVER RUNS (controls: 3 draws x seeds)
+family                                          A2     A3  A2 + sentiment  A2 + market mood  event inputs only (9)  A2 + 9 white-noise columns  A2 + 9 shuffled copies of the real inputs  A2 + 9 slow random columns (autocorr 0.96)  A2 + 9 real inputs slid in time (slow, misaligned)
+runs                                          2.00   2.00            2.00              2.00                   2.00                        6.00                                       6.00                                        6.00                                                6.00
+train balanced accuracy % (avg of quarters)  67.50  74.69           70.90             74.15                  73.80                       70.37                                      70.18                                       76.47                                               75.76
+design years: balanced accuracy %            34.74  34.42           34.95             34.80                  33.11                       34.09                                      34.35                                       34.31                                               34.82
+fair days: balanced accuracy %               33.72  33.16           33.58             30.39                  32.95                       34.09                                      33.48                                       34.70                                               35.09
+whole: balanced accuracy %                   34.92  34.34           34.83             33.72                  32.95                       34.70                                      34.61                                       34.53                                               35.15
+whole: big rise precision %                  25.51  22.05           23.46             22.39                  18.65                       24.48                                      23.97                                       22.57                                               23.40
+whole: big rise recall %                     31.28  25.00           25.42             27.09                  17.05                       30.79                                      30.40                                       31.10                                               27.89
+whole: big rise said % of days               26.15  24.19           23.11             25.81                  19.50                       26.83                                      27.06                                       29.41                                               25.48
+importance on the extra columns %              NaN  42.08           24.65             30.25                    NaN                       26.79                                      24.34                                       48.71                                               43.90
+design years: $1 became                       6.97   3.21            3.73              4.70                   1.47                        4.62                                       3.62                                        2.30                                                1.96
+fair days: $1 became                          1.10   0.72            0.76              0.93                   0.85                        1.06                                       0.94                                        0.89                                                1.26
+whole: $1 became                              7.69   2.31            2.83              4.31                   1.24                        4.93                                       3.40                                        1.99                                                2.46
+
+B. RANGE OVER RUNS: whole-period balanced accuracy % and $1 became
+                                                    BA min  BA max  fair-days BA min  fair-days BA max  $ min  $ median  $ max  rise recall min  rise recall max
+family                                                                                                                                                          
+A2                                                   34.89   34.96             33.72             33.72   6.96      7.69   8.42            30.75            31.80
+A3                                                   34.31   34.38             33.08             33.23   1.99      2.31   2.63            24.48            25.52
+A2 + sentiment                                       34.41   35.24             32.76             34.39   2.81      2.83   2.86            25.10            25.73
+A2 + market mood                                     33.68   33.76             30.01             30.76   3.87      4.31   4.75            26.78            27.41
+event inputs only (9)                                32.71   33.19             32.87             33.02   0.99      1.24   1.49            16.53            17.57
+A2 + 9 white-noise columns                           33.85   35.52             33.82             34.31   3.14      4.71   7.48            29.71            31.59
+A2 + 9 shuffled copies of the real inputs            34.18   35.15             32.82             34.23   2.42      3.49   4.17            29.08            32.22
+A2 + 9 slow random columns (autocorr 0.96)           32.86   35.76             31.16             36.79   1.72      1.92   2.43            27.20            35.15
+A2 + 9 real inputs slid in time (slow, misaligned)   33.80   37.03             32.73             37.00   1.59      2.29   3.42            22.80            33.05
+
+C. EVERY RUN
+                                            model  seed  train balanced accuracy % (avg of quarters)  design years: balanced accuracy %  fair days: balanced accuracy %  whole: balanced accuracy %  whole: big rise recall %  importance on the extra columns %  whole: $1 became
+                                               A2    42                                        67.50                              34.69                           33.72                       34.89                     31.80                                NaN              8.42
+                                               A3    42                                        74.63                              34.40                           33.23                       34.38                     25.52                              42.39              2.63
+                                   A2 + sentiment    42                                        71.02                              34.75                           32.76                       34.41                     25.10                              24.54              2.86
+                                 A2 + market mood    42                                        74.20                              35.10                           30.01                       33.76                     27.41                              30.14              3.87
+                            event inputs only (9)    42                                        73.89                              33.44                           33.02                       33.19                     17.57                                NaN              1.49
+              A2 + 9 white-noise columns (draw 1)    42                                        70.43                              32.89                           33.82                       33.85                     31.17                              26.61              3.85
+             A2 + 9 shuffled real inputs (draw 1)    42                                        69.96                              33.59                           34.20                       34.41                     29.50                              23.11              2.42
+    A2 + 9 real inputs slid by 2109 days (draw 1)    42                                        76.02                              32.74                           35.35                       33.80                     22.80                              43.37              3.42
+              A2 + 9 white-noise columns (draw 2)    42                                        70.46                              35.41                           34.31                       35.52                     30.96                              27.90              5.05
+             A2 + 9 shuffled real inputs (draw 2)    42                                        71.01                              35.64                           32.82                       35.06                     32.01                              27.50              3.35
+     A2 + 9 real inputs slid by 893 days (draw 2)    42                                        75.15                              34.68                           32.73                       34.10                     28.03                              44.99              2.24
+              A2 + 9 white-noise columns (draw 3)    42                                        70.74                              34.00                           34.31                       34.81                     31.17                              26.78              5.69
+             A2 + 9 shuffled real inputs (draw 3)    42                                        69.81                              33.74                           33.00                       34.18                     30.33                              23.13              4.17
+    A2 + 9 real inputs slid by 1686 days (draw 3)    42                                        76.09                              36.12                           35.68                       36.46                     32.01                              44.11              1.59
+A2 + 9 slow-noise columns, autocorr 0.96 (draw 1)    42                                        76.75                              34.67                           36.77                       35.30                     34.10                              52.04              1.78
+A2 + 9 slow-noise columns, autocorr 0.96 (draw 2)    42                                        76.49                              33.99                           34.88                       34.71                     30.13                              45.88              2.43
+A2 + 9 slow-noise columns, autocorr 0.96 (draw 3)    42                                        76.11                              33.79                           31.16                       32.86                     27.20                              49.15              2.19
+                                               A2     1                                        67.49                              34.79                           33.72                       34.96                     30.75                                NaN              6.96
+                                               A3     1                                        74.75                              34.45                           33.08                       34.31                     24.48                              41.77              1.99
+                                   A2 + sentiment     1                                        70.78                              35.15                           34.39                       35.24                     25.73                              24.76              2.81
+                                 A2 + market mood     1                                        74.11                              34.49                           30.76                       33.68                     26.78                              30.35              4.75
+                            event inputs only (9)     1                                        73.70                              32.77                           32.87                       32.71                     16.53                                NaN              0.99
+              A2 + 9 white-noise columns (draw 1)     1                                        70.22                              32.87                           33.82                       33.86                     29.71                              25.95              4.38
+             A2 + 9 shuffled real inputs (draw 1)     1                                        69.80                              34.33                           33.12                       34.52                     29.08                              22.62              3.64
+    A2 + 9 real inputs slid by 2109 days (draw 1)     1                                        76.08                              34.35                           37.00                       35.31                     24.90                              42.86              3.26
+              A2 + 9 white-noise columns (draw 2)     1                                        70.12                              35.32                           34.01                       35.30                     30.13                              27.26              3.14
+             A2 + 9 shuffled real inputs (draw 2)     1                                        70.83                              35.39                           33.52                       35.15                     32.22                              27.07              2.72
+     A2 + 9 real inputs slid by 893 days (draw 2)     1                                        75.15                              34.64                           32.87                       34.24                     26.57                              44.46              1.93
+              A2 + 9 white-noise columns (draw 3)     1                                        70.23                              34.04                           34.25                       34.83                     31.59                              26.27              7.48
+             A2 + 9 shuffled real inputs (draw 3)     1                                        69.66                              33.43                           34.23                       34.35                     29.29                              22.64              4.09
+    A2 + 9 real inputs slid by 1686 days (draw 3)     1                                        76.08                              36.39                           36.87                       37.03                     33.05                              43.60              2.34
+A2 + 9 slow-noise columns, autocorr 0.96 (draw 1)     1                                        76.85                              35.50                           36.79                       35.76                     35.15                              51.47              1.77
+A2 + 9 slow-noise columns, autocorr 0.96 (draw 2)     1                                        76.37                              32.98                           34.69                       33.96                     29.29                              45.51              2.05
+A2 + 9 slow-noise columns, autocorr 0.96 (draw 3)     1                                        76.26                              34.95                           33.93                       34.60                     30.75                              48.19              1.72
+
+D. A3's forest with its nine event columns shuffled inside each test quarter (5 shuffles, averaged)
+  design years: A3 as trained 34.42%  ->  event columns shuffled in the test quarter 32.96%
+  fair days: A3 as trained 33.16%  ->  event columns shuffled in the test quarter 30.56%
+  whole: A3 as trained 34.34%  ->  event columns shuffled in the test quarter 32.27%
+
+E. IN-SAMPLE vs OUT-OF-SAMPLE, quarter by quarter (average of seeds): training balanced accuracy for the first, middle and last quarters
+A2 
+                train days  train balanced accuracy %  train plain accuracy %  test plain accuracy %
+quarter start                                                                                      
+2020-10-19          360.0                       86.1                    79.9                   36.3
+2021-01-18          451.0                       83.7                    79.4                   28.0
+2022-04-18          906.0                       69.7                    63.9                   57.7
+2023-10-16         1452.0                       63.9                    53.7                   12.1
+2025-04-14         1998.0                       62.5                    55.1                   24.2
+2026-10-12         2544.0                       61.9                    54.1                   43.9
+A3 
+                train days  train balanced accuracy %  train plain accuracy %  test plain accuracy %
+quarter start                                                                                      
+2020-10-19          360.0                       90.9                    86.8                   28.6
+2021-01-18          451.0                       88.3                    84.7                   36.8
+2022-04-18          906.0                       76.1                    69.5                   56.0
+2023-10-16         1452.0                       70.7                    62.0                   22.0
+2025-04-14         1998.0                       70.4                    64.7                   21.4
+2026-10-12         2544.0                       66.6                    58.3                   32.5
+
+Average training balanced accuracy over the 25 quarters:
+family
+A2                                                    67.5
+A3                                                    74.7
+A2 + sentiment                                        70.9
+A2 + market mood                                      74.2
+event inputs only (9)                                 73.8
+A2 + 9 white-noise columns                            70.4
+A2 + 9 shuffled copies of the real inputs             70.2
+A2 + 9 slow random columns (autocorr 0.96)            76.5
+A2 + 9 real inputs slid in time (slow, misaligned)    75.8

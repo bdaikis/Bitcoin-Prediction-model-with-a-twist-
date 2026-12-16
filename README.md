@@ -21,7 +21,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
   - **First answer (step 11):** the physics inputs change what the model says, and on the newest days it scored better with them than without (balanced accuracy 33.7% against 29.6%). But neither version can be told apart from guessing (33.3%).
 - **Overnight search, 14 Dec** (every plan frozen before it ran):
   - **Trend strategies and futures:** none beat the 50-day trend rule on Bitcoin. Shorting lost. The trend rule with "temperature sizing" (P5) was slightly better risk-adjusted on paper.
-  - **News and events, the abstract's novelty:** 44,769 headlines were scored by an AI language model (FinBERT) and added to Model A2 with market-mood and Fed-day inputs. **They made the model worse.**
+  - **News and events, the abstract's novelty:** 44,769 headlines were scored by an AI language model (FinBERT) and added to Model A2 with market-mood and Fed-day inputs. They lowered its trading result, but a later check (16 Dec) showed its prediction quality did not measurably change, and that random noise columns did the same damage ([docs/why_news_did_not_help.md](docs/why_news_did_not_help.md)).
   - **The AI model as a filter:** it hurt on Bitcoin. It looked like a clear win on 16 other coins, but a check showed that was overfitting.
   - **The strongest lead:** for other coins, follow the 50-day rule only while Bitcoin itself is above its 50-day average. It passed a test on days nobody had looked at. Better on paper, not proven, and it says nothing new about trading Bitcoin itself.
   - **The model on 16 other coins (step 10):** no skill carried over, and the physics inputs helped on only 8 of 16 coins, which is what luck gives. Bitcoin is the calmest coin and the others follow it.
@@ -41,6 +41,7 @@ Details are in [docs/progress.md](docs/progress.md).
 | Avoid repeating a mistake | [docs/failures.md](docs/failures.md) |
 | Look up a word (ATR, precision, look-ahead...) | [docs/glossary.md](docs/glossary.md) |
 | Know why something was decided, or suggest a change | [docs/decisions.md](docs/decisions.md) |
+| Understand why the news and event inputs did not help | [docs/why_news_did_not_help.md](docs/why_news_did_not_help.md) |
 | Check what the group promised in the abstract | [docs/abstract.md](docs/abstract.md) |
 | Work on this repo as an AI agent | [CLAUDE.md](CLAUDE.md) first, then [docs/decisions.md](docs/decisions.md) |
 
@@ -147,8 +148,10 @@ results/
   step10_other_coins/        Outputs of step 10, with the 170 models' saved daily signals (not official results)
   step11_prediction_quality/ Outputs of step 11 (not official results)
   step12_better_model/       Outputs of step 12, with Model A4's saved predictions (not official results)
+  news_diagnosis/            Outputs of the news diagnosis scripts (not official results)
 paper_trading/               The live demo's logs: Model A2's daily predictions, a scorecard, and paper positions. No real money
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
+                             news_diagnosis/: the scripts behind docs/why_news_did_not_help.md
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 .markdownlint.json           Settings for checking the markdown files (line length is not checked)

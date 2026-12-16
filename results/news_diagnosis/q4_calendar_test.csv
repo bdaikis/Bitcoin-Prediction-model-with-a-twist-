@@ -1,0 +1,8 @@
+,depth 5,depth None
+Model A2's 8 inputs,47.6,78.1
+A2 without the 3 MACD columns (5),17.8,27.9
+9 event inputs,24.0,67.1
+4 sentiment inputs,20.3,29.8
+5 market-mood inputs,14.0,60.2
+A3: all 17,49.2,88.0
+9 white-noise columns,-0.5,-3.7

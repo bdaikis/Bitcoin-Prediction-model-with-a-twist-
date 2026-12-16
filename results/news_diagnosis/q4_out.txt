@@ -1,0 +1,114 @@
+days: 2606 2019-10-20 to 2026-12-07
+
+A. PERSISTENCE
+                  autocorr lag 1  lag 5  lag 20  lag 60  days until autocorr < 0.5  effective N, first training window (360 days)  effective N, all 2606 days
+RSI_14                     0.940  0.731   0.303  -0.039                       12.0                                           17.0                        87.0
+MACD_12_26_9               0.992  0.899   0.446  -0.006                       18.0                                           14.0                        64.0
+MACDh_12_26_9              0.965  0.563  -0.146   0.039                        6.0                                           26.0                       226.0
+MACDs_12_26_9              0.996  0.935   0.505  -0.006                       21.0                                           13.0                        59.0
+Velocity_log               0.756  0.040  -0.028  -0.041                        3.0                                           86.0                       591.0
+Acceleration_log           0.622 -0.354  -0.082  -0.066                        2.0                                          126.0                       935.0
+Spring_Stretch             0.945  0.727   0.134  -0.002                       10.0                                           19.0                       107.0
+Temperature                0.983  0.850   0.363   0.230                       13.0                                           19.0                        28.0
+FNG                        0.965  0.890   0.689   0.364                       38.0                                           10.0                        19.0
+FNG_chg7                   0.749  0.166  -0.037   0.008                        3.0                                           57.0                       470.0
+News_tone7                 0.945  0.649   0.292   0.161                        7.0                                           26.0                        31.0
+News_tone_chg              0.741  0.149  -0.130   0.009                        2.0                                          100.0                       511.0
+VIX_rel                    0.944  0.790   0.382  -0.139                       16.0                                            9.0                        77.0
+DXY_ret20                  0.963  0.813   0.367   0.001                       16.0                                           18.0                        80.0
+SPX_ret20                  0.956  0.804   0.223  -0.111                       14.0                                           14.0                       100.0
+Rate_chg20                 0.963  0.821   0.366  -0.025                       16.0                                            8.0                        81.0
+Event_tomorrow            -0.022 -0.022  -0.022  -0.021                        1.0                                          360.0                      2606.0
+label: big rise            0.637  0.058  -0.018  -0.023                        2.0                                           65.0                       488.0
+label: big fall            0.623  0.022  -0.014  -0.020                        2.0                                           69.0                       668.0
+
+B. TEST QUARTER AGAINST TRAINING RANGE (25 quarters)
+                  avg % of test days outside training min-max  quarters with >10% of days outside min-max  avg % of test days outside training 5-95% band (10% expected)  worst quarter: % outside 5-95% band  avg |test mean - train mean| in SDs
+RSI_14                                                   0.30                                         0.0                                                          12.95                                57.14                                 0.61
+MACD_12_26_9                                             6.81                                         3.0                                                          23.76                                94.51                                 0.98
+MACDh_12_26_9                                            3.60                                         2.0                                                          18.91                                73.63                                 0.27
+MACDs_12_26_9                                            8.43                                         3.0                                                          24.60                                89.01                                 1.00
+Velocity_log                                             0.04                                         0.0                                                           7.17                                23.08                                 0.23
+Acceleration_log                                         0.04                                         0.0                                                           6.76                                23.08                                 0.03
+Spring_Stretch                                           0.53                                         1.0                                                           9.11                                41.76                                 0.47
+Temperature                                              0.66                                         1.0                                                           9.02                                57.14                                 0.45
+FNG                                                      3.21                                         1.0                                                          11.42                                80.22                                 0.78
+FNG_chg7                                                 0.31                                         0.0                                                          10.54                                35.16                                 0.18
+News_tone7                                               1.76                                         1.0                                                          12.21                                53.85                                 0.62
+News_tone_chg                                            0.26                                         0.0                                                           8.81                                31.87                                 0.11
+VIX_rel                                                  0.00                                         0.0                                                           6.57                                47.25                                 0.31
+DXY_ret20                                                0.75                                         1.0                                                          11.68                                47.25                                 0.57
+SPX_ret20                                                0.00                                         0.0                                                           7.64                                37.36                                 0.31
+Rate_chg20                                               2.15                                         2.0                                                          14.02                                56.04                                 0.51
+Event_tomorrow                                           0.00                                         0.0                                                           2.24                                 3.23                                 0.01
+
+C. HOW MUCH OF AN INPUT'S SPREAD ONE QUARTER SEES
+                  test-quarter SD / training SD (median)  test-quarter range / training 1-99% range (median)
+RSI_14                                              0.77                                                0.70
+MACD_12_26_9                                        0.94                                                0.57
+MACDh_12_26_9                                       1.19                                                0.92
+MACDs_12_26_9                                       0.92                                                0.55
+Velocity_log                                        0.79                                                0.80
+Acceleration_log                                    0.83                                                0.90
+Spring_Stretch                                      0.68                                                0.58
+Temperature                                         0.40                                                0.26
+FNG                                                 0.50                                                0.58
+FNG_chg7                                            0.88                                                0.82
+News_tone7                                          0.73                                                0.59
+News_tone_chg                                       0.88                                                0.92
+VIX_rel                                             0.39                                                0.31
+DXY_ret20                                           0.77                                                0.65
+SPX_ret20                                           0.51                                                0.39
+Rate_chg20                                          0.72                                                0.57
+Event_tomorrow                                      1.02                                                1.00
+
+D. CAN A FOREST TELL THE DATE FROM THE INPUTS? (out-of-bag R^2 of predicting the day number, %; 300 trees, depth 5 like the model, and unlimited depth)
+                                   depth 5  depth None
+Model A2's 8 inputs                   47.6        78.1
+A2 without the 3 MACD columns (5)     17.8        27.9
+9 event inputs                        24.0        67.1
+4 sentiment inputs                    20.3        29.8
+5 market-mood inputs                  14.0        60.2
+A3: all 17                            49.2        88.0
+9 white-noise columns                 -0.5        -3.7
+
+Same test, one input at a time (unlimited depth):
+RSI_14             -13.3
+MACD_12_26_9        -1.8
+MACDh_12_26_9       -2.1
+MACDs_12_26_9       -2.0
+Velocity_log        -8.0
+Acceleration_log   -10.1
+Spring_Stretch      -6.2
+Temperature          0.2
+FNG                  8.9
+FNG_chg7            -1.7
+News_tone7         -11.4
+News_tone_chg      -15.7
+VIX_rel             11.9
+DXY_ret20           10.6
+SPX_ret20           14.7
+Rate_chg20          14.5
+Event_tomorrow      -0.1
+
+E. LABEL SHARES BY 91-DAY BLOCK: min, median, max
+     big rise %  big fall %
+min         4.4         5.5
+50%        19.8        18.7
+max        56.0        36.2
+std        11.7         6.8
+correlation of a block's big-rise share with the NEXT block's: -0.01 ; big-fall: -0.02
+  big rise %: SD across blocks 11.7 pp; if days were independent it would be 4.3 pp
+  big fall %: SD across blocks 6.8 pp; if days were independent it would be 4.0 pp
+
+F. CORRELATION OF EACH EVENT INPUT WITH MODEL A2's INPUTS (largest in size), and R^2 from a forest on the 8 A2 inputs (blocked 5-fold, no shuffling)
+               most related A2 input rank corr R^2 from A2 inputs, blocked folds %
+FNG                     MACD_12_26_9      0.79                                56.6
+FNG_chg7               MACDh_12_26_9       0.6                                40.5
+News_tone7              MACD_12_26_9      0.55                                29.3
+News_tone_chg          MACDh_12_26_9      0.48                                21.8
+VIX_rel                 MACD_12_26_9     -0.33                               -27.0
+DXY_ret20                     RSI_14      -0.2                               -25.3
+SPX_ret20              MACDs_12_26_9      0.42                               -16.4
+Rate_chg20             MACDs_12_26_9      0.14                               -21.0
+Event_tomorrow                RSI_14      0.02                                -4.6

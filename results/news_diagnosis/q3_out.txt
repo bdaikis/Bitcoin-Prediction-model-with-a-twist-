@@ -1,0 +1,88 @@
+headlines: 44769 | date-only share: 95.6%
+tone rebuilt from headlines matches data/news_sentiment_daily.csv: True
+
+A. Tone of headlines DATED day t  vs  Bitcoin's return on day t+k
+(k < 0: the price move came BEFORE the news; k = 0: same day; k > 0: the price move came AFTER)
+                                      corr  95% low  95% high  rank corr    days
+return day relative to tone day (k)                                             
+-5                                   0.064    0.023     0.102      0.051  2595.0
+-4                                   0.085    0.044     0.128      0.090  2596.0
+-3                                   0.106    0.067     0.145      0.111  2597.0
+-2                                   0.130    0.092     0.170      0.131  2598.0
+-1                                   0.183    0.144     0.222      0.174  2599.0
+0                                    0.178    0.130     0.227      0.134  2600.0
+1                                    0.018   -0.021     0.058      0.023  2599.0
+2                                    0.000   -0.042     0.038      0.007  2598.0
+3                                    0.006   -0.034     0.045      0.012  2597.0
+4                                   -0.004   -0.046     0.035     -0.010  2596.0
+5                                   -0.007   -0.063     0.048      0.016  2595.0
+
+B. Tone the MODEL SAW on day t (one day late)  vs  Bitcoin's return on day t+k
+(k < 0: the price move came BEFORE the news; k = 0: same day; k > 0: the price move came AFTER)
+                                      corr  95% low  95% high  rank corr    days
+return day relative to tone day (k)                                             
+-5                                   0.090    0.048     0.133      0.093  2594.0
+-4                                   0.110    0.071     0.149      0.109  2595.0
+-3                                   0.127    0.087     0.167      0.127  2596.0
+-2                                   0.184    0.145     0.223      0.178  2597.0
+-1                                   0.175    0.129     0.223      0.135  2598.0
+0                                    0.017   -0.020     0.057      0.028  2599.0
+1                                    0.005   -0.038     0.042      0.009  2598.0
+2                                    0.007   -0.032     0.046      0.010  2597.0
+3                                   -0.007   -0.049     0.032     -0.014  2596.0
+4                                   -0.010   -0.064     0.044      0.016  2595.0
+5                                   -0.008   -0.051     0.030     -0.026  2594.0
+
+C. Same table for dated-day tone, by period (plain correlation)
+       -5     -4     -3     -2     -1      0      1      2      3      4      5
+P1  0.043  0.044  0.054  0.092  0.140  0.136 -0.009 -0.010  0.017 -0.000 -0.029
+P2  0.048  0.104  0.146  0.149  0.168  0.150 -0.004 -0.027 -0.001 -0.042  0.005
+P3  0.133  0.154  0.161  0.190  0.292  0.305  0.101  0.056 -0.000  0.034  0.021
+
+D. How much of the tone do price moves explain? (R^2 of a straight-line fit, %)
+  dated-day tone: explained by returns of days t-5..t: 10.6% | by returns of days t+1..t+5: 0.0%
+  tone the model saw: explained by returns of days t-5..t: 10.3% | by returns of days t+1..t+5: 0.0%
+
+E. The model's input News_tone7 (7-day tone, delayed) against price moves
+  corr with Bitcoin's return over the SAME past 7 days (t-7..t): +0.334  (95% range +0.24 to +0.43)
+  corr with return over t-8..t-1 (the days the headlines are dated): +0.408  (95% range +0.31 to +0.50)
+  corr with return over the NEXT 5 days: -0.032  (95% range -0.12 to +0.05)
+  corr with RSI_14 today: +0.493  (95% range +0.36 to +0.60)
+  corr with Spring_Stretch today: +0.474  (95% range +0.35 to +0.58)
+  corr with Velocity_log today: +0.175  (95% range +0.09 to +0.25)
+
+F. What the one-day delay costs: link with FUTURE moves, delayed vs not delayed
+                                            corr with next-day return  corr with next-5-day return  corr with 'big rise' label  corr with 'big fall' label    days
+1-day tone, delayed (as used)                                   0.005                       -0.007                       0.003                       0.020  2599.0
+1-day tone, no delay (unsafe)                                   0.018                        0.005                       0.018                      -0.005  2600.0
+7-day tone, delayed (as used) = News_tone7                     -0.003                       -0.032                      -0.003                       0.052  2606.0
+7-day tone, no delay (unsafe)                                   0.011                       -0.019                       0.010                       0.036  2606.0
+
+corr between delayed and not-delayed 7-day tone: 0.948
+lag-1 autocorrelation of 1-day dated tone: 0.227 ; of News_tone7: 0.947
+
+G. By period, with block-bootstrap 95% ranges
+                                                           corr       95% range days
+dated tone vs return t-1                              P1   0.14  +0.08 to +0.20  857
+dated tone vs return same day                         P1  0.136  +0.06 to +0.22  857
+dated tone vs return t+1 (not usable: overlap/unsafe) P1 -0.009  -0.07 to +0.05  857
+delayed tone (as used) vs return t+1 (usable)         P1 -0.012  -0.08 to +0.05  856
+dated tone vs return t-1                              P2  0.168  +0.10 to +0.23  882
+dated tone vs return same day                         P2   0.15  +0.09 to +0.21  882
+dated tone vs return t+1 (not usable: overlap/unsafe) P2 -0.004  -0.07 to +0.05  882
+delayed tone (as used) vs return t+1 (usable)         P2 -0.018  -0.09 to +0.04  882
+dated tone vs return t-1                              P3  0.292  +0.23 to +0.35  861
+dated tone vs return same day                         P3  0.305  +0.22 to +0.37  861
+dated tone vs return t+1 (not usable: overlap/unsafe) P3  0.101  +0.02 to +0.17  861
+delayed tone (as used) vs return t+1 (usable)         P3  0.069  -0.01 to +0.13  861
+
+H. Headlines with an exact time: 1977 of 44769 (4.4%); by year:
+available_day
+2019    4.0
+2020    2.5
+2021    1.8
+2022    1.6
+2023    5.8
+2024    5.4
+2025    2.8
+2026    6.8
