@@ -8,6 +8,8 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 16 Dec | Model S1 can't predict in real time: its funding-rate input is published monthly | Data | The demo logs its calls about a month late; stated plainly |
+| 16 Dec | The last day of the funding file (30 Nov 2026) holds 2 of its 3 payments | Data | No scored result is affected; the frozen value is kept |
 | 16 Dec | Without a noise control, three useless input families would have been kept | Method | Avoided: the noise control was in the keep rule from the start of step 13 |
 | 16 Dec | A data check found 43 hourly bars that don't start on the hour | Data | Moved to the start of their hour; documented |
 | 16 Dec | "News made the model worse" was too strong a conclusion | Method | Corrected: the money fell, the prediction score did not; random noise did the same damage |
@@ -42,6 +44,19 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 16 Dec: Model S1 can't predict in real time: its funding-rate input is published monthly
+
+- **What happened:** Model S1 was to join the live demo. Its hourly bars are published daily, but the funding rate comes as one public file per month, after the month ends. Binance's live data service answered "not available" from this cloud session, and no way around that was tried.
+- **What we did:** the demo uses the public files only. Model S1's calls for a month are logged early in the next month.
+- **Lesson:** before adding an input to a model, check how quickly that input can be had on the day. A model is only as live as its slowest input.
+
+### 16 Dec: the last day of the funding file (30 Nov 2026) holds 2 of its 3 payments
+
+- **What happened:** a funding payment made at midnight belongs to the day that just ended. The payment at midnight after 30 Nov sits in December's file, which did not exist when `data/funding_daily.csv` was built. So that file's value for 30 Nov is short by one payment.
+- **Does it matter?** Not for any scored result: the last scored day in step 13 is 25 Nov, and no forest was trained on 30 Nov. It slightly lowers the 7-day and 30-day funding averages in early December.
+- **What we did:** the frozen file is not changed. The demo counts a new day's funding only when all three payments are present.
+- **Lesson:** when data is grouped by day, check that the last day is complete.
 
 ### 16 Dec: without a noise control, three useless input families would have been kept
 

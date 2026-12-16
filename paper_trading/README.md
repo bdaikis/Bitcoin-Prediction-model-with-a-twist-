@@ -1,6 +1,6 @@
 # Paper trading: a live demo of the model
 
-A dated record of what **Model A2 predicts for Bitcoin each day**, and of what the model and five simple trend rules would hold. No real money is involved.
+A dated record of what **Model A2 predicts for Bitcoin each day**, of **Model S1's "swing or not?" calls**, and of what Model A2 and five simple trend rules would hold. No real money is involved.
 
 **Its role: a demo.** It shows people how the model works in real time. It is not used to test or choose models ([docs/decisions.md](../docs/decisions.md), 16 Dec 2026).
 
@@ -10,8 +10,11 @@ A dated record of what **Model A2 predicts for Bitcoin each day**, and of what t
 | --- | --- |
 | `model_predictions_log.csv` | One row per day since 14 Dec 2026: Model A2's prediction (big rise, neither, big fall), the five forests' votes, the close, and the two price levels that decide the outcome. Rows are only ever added. |
 | `model_scorecard.csv` | Rebuilt on every run: each logged prediction with its outcome and whether it was right, once known |
+| `model_S1_predictions_log.csv` | One row per day from 1 Dec 2026: Model S1's call (swing or no swing within 5 days), the five forests' votes, and the two price levels that decide it. It appears with the first batch of calls, early in January 2027. |
+| `model_S1_scorecard.csv` | Rebuilt on every run: each Model S1 call with its outcome |
 | `positions_log.csv` | One row per decision: the day it was decided, the day it is held, the coin, the strategy, the position (0 to 1), and when the row was written. Rows are only ever added. |
 | `prices/BTC.csv` | Bitcoin's daily prices after 12 Dec 2026 that the decisions were based on |
+| `prices/BTC_hourly.csv.gz`, `prices/BTC_funding.csv` | Hourly bars and funding rates after 30 Nov 2026, for Model S1 (Binance's public files) |
 | `prices/` (other files) | The 13 Dec 2026 prices of the 16 retired coins. No longer updated |
 | `results_latest.csv` | Paper results of the five trend rules since 13 Dec 2026 |
 | `results_latest_with_model.csv` | The model next to the trend rules since 15 Dec 2026 (appears once there are 2 days) |
@@ -25,6 +28,8 @@ A dated record of what **Model A2 predicts for Bitcoin each day**, and of what t
 - **neither:** no such close within 5 days.
 
 The answer logged is the one most of the model's five forests give; a tie counts as "neither". The scorecard marks it right or wrong as soon as the outcome is decided.
+
+**Model S1's calls arrive late.** Model S1 needs the futures funding rate, which Binance publishes as one public file per month, after the month ends. So its calls for a month are added early in the next month, all at once. That is still a fair record: its recipe was frozen in this repo on 16 Dec 2026 and its forests are retrained on fixed days, so nothing is chosen after a day's outcome is known. Model S1 predicts no direction, so it has no paper position.
 
 **Strategies in `positions_log.csv`, on Bitcoin:**
 

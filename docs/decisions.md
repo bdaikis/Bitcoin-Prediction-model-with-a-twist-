@@ -392,6 +392,15 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The noise control earned its place.** Without it, three families would have been added to the "which first?" model on gains of 0.1 to 0.4 points.
 - **Status:** Model S1 is "leans above guessing, not proven". Model A2 stays in the demo. The kept-back days have now been used twice.
 
+### Model S1 joins the paper-trading demo (decided 16 Dec)
+
+- **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
+- **The model is Model S1 exactly as frozen in step 13:** the same 20 inputs, learning from Feb 2020, retrained every 91 days (the next is 24 Jan 2027).
+- **Its calls arrive late, by about a month.** It needs the futures funding rate. From here that is only available as Binance's public monthly file, which is published after the month ends. Binance's live data service is not available from this cloud session, and no way around that was tried.
+- **Why late rows still count:** the recipe is frozen in the repo, with a dated commit, before the days happen. Nobody chooses anything after seeing an outcome.
+- **No paper position:** Model S1 says nothing about direction.
+- **New days for Model S1 are a clean test,** unlike the kept-back days, which have been used twice. How many days are needed before judging it is still to be decided.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.

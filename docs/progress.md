@@ -35,7 +35,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Step 11: physics inputs and prediction quality (Bitcoin) | Model building | n/a | Done 14 Dec (exploratory). Narrow "improve" on the fair days; neither model beats guessing | `notebooks/step11_physics_and_prediction_quality.ipynb`, `results/step11_prediction_quality/` |
 | Step 12: a better swing-point model (Model A4) | Model building | n/a | Done 16 Dec (exploratory). Not better: 0 of 3 target conditions met | `notebooks/step12_better_model_A4.ipynb`, `results/step12_better_model/` |
 | Step 13: new information, and "swing or not?" (Model S1) | Model building | n/a | Done 16 Dec (exploratory). No new "which first?" model; Model S1 narrowly missed its target | `notebooks/step13_new_information_and_swing.ipynb`, `results/step13_new_information/` |
-| Paper-trading demo | Model building | Ongoing | Started 13 Dec 2026; Bitcoin only, and logging Model A2's predictions, since 16 Dec | `notebooks/paper_trading.ipynb`, `paper_trading/` |
+| Paper-trading demo | Model building | Ongoing | Started 13 Dec 2026; Bitcoin only since 16 Dec; logs Model A2's predictions daily and Model S1's calls about a month late | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 
 ## Against the abstract's four commitments
 
@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 16 Dec | Model S1 added to the paper-trading demo. Its calls start with 1 Dec 2026 and arrive about a month late, because the funding rate it needs is published monthly; none could be logged yet. Model A2's prediction for the close of 15 Dec logged: "neither" (all 5 forests). | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 | 16 Dec | Step 13 (plan frozen first). "Which first?": hourly shape, buying pressure and funding were all stopped by the noise control, so no new model. "Swing or not?": Model S1 (20 inputs) scored 54.2% balanced accuracy on the kept-back days against 50% for guessing; its 95% range starts at 49.5%, so it narrowly missed its target. A one-line rule scored 53.3%. | `notebooks/step13_new_information_and_swing.ipynb`, [results.md](results.md) |
 | 16 Dec | New data: 81,301 hourly Bitcoin bars with buy-side volume from Binance's public files (Aug 2017 – Nov 2026), saved as a new file. Plan for step 13 frozen: new-information inputs, a second question ("swing or not?"), and a noise control in the keep rule. | `notebooks/00f_get_hourly_data.ipynb`, [decisions.md](decisions.md) |
 | 16 Dec | Diagnosis of why the news and event inputs did not help (by an AI sub-agent, main numbers checked twice): the prediction score did not change (33.1% against 33.7%); the money fell, and slow random noise columns did the same damage; the news tone follows the price. The earlier wording "made the model worse" is corrected. | [why_news_did_not_help.md](why_news_did_not_help.md), `scripts/news_diagnosis/` |
