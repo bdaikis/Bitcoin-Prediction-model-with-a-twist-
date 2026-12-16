@@ -1,0 +1,30 @@
+{
+  "model_A4": {
+    "inputs": [
+      "RSI_14",
+      "MACD_12_26_9",
+      "MACDh_12_26_9",
+      "MACDs_12_26_9",
+      "Velocity_log",
+      "Acceleration_log",
+      "Spring_Stretch",
+      "Temperature",
+      "Rel_volume",
+      "Volume_trend"
+    ],
+    "two_forests": false,
+    "leaf": 1
+  },
+  "control": {
+    "inputs": [
+      "RSI_14",
+      "MACD_12_26_9",
+      "MACDh_12_26_9",
+      "MACDs_12_26_9",
+      "Rel_volume",
+      "Volume_trend"
+    ],
+    "two_forests": false,
+    "leaf": 1
+  }
+}
