@@ -1,0 +1,10 @@
+Hourly Bitcoin data notes
+Source:        Binance public data (data.binance.vision), spot BTCUSDT, 1-hour bars, monthly files 2017-08 to 2026-11
+Downloaded:    16 Dec 2026 by notebooks/00f_get_hourly_data.ipynb
+File:          data/btc_hourly_binance.csv.gz, fingerprint eebd2c4ffdab5da3dd9ff0c5dd02873581c1c6292d2fa934e5242ff371e9345d (SHA-256)
+Rows:          81301 hourly bars, 2017-08-17 04:00:00 to 2026-11-30 23:00:00 (UTC, time = start of the hour)
+Columns:       Open, High, Low, Close (USDT), Volume (BTC), Taker_buy_volume (BTC bought by takers), Trades (count)
+Missing hours: 127 of 81428; days with fewer than 20 bars: 10
+Off the hour:  43 bars after the Feb 2018 outage started mid-hour; they were moved to the start of their hour
+Against Yahoo: median gap between daily closes 0.089%; correlation of daily returns 0.9917
+Note:          one exchange's price, not Yahoo's cross-exchange average; inputs built from it should be ratios, not dollar amounts
