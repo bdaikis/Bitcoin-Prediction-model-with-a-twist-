@@ -1,0 +1,7 @@
+,Model S1,Model S1 without physics
+balanced accuracy %,54.108,51.272
+plain accuracy %,56.302,56.066
+swing: precision %,40.401,37.638
+swing: recall %,46.382,34.211
+swing: times said,349.0,275.0
+neither: recall %,61.835,68.44

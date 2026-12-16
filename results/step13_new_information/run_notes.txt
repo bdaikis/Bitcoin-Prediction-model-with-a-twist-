@@ -1,0 +1,14 @@
+STEP 13: new information, and a narrower question
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit 8beb109.
+Notebook:      notebooks/step13_new_information_and_swing.ipynb
+Data:          data/btc_daily_2014_to_dec2026.csv; data/btc_hourly_binance.csv.gz; data/funding_daily.csv (Bitcoin only)
+Label:         first touch within 5 days of close +/- 1.5 x ATR(14); "swing or not" merges big rise and big fall
+Families:      {'hourly shape': ['Hour_heat', 'Straightness', 'Late_push', 'Biggest_hour'], 'buying pressure': ['Buy_share', 'Buy_share_7', 'Trade_size'], 'funding': ['Funding_now', 'Funding_7', 'Funding_change'], 'heat and squeeze': ['Heat_5_14', 'Heat_14_60', 'Squeeze_20', 'Shock_5']}
+Start model:   Model A4's inputs ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature', 'Rel_volume', 'Volume_trend']; 500 trees, depth 5, balanced; seeds [42, 1, 2, 3, 4]; retrain every 91 days, gap 5
+Development:   walk-forward test days to 2024-07-29; models learn from {'hourly': '2017-10-01', 'funding': '2020-02-01', 'long': '2015-01-01'}
+Keep rule:     higher median, ahead on 4 of 5 seeds, and above all 3 noise controls (slow random columns)
+Finished:      {'which first': None, 'swing or not': {'kept': ['hourly shape', 'buying pressure', 'funding'], 'inputs': ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature', 'Rel_volume', 'Volume_trend', 'Hour_heat', 'Straightness', 'Late_push', 'Biggest_hour', 'Buy_share', 'Buy_share_7', 'Trade_size', 'Funding_now', 'Funding_7', 'Funding_change'], 'control': ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Rel_volume', 'Volume_trend', 'Hour_heat', 'Straightness', 'Late_push', 'Biggest_hour', 'Buy_share', 'Buy_share_7', 'Trade_size', 'Funding_now', 'Funding_7', 'Funding_change'], 'learn_from': '2020-02-01'}}
+Kept back:     2024-07-30 to 2026-11-30, scored once per finished model (second use of these days)
+Verdicts:      {'swing or not': 'Model S1 does NOT meet its target (0 of 2 conditions)'}
+Ranges:        stationary block bootstrap, 5000 resamples, average block 20 days, seed 42
+Versions:      pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

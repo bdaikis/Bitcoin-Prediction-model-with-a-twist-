@@ -1,0 +1,3 @@
+,balanced accuracy % (average of seeds),95% range,against guessing (50.0%)
+Model S1,54.2,49.5 to 59.2,cannot be told apart
+Model S1 without physics,51.4,46.6 to 56.1,cannot be told apart
