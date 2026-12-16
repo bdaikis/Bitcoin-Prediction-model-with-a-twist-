@@ -1,0 +1,51 @@
+{
+  "which first": null,
+  "swing or not": {
+    "kept": [
+      "hourly shape",
+      "buying pressure",
+      "funding"
+    ],
+    "inputs": [
+      "RSI_14",
+      "MACD_12_26_9",
+      "MACDh_12_26_9",
+      "MACDs_12_26_9",
+      "Velocity_log",
+      "Acceleration_log",
+      "Spring_Stretch",
+      "Temperature",
+      "Rel_volume",
+      "Volume_trend",
+      "Hour_heat",
+      "Straightness",
+      "Late_push",
+      "Biggest_hour",
+      "Buy_share",
+      "Buy_share_7",
+      "Trade_size",
+      "Funding_now",
+      "Funding_7",
+      "Funding_change"
+    ],
+    "control": [
+      "RSI_14",
+      "MACD_12_26_9",
+      "MACDh_12_26_9",
+      "MACDs_12_26_9",
+      "Rel_volume",
+      "Volume_trend",
+      "Hour_heat",
+      "Straightness",
+      "Late_push",
+      "Biggest_hour",
+      "Buy_share",
+      "Buy_share_7",
+      "Trade_size",
+      "Funding_now",
+      "Funding_7",
+      "Funding_change"
+    ],
+    "learn_from": "2020-02-01"
+  }
+}
