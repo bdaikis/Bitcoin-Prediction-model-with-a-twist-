@@ -1,0 +1,2 @@
+decided_at_close_of,outcome_known_by,model,prediction,in_words,votes_rise,votes_neither,votes_fall,close,big_rise_if_close_above,big_fall_if_close_below,forests_trained_on_days_to,logged_utc
+2026-12-14,2026-12-19,A2,0,neither,0,5,0,45696.64,50540.21,40853.07,2026-10-06,2026-12-16 06:20

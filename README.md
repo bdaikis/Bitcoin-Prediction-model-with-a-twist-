@@ -24,7 +24,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
   - **The AI model as a filter:** it hurt on Bitcoin. It looked like a clear win on 16 other coins, but a check showed that was overfitting.
   - **The strongest lead:** for other coins, follow the 50-day rule only while Bitcoin itself is above its 50-day average. It passed a test on days nobody had looked at. Better on paper, not proven, and it says nothing new about trading Bitcoin itself.
   - **The model on 16 other coins (step 10):** no skill carried over, and the physics inputs helped on only 8 of 16 coins, which is what luck gives. Bitcoin is the calmest coin and the others follow it.
-  - A paper-trading log runs from 13 Dec 2026 (Bitcoin only since 16 Dec; a demo only).
+  - A paper-trading demo runs from 13 Dec 2026 (Bitcoin only). Since 16 Dec it logs Model A2's daily prediction before the outcome is known.
 - **After the pitch, Model A2 (12–13 Dec):** a seven-step plan to improve Model A, built on the 2020–2024 training years. It looked much better there. Then the frozen version was scored once on days it was never chosen on (the final check). **It did not beat buy-and-hold, its control or Model A on 2024–2026, so its gains were mostly overfitting.** The simple 50-day trend rule beat buy-and-hold in both final-check stretches.
 
 Details are in [docs/progress.md](docs/progress.md).
@@ -117,7 +117,7 @@ notebooks/
                              Exploratory: Model A2 trained on 16 other coins, and how the coins differ (plan frozen first)
   step11_physics_and_prediction_quality.ipynb
                              Exploratory: Model A2 with and without physics, scored on prediction quality (plan frozen first)
-  paper_trading.ipynb        Bitcoin paper-trading log from 13 Dec 2026: re-run this one any day
+  paper_trading.ipynb        Live demo: logs Model A2's daily Bitcoin prediction and paper positions; re-run this one any day
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
   probability_stat_data_plot_montecarlo.ipynb
@@ -143,7 +143,7 @@ results/
   step9b_checks_and_round4/  Outputs of step 9b (not official results)
   step10_other_coins/        Outputs of step 10, with the 170 models' saved daily signals (not official results)
   step11_prediction_quality/ Outputs of step 11 (not official results)
-paper_trading/               The Bitcoin paper-trading log: positions from 13 Dec 2026, no real money
+paper_trading/               The live demo's logs: Model A2's daily predictions, a scorecard, and paper positions. No real money
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
@@ -168,7 +168,7 @@ Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub).
 
 **`step8_trend_family_and_futures.ipynb` and `step8b_round2_temperature_on_trend.ipynb`:** no special libraries. `Runtime → Run all`, with the repo's `data` folder uploaded. About 3 minutes each.
 
-**`paper_trading.ipynb`:** the one notebook meant to be re-run. It downloads the newest prices and adds to `paper_trading/positions_log.csv`. Commit the `paper_trading/` folder after each run.
+**`paper_trading.ipynb`:** the one notebook meant to be re-run. It downloads the newest prices, logs Model A2's prediction for the day in `paper_trading/model_predictions_log.csv`, scores earlier predictions, and adds to `paper_trading/positions_log.csv`. The first time in a session it installs the libraries and stops; restart the session and run it again. Commit the `paper_trading/` folder after each run.
 
 **`final_check_model_A2.ipynb`:** the same three steps; upload `data/btc_daily_2014_to_dec2026.csv` and `results/predictions_A.csv`. It takes about 15–30 minutes.
 

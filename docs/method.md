@@ -327,6 +327,9 @@ Its control drops every physics input.
 
 `notebooks/paper_trading.ipynb` keeps a dated log (`paper_trading/positions_log.csv`) of the positions of B0, B1, P1, P2 and P5 on Bitcoin, from 13 Dec 2026. Until 16 Dec 2026 it also logged the 16 other coins, and Z1 and Z2 (section 22) on those coins. They were retired when the project became Bitcoin-only; their rows stay in the log.
 
+- **The model's predictions (from 16 Dec):** each run also trains Model A2's five forests for the current quarter and logs the day's prediction in `paper_trading/model_predictions_log.csv`: the answer most of the five give (a tie counts as "neither"), the votes, and the two price levels that decide the outcome. The model's paper position is 1 the day after a "big rise" prediction, else 0.
+- **The scorecard** (`paper_trading/model_scorecard.csv`) is rebuilt on every run. A prediction's outcome is the first close beyond either level within 5 days, or "neither" after 5 days.
+- **Checks in the notebook:** on the days step 10 already predicted, the forests give exactly the saved answers; wherever the model's own label is known, the scorecard's outcome is the same.
 - **Each run** downloads the newest complete days, adds new rows and never rewrites old ones.
 - **Its role (from 16 Dec):** a demo, to show people how the model works in real time. It is not used to test or choose models. It still has one useful property: every row is written before its outcome is known.
 
