@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 16 Dec | A longer history and 14 intuitive new inputs did not give a better model | Method | Reported as a negative result; the model predicted well only in older years |
 | 16 Dec | A markdown auto-fix rewrote a formula as if it were a broken link | Documentation | Caught by reading the diff; formula restored |
 | 14 Dec | A docs edit dropped a section heading, and a commit went out half-finished | Process | Heading restored; the edit scripts now stop the commit if any step fails |
 | 14 Dec | The bar "beats buy-and-hold on 12 of 16 coins" was too easy for a falling market | Method | Reported next to the random-trader test, which says no skill |
@@ -38,6 +39,12 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 16 Dec: a longer history and 14 intuitive new inputs did not give a better model
+
+- **What happened:** step 12 tried seven ideas that all sound sensible (is the market heating up, day of the week, volume, trend, place in the range, two forests, a steadier forest). Only volume passed the keep rule, by 0.4 points. The finished Model A4 scored the same as Model A2 on the kept-back days, at guessing level.
+- **What the detail showed:** the model family predicted better than guessing in 2016–2020 (about 39%) and has not clearly done so since. So the weak recent scores are not for lack of inputs.
+- **Lesson:** an idea being intuitive does not make it predictive. And before adding inputs, check *when* a model worked: if its skill has faded over time, more inputs of the same kind won't bring it back.
 
 ### 14 Dec: the bar "beats buy-and-hold on 12 of 16 coins" was too easy for a falling market
 

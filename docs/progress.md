@@ -33,6 +33,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Overnight plan, Rounds 3 and 4: filters on the 16 coins | Model building | n/a | Done 14 Dec (exploratory). AI filter: overfitting. Bitcoin-trend filter: better on paper, not proven | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, `results/step9b_checks_and_round4/` |
 | Step 10: Model A2 on 16 other coins | Model building | n/a | Done 14 Dec (exploratory). No skill carried over; physics inputs not shown to help | `notebooks/step10_model_A2_on_other_coins.ipynb`, `results/step10_other_coins/` |
 | Step 11: physics inputs and prediction quality (Bitcoin) | Model building | n/a | Done 14 Dec (exploratory). Narrow "improve" on the fair days; neither model beats guessing | `notebooks/step11_physics_and_prediction_quality.ipynb`, `results/step11_prediction_quality/` |
+| Step 12: a better swing-point model (Model A4) | Model building | n/a | Done 16 Dec (exploratory). Not better: 0 of 3 target conditions met | `notebooks/step12_better_model_A4.ipynb`, `results/step12_better_model/` |
 | Paper-trading demo | Model building | Ongoing | Started 13 Dec 2026; Bitcoin only, and logging Model A2's predictions, since 16 Dec | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 
 ## Against the abstract's four commitments
@@ -58,6 +59,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 16 Dec | Step 12 (plan frozen first): seven intuitive ideas tried on 8 years of development days; only volume was kept. The result, Model A4, was scored once on the kept-back days: 33.9% balanced accuracy against Model A2's 33.7% and guessing's 33.3%. It met none of the 3 target conditions. The model family beat guessing in 2016–2020 but not clearly since. | `notebooks/step12_better_model_A4.ipynb`, [results.md](results.md) |
 | 16 Dec | Decided what "accurate" and "precise" mean (balanced accuracy; precision against base rates), which days are kept back (30 Jul 2024 – 12 Dec 2026, scored once), and the target a new model must meet. Plan for step 12 (Model A4) frozen before running. | [decisions.md](decisions.md) |
 | 16 Dec | Decided: the five trend rules stay in the paper-trading demo, next to the model, for comparison. | [decisions.md](decisions.md) |
 | 16 Dec | The paper-trading demo now logs Model A2's daily prediction for Bitcoin, with a scorecard and a paper position for the model. First prediction, for the close of 14 Dec: "neither" (all 5 forests), written a day late. | `notebooks/paper_trading.ipynb`, `paper_trading/` |

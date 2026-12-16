@@ -680,6 +680,67 @@ From `notebooks/step11_physics_and_prediction_quality.ipynb`, run on 14 Dec. Bit
 
 Full tables: `results/step11_prediction_quality/`.
 
+## Step 12: building a better swing-point model, Model A4 (exploratory)
+
+From `notebooks/step12_better_model_A4.ipynb`, run on 16 Dec. Bitcoin only. The steps, the keep rule, the kept-back days and the target were pushed first ([decisions.md](decisions.md)). Scores are for prediction, not money; median of 5 seeds.
+
+**The search on the development days** (walk-forward test days 3 Apr 2016 – 29 Jul 2024, 3,040 days; models learn from 4 Apr 2015). Balanced accuracy; guessing = 33.3%:
+
+| Step | Inputs | Median | Seeds ahead | Kept? |
+| --- | --- | --- | --- | --- |
+| 0. Start: Model A2's inputs, learning from 2015 | 8 | 37.75% | | start |
+| 1. Heat and squeeze | 12 | 37.38% | 0 of 5 | dropped |
+| 2. Day of the week | 9 | 38.03% | 3 of 5 | dropped |
+| 3. Volume | 10 | 38.13% | 5 of 5 | **kept** |
+| 4. Trend state | 14 | 38.41% | 2 of 5 | dropped |
+| 5. Place in the recent range | 13 | 37.59% | 0 of 5 | dropped |
+| 6. Two questions, two forests | 10 | 37.17% | 0 of 5 | dropped |
+| 7. A steadier forest (leaf of 20 days) | 10 | 37.91% | 2 of 5 | dropped |
+
+**Model A4** = Model A2's 8 inputs + `Rel_volume` and `Volume_trend`, one forest, learning from 2015.
+
+**The kept-back days, scored once** (30 Jul 2024 – 12 Dec 2026, 861 days; base rates: big rise 17.3%, big fall 18.8%, neither 63.9%):
+
+| Measure | Model A4 | A4 without physics | Model A2 |
+| --- | --- | --- | --- |
+| Balanced accuracy | 33.9% | 29.0% | 33.7% |
+| Its 95% range (average of seeds) | 29.0% to 37.7% | 25.4% to 33.0% | 28.5% to 38.6% |
+| Plain accuracy | 40.2% | 40.8% | 32.6% |
+| Big rise: precision / recall / times said | 16.0% / 11.4% / 104 | 10.7% / 7.4% / 103 | 18.9% / 16.8% / 133 |
+| Big fall: precision / recall / times said | 19.4% / 41.4% / 349 | 14.7% / 25.3% / 281 | 17.9% / 53.7% / 487 |
+
+**The target: 0 of 3 conditions met.**
+
+| Condition | What happened | Met? |
+| --- | --- | --- |
+| Balanced accuracy's 95% range wholly above 33.3% | 29.0% to 37.7% | no |
+| Beats Model A2, with the range of the difference above zero | −0.2 points; range −3.8 to +3.3 | no |
+| Both precisions above their base rates | big rise 16.0% (base 17.3%); big fall 19.4% (base 18.8%) | no |
+
+**When the model predicted well (added after seeing the results):**
+
+| Days | Model A4: balanced accuracy | 95% range | Against guessing |
+| --- | --- | --- | --- |
+| Development days, all (3,040) | 38.2% | 35.0% to 41.3% | above |
+| Apr 2016 – Oct 2020 (1,660) | 39.0% | 35.1% to 42.8% | above |
+| Oct 2020 – Jul 2024 (1,380) | 37.0% | 31.9% to 42.2% | cannot be told apart |
+| Kept-back days (861) | 33.4% | 29.0% to 37.7% | cannot be told apart |
+
+- **Year by year:** 2016 50.5%, 2017 36.2%, 2018 31.9%, 2019 39.8%, 2020 33.0%, 2021 39.0%, 2022 36.5%, 2023 30.8%, 2024 38.1%, 2025 32.0%, 2026 35.5%. Above 33.3% in 7 of 11 years. 2016 covers only 273 days.
+- **A placebo** (the same recipe fed 10 columns of random numbers, 2 seeds) scored 34.1% and 34.3% on the development days and 31.5% and 31.9% on the kept-back days. So the scoring is not biased.
+
+**The physics comparison:**
+
+- **Kept-back days:** with physics 33.4%, without 29.2% (average of seeds); ahead on 5 of 5 seeds; 95% range of the difference +1.0 to +7.6 points.
+- **Development days:** level (38.2% with, 38.4% without).
+- As in step 11, "helps" means "at guessing level instead of below it".
+
+**What Model A4 relies on:** RSI 17.2%, MACD 12.8%, Temperature 12.5%, MACD signal 12.1%, volume trend 11.1%, spring stretch 10.8%, MACD histogram 9.0%, relative volume 5.0%, velocity 5.0%, acceleration 4.4%.
+
+**How to describe it:** no better model yet. Model A4 equals Model A2 on the days that count, and both are at guessing level there. The model family did beat guessing in 2016–2020 and has not clearly done so since.
+
+Full tables: `results/step12_better_model/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).

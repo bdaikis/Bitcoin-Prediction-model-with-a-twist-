@@ -338,6 +338,14 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The physics comparison, as the abstract promises:** Model A4 is also scored without its physics inputs (velocity, acceleration, spring stretch, temperature, and the heat-and-squeeze inputs if step 1 is kept). This is the one other model scored on the kept-back days.
 - **Known in advance:** 8 choices are made on the development days, so Model A4's score there will flatter it. Only the kept-back score counts. One coin and about 860 kept-back days can only show a fairly large improvement.
 
+**Step 12 done (16 Dec)** in `notebooks/step12_better_model_A4.ipynb` (numbers in [results.md](results.md)).
+
+- **Model A4 is not a better model.** It met 0 of the 3 conditions. On the kept-back days it scored 33.9% balanced accuracy against Model A2's 33.7%; guessing gives 33.3%.
+- **Only the volume inputs were kept** from the seven steps. Model A4 is Model A2's 8 inputs plus 2 volume inputs, learning from 2015.
+- **The model family did beat guessing in the older years** (39.0% for Apr 2016 – Oct 2020, 95% range 35.1% to 42.8%), and has not clearly done so since.
+- **The physics inputs again separated "at guessing level" from "below it"** on the kept-back days (+4.3 points, 95% range +1.0 to +7.6).
+- **Status:** Model A2 stays the model in the demo. Model A4 is recorded, not adopted. The kept-back days have now been used once for this model family; a second model scored on them is no longer a clean test.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.

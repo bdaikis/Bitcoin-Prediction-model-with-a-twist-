@@ -16,6 +16,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 - **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec). The group presentation (8 Dec).
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
 - **The main goal from 16 Dec on:** build the most accurate and precise model that predicts Bitcoin's swing points. Bitcoin only. Paper trading is a demo of the model in real time, not a test.
+  - **First attempt (step 12, Model A4):** a longer history and 14 intuitive new inputs did not give a better model. On the kept-back days it scores 33.9% balanced accuracy against Model A2's 33.7%; guessing gives 33.3%. The model family did beat guessing in 2016–2020.
 - **The question from 14 Dec on:** how do physics features affect a model that predicts Bitcoin swing points? Prediction quality first, trading profit second.
   - **First answer (step 11):** the physics inputs change what the model says, and on the newest days it scored better with them than without (balanced accuracy 33.7% against 29.6%). But neither version can be told apart from guessing (33.3%).
 - **Overnight search, 14 Dec** (every plan frozen before it ran):
@@ -117,6 +118,8 @@ notebooks/
                              Exploratory: Model A2 trained on 16 other coins, and how the coins differ (plan frozen first)
   step11_physics_and_prediction_quality.ipynb
                              Exploratory: Model A2 with and without physics, scored on prediction quality (plan frozen first)
+  step12_better_model_A4.ipynb
+                             Exploratory: a search for a better swing-point model, scored once on kept-back days (plan frozen first)
   paper_trading.ipynb        Live demo: logs Model A2's daily Bitcoin prediction and paper positions; re-run this one any day
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
@@ -143,6 +146,7 @@ results/
   step9b_checks_and_round4/  Outputs of step 9b (not official results)
   step10_other_coins/        Outputs of step 10, with the 170 models' saved daily signals (not official results)
   step11_prediction_quality/ Outputs of step 11 (not official results)
+  step12_better_model/       Outputs of step 12, with Model A4's saved predictions (not official results)
 paper_trading/               The live demo's logs: Model A2's daily predictions, a scorecard, and paper positions. No real money
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
 docs/                        Project documentation (see the map above)

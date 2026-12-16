@@ -21,6 +21,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Cross-check** | A number worked out a second time, by someone else, to see if both agree. | In [results.md](results.md), the model team's numbers to compare with the testing teams' official ones. |
 | **Data snooping** | Trying many versions on the test data and keeping the best. The winner is partly luck, so its score is too optimistic. | Why ATR settings were chosen on practice exams, not the test period. |
 | **Design years** | The days that were looked at while choosing a model's recipe. Results on them are too good to be true; only later days are a fair test. | For Model A2: up to 29 Jul 2024. The AI filter's win was all in these years (step 9b). |
+| **Development days / kept-back days** | Development days are used to choose what goes into a model. Kept-back days are left alone until the model is finished, then used once to score it. | Step 12: development Apr 2016 – Jul 2024; kept back 30 Jul 2024 – 12 Dec 2026. |
 | **Dimensional analysis** | Checking the units of a quantity. Here: double every price and see if the column changes. If it does, it has units. | Used to sort the pandas-ta indicators. |
 | **Dimensionless** | Having no units: a ratio or a percentage. It means the same at any price level. | RSI and Spring_Stretch are dimensionless; Velocity, Acceleration and MACD are in dollars and drift. |
 | **Exploratory** | Results from trying ideas, not from the agreed plan. Useful as leads, not as findings. | The experiments notebook. |
@@ -53,6 +54,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Panel** | Several assets tested side by side with the same rule. | The 16 other coins used to confirm results (step 8). |
 | **Paper trading** | Following a strategy on paper, with no real money, to see how it does on days that haven't happened yet. | The log started on 13 Dec 2026 (`paper_trading/`). From 16 Dec it is a demo only. |
 | **Perpetual swap** | A futures contract with no expiry date; funding payments keep its price near the real price. | The realistic way to short a coin; used in step 8 with real funding rates. |
+| **Placebo** | A fake version of the thing being tested, which should do nothing. If the placebo also "works", the test is broken. | Step 12: a forest fed random numbers scored about 33%, as it should. |
 | **Practice exams** | Date-ordered train/test splits *inside* the training period, used to choose between versions without touching the real test period. | The experiments notebook (`TimeSeriesSplit`, 3 splits). |
 | **Pre-registration** | Writing down exactly what you'll test, and how you'll judge it, before you see the results. | The final check of Model A2 (plan committed before running). |
 | **Precision** | When the model says buy, how often it's right. | ML testing task 1. Compare with the 14% base rate. |

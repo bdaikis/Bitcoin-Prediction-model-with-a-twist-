@@ -434,3 +434,24 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 - **The verdict rule (fixed before running),** on the fair days: higher median balanced accuracy, ahead on at least 4 of 5 seeds, and a 95% range for the difference that lies above zero.
 - **The 95% range:** resample the days 5,000 times in blocks (average 20 days, because neighbouring days share most of their 5-day label), work out the score each time, and take the middle 95%. The seeds only show the forest's randomness; this shows how much the score depends on which days happened.
 - **Checks in the notebook:** the predictions are the same ones step 9 saved; the scoring function matches a 6-day example worked by hand. On made-up random predictions the same code gives about 33%, as it should.
+
+## 25. Step 12: searching for a better model (Model A4)
+
+`notebooks/step12_better_model_A4.ipynb` (16 Dec, exploratory). The plan was pushed before the run ([decisions.md](decisions.md)). Bitcoin only; models are judged on prediction, as in section 24.
+
+- **Two sets of days.** Models are chosen on the **development days** (walk-forward test days, 3 Apr 2016 – 29 Jul 2024). The finished model is scored once on the **kept-back days** (30 Jul 2024 – 12 Dec 2026).
+- **A longer history.** Models learn from 4 Apr 2015, the first day every input has settled, instead of from 20 Oct 2019. Retraining is every 91 days with a 5-day gap, as before.
+- **New inputs tried,** all ratios or percentages built from open, high, low, close and volume:
+
+  | Family | Inputs |
+  | --- | --- |
+  | Heat and squeeze | temperature over 5 days ÷ over 14; over 14 ÷ over 60; the 20-day high-to-low range ÷ ATR(14); the biggest daily move of the last 5 days ÷ temperature |
+  | Calendar | day of the week |
+  | Volume | ln(volume ÷ its 20-day average); ln(5-day average volume ÷ 60-day average) |
+  | Trend state | close ÷ 50-day average − 1; close ÷ 200-day average − 1; 20-day log return; close ÷ 1-year high − 1 |
+  | Place in the range | (close − 20-day low) ÷ (20-day high − 20-day low); distance to the 20-day high and low, in ATRs |
+
+- **Two-forest design tried:** one forest predicts "swing or not"; a second, trained on swing days only, predicts "up or down".
+- **The search:** the steps are tried in a fixed order. A step is kept only if the median balanced accuracy over 5 seeds rises and it is ahead on at least 4 of 5 seeds, on the development days.
+- **The target on the kept-back days** is in [decisions.md](decisions.md): a 95% range above guessing, a 95% range above Model A2, and both precisions above their base rates.
+- **Checks in the notebook:** the inputs don't change when later days are removed; Model A4 retrained for one seed matches the saved predictions; a placebo fed random numbers scores about 33%.

@@ -1,0 +1,9 @@
+,,days,balanced accuracy % (average of seeds),95% range,against guessing (33.3%)
+"development days, all",Model A4,3040,38.2,35.0 to 41.3,above
+"development days, all",Control (no physics),3040,38.4,35.4 to 41.3,above
+"development days, 2016 to Oct 2020",Model A4,1660,39.0,35.1 to 42.8,above
+"development days, 2016 to Oct 2020",Control (no physics),1660,39.4,35.7 to 43.1,above
+"development days, Oct 2020 to Jul 2024",Model A4,1380,37.0,31.9 to 42.2,cannot be told apart
+"development days, Oct 2020 to Jul 2024",Control (no physics),1380,37.3,32.6 to 41.9,cannot be told apart
+kept-back days,Model A4,861,33.4,29.0 to 37.7,cannot be told apart
+kept-back days,Control (no physics),861,29.2,25.4 to 33.0,below
