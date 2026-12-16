@@ -58,6 +58,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 16 Dec | Decided: the five trend rules stay in the paper-trading demo, next to the model, for comparison. | [decisions.md](decisions.md) |
 | 16 Dec | The paper-trading demo now logs Model A2's daily prediction for Bitcoin, with a scorecard and a paper position for the model. First prediction, for the close of 14 Dec: "neither" (all 5 forests), written a day late. | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 | 16 Dec | Main goal set: build the most accurate and precise model that predicts Bitcoin's swing points. Paper trading becomes a demo only. Three suggestions logged as open (what "accurate" and "precise" mean, days kept back, making the demo show the model). Markdown files linted. | [decisions.md](decisions.md) |
 | 16 Dec | Paper trading made Bitcoin-only. The 16 other coins and the rules Z1 and Z2 are retired; their 192 rows stay in the log. Five Bitcoin rows added for 15 Dec (written late, on 16 Dec). The slides are not updated yet. | `notebooks/paper_trading.ipynb`, `paper_trading/` |

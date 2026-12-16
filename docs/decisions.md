@@ -301,6 +301,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **One answer from five forests:** the answer most of the five seeds give; a tie counts as "neither".
 - **A paper position too:** hold Bitcoin the day after a "big rise" prediction, otherwise cash. It is a new entry in the positions log, with its own start date (15 Dec 2026).
 - **Start:** the first prediction is for the close of 14 Dec 2026. It was written on 16 Dec, a day late; the log shows this.
+- **The five trend rules stay in the demo (decided 16 Dec).** They are logged next to the model for comparison: buy-and-hold, the 50-day rule, the blend, and the two temperature-sized versions.
 - **Still a demo.** The scorecard is not used to test or choose models, and Model A2 has not been shown to beat guessing.
 
 ## What the notebook does (facts checked from the file)
@@ -351,7 +352,6 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
   - **Precise:** when the model says "big rise" or "big fall", how often it is right, next to that class's base rate.
   - **Write the target down first,** for example "balanced accuracy clearly above 33% and both precisions clearly above their base rates, on days kept back".
 - **Keep a block of days back for the final score (suggestion, 16 Dec).** Every Bitcoin day up to mid-December 2026 has been looked at, many of them many times. A better model can only be confirmed on days it was not built on. Options: choose models on walk-forward folds up to Jul 2024 and score once on the later days, as before; or wait for new days.
-- **Should the five trend rules stay in the paper-trading demo? (open, 16 Dec; group to decide)** The demo now shows Model A2's predictions (see Decided). The trend rules are still logged next to it for comparison. Their rows stay in the log either way.
 - **Dr. Raif's suggestions after seeing A and B (3 Dec): tune the ATR, try XGBoost, use all the pandas-ta indicators.** Explored in `notebooks/experiments_atr_xgboost_indicators.ipynb` (files in `results/experiments/`). Models A and B and their files are unchanged. Versions were chosen on three "practice exams" inside the training period (`TimeSeriesSplit(n_splits=3, gap=5)`, scored by the % of 2,000 shuffled-signal random traders beaten); the test period was used only to report. *Exploratory, not official:*
   - **ATR:** of 20 settings (ATR length 7–28, k 0.5–2.5), the practice exams picked Dr. Raif's 1.5 × ATR(14). The length barely changes the label; k does. Physics: 1.5 × ATR(14) ≈ 1σ of a 5-day random walk. 31.5% of training days fall beyond it, and a Gaussian walk predicts 32.6%; above k ≈ 2 the data have fat tails. On the test period, 7 of the 20 settings beat 90% of random traders, and the practice and test rankings didn't agree (rank agreement −0.27). So tuning on the test period would be data snooping.
   - **XGBoost:** after the two fixes above, it was behind the Random Forest on the practice exams (A's inputs: 84% vs 97%; B's: 72% vs 89%).
