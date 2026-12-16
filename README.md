@@ -17,6 +17,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
 - **The main goal from 16 Dec on:** build the most accurate and precise model that predicts Bitcoin's swing points. Bitcoin only. Paper trading is a demo of the model in real time, not a test.
   - **First attempt (step 12, Model A4):** a longer history and 14 intuitive new inputs did not give a better model. On the kept-back days it scores 33.9% balanced accuracy against Model A2's 33.7%; guessing gives 33.3%. The model family did beat guessing in 2016–2020.
+  - **Second attempt (step 13):** hourly prices, buying pressure and funding rates did not help predict *which way* a big move goes. For the narrower question "is a big move coming, either way?" a new model (S1) scored 54.2% against 50% for guessing on the kept-back days. That narrowly missed its target, and a one-line rule does almost as well.
 - **The question from 14 Dec on:** how do physics features affect a model that predicts Bitcoin swing points? Prediction quality first, trading profit second.
   - **First answer (step 11):** the physics inputs change what the model says, and on the newest days it scored better with them than without (balanced accuracy 33.7% against 29.6%). But neither version can be told apart from guessing (33.3%).
 - **Overnight search, 14 Dec** (every plan frozen before it ran):
@@ -123,6 +124,8 @@ notebooks/
   00f_get_hourly_data.ipynb  Downloads the hourly Bitcoin bars and checks them (already run; don't re-run)
   step12_better_model_A4.ipynb
                              Exploratory: a search for a better swing-point model, scored once on kept-back days (plan frozen first)
+  step13_new_information_and_swing.ipynb
+                             Exploratory: hourly, buying-pressure and funding inputs; the "swing or not?" question; a noise control (plan frozen first)
   paper_trading.ipynb        Live demo: logs Model A2's daily Bitcoin prediction and paper positions; re-run this one any day
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
                              Dr. Raif's starter notebook (comments fixed, code unchanged)
@@ -150,6 +153,7 @@ results/
   step10_other_coins/        Outputs of step 10, with the 170 models' saved daily signals (not official results)
   step11_prediction_quality/ Outputs of step 11 (not official results)
   step12_better_model/       Outputs of step 12, with Model A4's saved predictions (not official results)
+  step13_new_information/    Outputs of step 13, with Model S1's saved predictions (not official results)
   news_diagnosis/            Outputs of the news diagnosis scripts (not official results)
 paper_trading/               The live demo's logs: Model A2's daily predictions, a scorecard, and paper positions. No real money
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)

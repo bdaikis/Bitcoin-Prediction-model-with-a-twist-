@@ -455,3 +455,34 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 - **The search:** the steps are tried in a fixed order. A step is kept only if the median balanced accuracy over 5 seeds rises and it is ahead on at least 4 of 5 seeds, on the development days.
 - **The target on the kept-back days** is in [decisions.md](decisions.md): a 95% range above guessing, a 95% range above Model A2, and both precisions above their base rates.
 - **Checks in the notebook:** the inputs don't change when later days are removed; Model A4 retrained for one seed matches the saved predictions; a placebo fed random numbers scores about 33%.
+
+## 26. Step 13: new-information inputs and the "swing or not?" question
+
+`notebooks/00f_get_hourly_data.ipynb` and `notebooks/step13_new_information_and_swing.ipynb` (16 Dec, exploratory). The plan was pushed before the run ([decisions.md](decisions.md)). Bitcoin only.
+
+**New data.** Hourly bars for Bitcoin against USDT from Binance's public files, Aug 2017 – Nov 2026: open, high, low, close, volume, buy-side ("taker buy") volume and number of trades. Times are UTC, so a day's 24 bars end when Yahoo's daily bar closes. It is one exchange's price, so only ratios are built from it.
+
+**New inputs,** each known at the day's close:
+
+| Family | Input | How it is worked out |
+| --- | --- | --- |
+| Hourly shape | `Hour_heat` | the day's volatility from its hourly moves ÷ the 14-day average of the same |
+| | `Straightness` | size of the day's net move ÷ the sum of the sizes of its hourly moves (1 = one straight push) |
+| | `Late_push` | the last 6 hours' log return ÷ the day's hourly volatility |
+| | `Biggest_hour` | the biggest hourly move ÷ the typical hourly move that day |
+| Buying pressure | `Buy_share` | buy-side volume ÷ volume, that day |
+| | `Buy_share_7` | the same over the last 7 days |
+| | `Trade_size` | ln(average trade size ÷ its 20-day median) |
+| Funding | `Funding_now` | that day's funding on Bitcoin perpetual swaps, as % a year |
+| | `Funding_7` | its 7-day average |
+| | `Funding_change` | the 7-day average − the 30-day average |
+
+- A day with fewer than 20 hourly bars takes the previous day's values (11 days).
+
+**Two questions.** "Which first?" is the usual three-outcome label. "Swing or not?" merges big rise and big fall into one outcome, "swing"; guessing gives 50% balanced accuracy.
+
+**The noise control.** For each family, the starting model is also given the same number of columns of slow random numbers (each day's value is 0.9 × the day before plus a random step), three times. A family is kept only if it beats the starting model on the median and on 4 of 5 seeds, **and** beats all three noise controls.
+
+**Scoring the finished model.** Once, on the kept-back days (30 Jul 2024 – 30 Nov 2026), with 95% ranges from block resampling as in section 24. For "swing or not?" the precision of "swing" calls is compared with the base rate inside each resample.
+
+**Checks in the notebook:** the hourly file's fingerprint; the new inputs don't change when all three data files are cut off at 30 Jun 2022; Model S1 retrained for one seed matches the saved predictions.

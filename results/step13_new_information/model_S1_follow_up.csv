@@ -1,0 +1,7 @@
+,,days,balanced accuracy %,95% range,against guessing (50%)
+development days,Model S1,1276,53.3,48.8 to 57.9,cannot be told apart
+development days,One-line rule (hotter week),1276,51.6,47.2 to 55.9,cannot be told apart
+kept-back days,Model S1,849,54.2,49.5 to 59.2,cannot be told apart
+kept-back days,One-line rule (hotter week),849,53.3,48.3 to 58.1,cannot be told apart
+all its test days,Model S1,2125,53.9,50.5 to 57.3,above
+all its test days,One-line rule (hotter week),2125,52.2,48.8 to 55.5,cannot be told apart

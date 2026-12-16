@@ -74,6 +74,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Spring stretch** | (Close − SMA_25) ÷ SMA_25: how far the price is from its 25-day average, as a fraction. | A physics input in Model A. |
 | **Survivorship bias** | Looking only at the things that survived, which makes the past look better than it was. | Why the 16 coins were chosen from a 2017 list, including coins that later collapsed. |
 | **Swing point** | A moment just before the price makes a big move up or down. | What the models try to predict. Defined by the label rule. |
+| **Taker buy volume (buying pressure)** | The part of the traded volume bought by people who paid the asking price to buy at once. Above half of the volume means buyers were the ones pushing. | The "buying pressure" inputs in step 13. |
 | **Temperature** | In a gas, how hard the molecules jiggle. Here: how hard the price jiggles (Garman–Klass volatility). | Model A2's best new input (step 7). |
 | **Test period** | The last 30% of dates, kept hidden while training: 6 Aug 2024 to 26 Aug 2026. | All official scores come from here. |
 | **Timing control (slid filter)** | A test of whether a filter's timing matters. Slide its sell days to random places on the calendar, many times, and count how often the real filter does better. | Step 9: each AI filter against 1,000 slid copies of itself. |

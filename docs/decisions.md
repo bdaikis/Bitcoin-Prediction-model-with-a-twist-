@@ -384,6 +384,14 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The physics comparison:** each finished model is also scored without its physics inputs.
 - **Known in advance:** development days for funding are short (about 3.5 years), so that family is tested with less power.
 
+**Step 13 done (16 Dec)** in `notebooks/step13_new_information_and_swing.ipynb` (numbers in [results.md](results.md)).
+
+- **"Which first?": no new model.** No new-information family passed the keep rule; a noise control did better than all three. Model A4 stands, at guessing level on recent days.
+- **"Swing or not?": Model S1 did not meet its target, narrowly.** On the kept-back days it scored 54.2% balanced accuracy (95% range 49.5% to 59.2%; guessing 50%), and its "swing" calls were right 40.4% of the time against a base rate of 35.8% (gap −0.5 to +11.9 points).
+- **A one-line rule does almost as well** (53.3%): "swing if this week was hotter than this fortnight".
+- **The noise control earned its place.** Without it, three families would have been added to the "which first?" model on gains of 0.1 to 0.4 points.
+- **Status:** Model S1 is "leans above guessing, not proven". Model A2 stays in the demo. The kept-back days have now been used twice.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.

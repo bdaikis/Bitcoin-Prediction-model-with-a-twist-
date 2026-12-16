@@ -8,6 +8,8 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 16 Dec | Without a noise control, three useless input families would have been kept | Method | Avoided: the noise control was in the keep rule from the start of step 13 |
+| 16 Dec | A data check found 43 hourly bars that don't start on the hour | Data | Moved to the start of their hour; documented |
 | 16 Dec | "News made the model worse" was too strong a conclusion | Method | Corrected: the money fell, the prediction score did not; random noise did the same damage |
 | 16 Dec | A longer history and 14 intuitive new inputs did not give a better model | Method | Reported as a negative result; the model predicted well only in older years |
 | 16 Dec | A markdown auto-fix rewrote a formula as if it were a broken link | Documentation | Caught by reading the diff; formula restored |
@@ -40,6 +42,18 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 16 Dec: without a noise control, three useless input families would have been kept
+
+- **What happened:** in step 13, hourly shape, buying pressure and funding each raised the "which first?" score by 0.1 to 0.4 points and were ahead on 4 or 5 of 5 seeds. Step 12's keep rule would have kept all three.
+- **What stopped it:** the new third rule. Four columns of random numbers, tried three times, moved the score by −0.5 to +2.6 points. One random draw beat every real family.
+- **Lesson:** "ahead on 5 of 5 seeds" is weak evidence, because all five seeds see the same days. Compare a new input with random columns before believing it.
+
+### 16 Dec: a data check found 43 hourly bars that don't start on the hour
+
+- **What happened:** after an exchange outage in February 2018, Binance's hourly bars started at 28 minutes past the hour for two days. The first version of the download notebook printed PROBLEM for "every bar starts exactly on the hour", and the saved file mixed two time formats.
+- **Fix:** each of those bars is moved to the start of its hour, the count is printed, and the file is saved with one time format.
+- **Lesson:** check the shape of downloaded data before using it, even from a tidy source.
 
 ### 16 Dec: "news made the model worse" was too strong a conclusion
 

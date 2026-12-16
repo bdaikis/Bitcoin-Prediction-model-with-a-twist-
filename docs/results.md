@@ -742,6 +742,60 @@ From `notebooks/step12_better_model_A4.ipynb`, run on 16 Dec. Bitcoin only. The 
 
 Full tables: `results/step12_better_model/`.
 
+## Step 13: new information, and the "swing or not?" question (exploratory)
+
+From `notebooks/00f_get_hourly_data.ipynb` and `notebooks/step13_new_information_and_swing.ipynb`, run on 16 Dec. Bitcoin only. The families, the keep rule, the kept-back days and the targets were pushed first ([decisions.md](decisions.md)). Median of 5 seeds unless stated.
+
+**Facts about the new data:** 81,301 hourly bars from Binance's public files, 17 Aug 2017 – 30 Nov 2026; 127 hours missing (0.16%); 11 days with too few bars. Binance's daily close differs from Yahoo's by 0.09% on a typical day, and the two daily returns have a correlation of 0.99.
+
+**The search on the development days.** Balanced accuracy of the starting model (Model A4's 10 inputs), of each family added to it, and of the best and worst of three noise controls:
+
+| Question (guessing) | Development days | Start | Family: median, seeds ahead | Noise controls | Kept? |
+| --- | --- | --- | --- | --- | --- |
+| Which first? (33.3%) | Oct 2018 – Jul 2024 | 36.64% | hourly shape 36.83%, 5 of 5 | 36.14% to 39.26% | dropped |
+| | | | buying pressure 36.99%, 4 of 5 | | dropped |
+| | Jan 2021 – Jul 2024 | 35.15% | funding 35.28%, 4 of 5 | 33.16% to 36.69% | dropped |
+| Swing or not? (50%) | Oct 2018 – Jul 2024 | 56.64% | heat and squeeze 56.35%, 0 of 5 | 55.84% to 56.69% | dropped |
+| | | | hourly shape 56.92%, 4 of 5 | | **kept** |
+| | | | buying pressure 57.13%, 5 of 5 | | **kept** |
+| | Jan 2021 – Jul 2024 | 51.59% | funding 52.68%, 5 of 5 | 50.56% to 52.35% | **kept** |
+
+- **Which first?:** no family kept, so there is no Model A5. All three families were stopped by the noise control.
+- **Swing or not?:** **Model S1** = Model A4's inputs + hourly shape + buying pressure + funding (20 inputs), learning from Feb 2020.
+
+**Model S1 on the kept-back days, scored once** (30 Jul 2024 – 30 Nov 2026, 849 days; base rates: swing 35.8%, neither 64.2%):
+
+| Measure | Model S1 | S1 without physics |
+| --- | --- | --- |
+| Balanced accuracy (median) | 54.1% | 51.3% |
+| Average of seeds, with 95% range | 54.2% (49.5% to 59.2%) | 51.4% (46.6% to 56.1%) |
+| Plain accuracy | 56.3% | 56.1% |
+| "Swing": precision / recall / times said | 40.4% / 46.4% / 349 | 37.6% / 34.2% / 275 |
+| "Neither": recall | 61.8% | 68.4% |
+
+**The target: 0 of 2 conditions met, both narrowly.**
+
+| Condition | What happened | Met? |
+| --- | --- | --- |
+| Balanced accuracy's 95% range wholly above 50% | 49.5% to 59.2% | no |
+| "Swing" calls right more often than the base rate, with the range of the gap above zero | 40.4% against 35.8%; gap −0.5 to +11.9 points | no |
+
+**Follow-ups (added after seeing the results):**
+
+| Days | Model S1 | One-line rule: "swing if this week was hotter than this fortnight" |
+| --- | --- | --- |
+| Development days (1,276) | 53.3% (48.8% to 57.9%) | 51.6% (47.2% to 55.9%) |
+| Kept-back days (849) | 54.2% (49.5% to 59.2%) | 53.3% (48.3% to 58.1%) |
+| All its test days, Jan 2021 – Nov 2026 (2,125) | 53.9% (50.5% to 57.3%) | 52.2% (48.8% to 55.5%) |
+
+- **Year by year, Model S1:** 2021 59.3%, 2022 52.6%, 2023 45.7%, 2024 55.9%, 2025 56.4%, 2026 55.1%. Above 50% in 5 of 6 years.
+- **The physics comparison:** +2.8 points with the physics inputs (95% range +0.1 to +5.6), ahead on 5 of 5 seeds.
+- **What Model S1 relies on most:** MACD 10.0%, MACD signal 8.8%, RSI 8.7%, Temperature 8.6%, funding change 8.4%. The seven hourly inputs take 19.7% together.
+
+**How to describe it:** "swing or not?" is the first question where a model leans above guessing (about 54% against 50%), in most years. It did not pass the test set for it, and a one-line rule does almost as well. For "which first?", nothing has beaten guessing on recent days.
+
+Full tables: `results/step13_new_information/`.
+
 ## Limitations to state
 
 These are draft points for the documentation team's limitations list. The reasons are in [decisions.md](decisions.md) and [failures.md](failures.md).
