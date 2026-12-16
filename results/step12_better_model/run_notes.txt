@@ -1,0 +1,14 @@
+STEP 12: building a better swing-point model (Model A4)
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit 1645393.
+Notebook:      notebooks/step12_better_model_A4.ipynb
+Data:          data/btc_daily_2014_to_dec2026.csv (Bitcoin only)
+Label:         first touch within 5 days of close +/- 1.5 x ATR(14): big rise (+1), big fall (-1), neither (0)
+Learning:      from 2015-04-04 (expanding), retrain every 91 days, gap 5; first test day 2016-04-03
+Forest:        500 trees, depth 5, balanced class weights; seeds [42, 1, 2, 3, 4]
+Development:   test days ('2016-04-03', '2024-07-29'); keep rule: higher median balanced accuracy and ahead on 4 of 5 seeds
+Steps kept:    ['3 volume']
+Model A4:      {'inputs': ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature', 'Rel_volume', 'Volume_trend'], 'two_forests': False, 'leaf': 1}
+Control:       Model A4 without ['Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature']
+Kept back:     ('2024-07-30', '2026-12-12'), scored once; Model A2's predictions from results/step10_other_coins/model_signals.csv
+Ranges:        stationary block bootstrap, 5000 resamples, average block 20 days, seed 42
+Versions:      pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

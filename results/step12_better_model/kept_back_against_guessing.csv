@@ -1,0 +1,4 @@
+,balanced accuracy % (average of seeds),95% range,against guessing (33.3%)
+Model A4,33.4,29.0 to 37.7,cannot be told apart
+Control (no physics),29.2,25.4 to 33.0,below
+Model A2 (saved),33.6,28.5 to 38.6,cannot be told apart

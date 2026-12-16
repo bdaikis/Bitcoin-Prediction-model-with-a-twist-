@@ -1,0 +1,13 @@
+,development days,development days,kept-back days,kept-back days,kept-back days
+,Model A4,Control (no physics),Model A4,Control (no physics),Model A2 (saved)
+balanced accuracy %,38.125,38.446,33.855,29.018,33.717
+plain accuracy %,44.211,44.243,40.186,40.767,32.636
+big rise: precision %,38.0,38.323,16.038,10.68,18.939
+big rise: recall %,32.962,32.466,11.409,7.383,16.779
+big rise: times said,700.0,682.0,104.0,103.0,133.0
+big fall: precision %,16.947,17.807,19.355,14.695,17.864
+big fall: recall %,26.257,28.119,41.358,25.309,53.704
+big fall: times said,830.0,847.0,349.0,281.0,487.0
+neither: precision %,62.117,61.528,63.971,62.004,68.775
+neither: recall %,55.189,54.835,47.455,53.818,30.727
+neither: times said,1510.0,1514.0,408.0,479.0,241.0

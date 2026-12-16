@@ -1,0 +1,4 @@
+,what happened,met
+1. balanced accuracy: 95% range wholly above 33.3%,29.0 to 37.7,NO
+2. beats Model A2: 95% range of the difference above zero,-3.8 to +3.3,NO
+3. both precisions above their base rates,"big rise 16.0% (base 17.3%), big fall 19.4% (base 18.8%)",NO

@@ -1,0 +1,11 @@
+,importance %,family
+RSI_14,17.2,Model A2: technical
+MACD_12_26_9,12.8,Model A2: technical
+Temperature,12.5,Model A2: physics
+MACDs_12_26_9,12.1,Model A2: technical
+Volume_trend,11.1,volume
+Spring_Stretch,10.8,Model A2: physics
+MACDh_12_26_9,9.0,Model A2: technical
+Rel_volume,5.0,volume
+Velocity_log,5.0,Model A2: physics
+Acceleration_log,4.4,Model A2: physics
