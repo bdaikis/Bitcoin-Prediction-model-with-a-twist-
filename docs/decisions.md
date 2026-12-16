@@ -304,6 +304,40 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The five trend rules stay in the demo (decided 16 Dec).** They are logged next to the model for comparison: buy-and-hold, the 50-day rule, the blend, and the two temperature-sized versions.
 - **Still a demo.** The scorecard is not used to test or choose models, and Model A2 has not been shown to beat guessing.
 
+### What "accurate" and "precise" mean, and the days kept back (decided 16 Dec)
+
+- **Accurate = balanced accuracy.** For each of the three outcomes (big rise, neither, big fall), the share of its days the model caught; then the average of the three. Guessing gives 33.3%. Plain accuracy is not used: always saying "neither" would score about 60%.
+- **Precise = precision of the "big rise" and "big fall" calls,** each next to its base rate (how often that outcome happens anyway).
+- **The label does not change:** within 5 days, which comes first, a close above today's close + 1.5 × ATR(14) or a close below today's close − 1.5 × ATR(14). Changing it would change the question.
+- **Days kept back: 30 Jul 2024 – 12 Dec 2026.** No new model is chosen, tuned or compared on them. The final model is scored there **once**.
+- **Honest limit:** these days are not untouched. Model A2 was scored on them, and we know Bitcoin fell late in 2026. They are the cleanest days available without waiting for new ones.
+- **The target, fixed now.** A new model counts as **better** only if, on the kept-back days, all three hold:
+  1. its balanced accuracy has a 95% range that lies wholly above 33.3%;
+  2. it beats Model A2's balanced accuracy on the same days, with a 95% range for the difference above zero;
+  3. its precision for "big rise" and for "big fall" are both above their base rates.
+
+### Step 12: building a better swing-point model (plan frozen before running, 16 Dec)
+
+- **Where models are chosen: the development days.** Walk-forward test days from April 2016 to 29 Jul 2024, with each model learning from 2015 onwards and retrained every 91 days with a 5-day gap. That is about 8 years, twice as long as Model A2's design years, so differences between models are less noisy. Bitcoin only, from `data/btc_daily_2014_to_dec2026.csv`.
+- **The idea behind the new inputs.** The label asks two questions at once: *will a big move come?* and *which way?* The first is about volatility, which is known to come in bursts; the second is about direction, where the only thing with evidence so far is the trend. So the inputs are added in two families.
+- **The steps, in this fixed order.** Each step is kept only if the median balanced accuracy over 5 seeds rises **and** it is ahead on at least 4 of 5 seeds, on the development days.
+
+  | Step | What is added or changed | The plain idea |
+  | --- | --- | --- |
+  | 0 | Start: Model A2's 8 inputs, learning from 2015 | More history to learn from |
+  | 1 | Heat and squeeze: temperature over 5 days ÷ over 14 days; over 14 ÷ over 60; the 20-day price range in ATRs; the biggest daily move of the last 5 days in units of temperature | Is the market heating up or coiled tight? Big moves follow both |
+  | 2 | Day of the week | Bitcoin is calmer at weekends, and the 5-day window covers different weekdays |
+  | 3 | Volume: today's volume ÷ its 20-day average; the 5-day average ÷ the 60-day average | Big moves tend to come with heavy trading |
+  | 4 | Trend state: close ÷ 50-day average − 1; close ÷ 200-day average − 1; the 20-day log return; the fall from the 1-year high | In an uptrend a rise is more likely to come first |
+  | 5 | Place in the recent range: where the close sits between the 20-day low and high; distance to the 20-day high and to the 20-day low, in ATRs | A close near the edge of its range is one push from a breakout |
+  | 6 | Two questions, two forests: one predicts "swing or not", the other "up or down" (trained on swing days only) | Answer the easier question separately from the harder one |
+  | 7 | A steadier forest: each leaf must hold at least 20 days | Fewer rules built on a handful of days |
+
+- **Everything else stays as in Model A2:** a 500-tree Random Forest, depth 5, balanced class weights, 5 seeds, the same label. No fees or trading are involved: this is about prediction.
+- **The result is called Model A4** (A3 was the news model). It is then run on through the kept-back days and scored once, against the target above.
+- **The physics comparison, as the abstract promises:** Model A4 is also scored without its physics inputs (velocity, acceleration, spring stretch, temperature, and the heat-and-squeeze inputs if step 1 is kept). This is the one other model scored on the kept-back days.
+- **Known in advance:** 8 choices are made on the development days, so Model A4's score there will flatter it. Only the kept-back score counts. One coin and about 860 kept-back days can only show a fairly large improvement.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.
@@ -347,11 +381,6 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 
 ## Open (suggested, not yet adopted)
 
-- **Before building for accuracy and precision: fix what the two words mean (suggestion, 16 Dec; group to decide).**
-  - **Accurate:** use balanced accuracy, not plain accuracy. About 6 days in 10 are "neither", so a model that always says "neither" is 60% accurate and useless.
-  - **Precise:** when the model says "big rise" or "big fall", how often it is right, next to that class's base rate.
-  - **Write the target down first,** for example "balanced accuracy clearly above 33% and both precisions clearly above their base rates, on days kept back".
-- **Keep a block of days back for the final score (suggestion, 16 Dec).** Every Bitcoin day up to mid-December 2026 has been looked at, many of them many times. A better model can only be confirmed on days it was not built on. Options: choose models on walk-forward folds up to Jul 2024 and score once on the later days, as before; or wait for new days.
 - **Dr. Raif's suggestions after seeing A and B (3 Dec): tune the ATR, try XGBoost, use all the pandas-ta indicators.** Explored in `notebooks/experiments_atr_xgboost_indicators.ipynb` (files in `results/experiments/`). Models A and B and their files are unchanged. Versions were chosen on three "practice exams" inside the training period (`TimeSeriesSplit(n_splits=3, gap=5)`, scored by the % of 2,000 shuffled-signal random traders beaten); the test period was used only to report. *Exploratory, not official:*
   - **ATR:** of 20 settings (ATR length 7–28, k 0.5–2.5), the practice exams picked Dr. Raif's 1.5 × ATR(14). The length barely changes the label; k does. Physics: 1.5 × ATR(14) ≈ 1σ of a 5-day random walk. 31.5% of training days fall beyond it, and a Gaussian walk predicts 32.6%; above k ≈ 2 the data have fat tails. On the test period, 7 of the 20 settings beat 90% of random traders, and the practice and test rankings didn't agree (rank agreement −0.27). So tuning on the test period would be data snooping.
   - **XGBoost:** after the two fixes above, it was behind the Random Forest on the practice exams (A's inputs: 84% vs 97%; B's: 72% vs 89%).
