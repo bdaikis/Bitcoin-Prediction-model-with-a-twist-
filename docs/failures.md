@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 16 Dec | A markdown auto-fix rewrote a formula as if it were a broken link | Documentation | Caught by reading the diff; formula restored |
 | 14 Dec | A docs edit dropped a section heading, and a commit went out half-finished | Process | Heading restored; the edit scripts now stop the commit if any step fails |
 | 14 Dec | The bar "beats buy-and-hold on 12 of 16 coins" was too easy for a falling market | Method | Reported next to the random-trader test, which says no skill |
 | 14 Dec | Yahoo had not published the finished day 20 minutes after midnight UTC | Data | The paper-trading notebook adds nothing until the day appears, and now skips anything after a missing day |
@@ -39,12 +40,14 @@ Finding problems is part of doing science; several of these make good Q&A answer
 ## Look-ahead and method traps
 
 ### 14 Dec: the bar "beats buy-and-hold on 12 of 16 coins" was too easy for a falling market
+
 - **What happened:** step 10's plan said Model A2 "works on other coins" if it beat buy-and-hold on 12 or more of 16. It did, on exactly 12.
 - **Why that proves little:** 11 of the 16 coins fell in those days, and the model holds a coin on about 28% of days. Anything that sits mostly in cash beats buy-and-hold when prices fall. It beat buy-and-hold on 10 of the 11 coins that fell and on 2 of the 5 that rose.
 - **What the fair test said:** against random traders making the same trips at random times, the model beat 95% of them on 1 coin of 16.
 - **Lesson:** choose a bar that a do-nothing strategy can't pass. Compare with a random trader who spends the same time in the market, not with buy-and-hold alone.
 
 ### 14 Dec: the AI filter's "clear win" on 16 coins came only from the years the model was designed on
+
 - **What happened:** Round 3 was frozen in advance: use Bitcoin's Model A2 as a filter on the 16 coins' trend rule, over 19 Oct 2020 – 12 Dec 2026. It passed its own rule as a "Tier 1 clear win" ($4.98 against $3.22).
 - **How it was found to be wrong:** the result was split at 29 Jul 2024, the last day used to design Model A2. In the design years the filter made $5.64 against $2.52. After them it made $0.88 against $1.27.
 - **Why:** Model A2's recipe was chosen by looking at Bitcoin in 2020–2024. The 16 coins move with Bitcoin, so for those years they were not new information.
@@ -52,27 +55,32 @@ Finding problems is part of doing science; several of these make good Q&A answer
 - **Lesson:** freezing a plan stops you changing your mind after seeing results. It does not make the plan right. A test window must only hold days that had no part in building the thing being tested, and "different coins" are not "different days".
 
 ### 14 Dec: news and event inputs made the model worse
+
 - **What happened:** nine inputs (news tone from an AI language model, Fear & Greed, VIX, dollar, S&P 500, interest rates, Fed days) were added to Model A2. Final money fell from $6.96 to $2.63, behind on 5 of 5 seeds.
 - **Why (likely):** more inputs for the same number of days give a forest more ways to fit noise. The forest gave the new inputs 42% of its importance, so it did use them; the patterns just didn't repeat. Slow inputs such as interest rates can also act like a calendar, telling the forest *which period it is in* rather than what comes next.
 - **Limits of the test:** headlines only, one news source, daily data, and news counted a day late to rule out look-ahead.
 - **Lesson:** an input that sounds important is not always useful. Test each addition against a control, with the rule for "better" written down first.
 
 ### 14 Dec: shorting lost money on the 16 other coins
+
 - **What happened:** the long/short strategies were tested on 16 coins with real funding rates. Each one ended far below its long-only version (for example $1.75 against $7.14 for the 50-day rule). Shorts were wiped out 18 times, on days when a coin's high was 90% or more above the previous close.
 - **Why:** small coins can double in a day, and a short's loss has no ceiling. Downtrends in these coins are also full of sharp bounces.
 - **Lesson:** "earn when the price falls" sounds symmetrical to "earn when it rises", but it isn't. The most a long can lose is 100%; a short can lose more than that in a day.
 
 ### 14 Dec: the CME futures premium can't be measured day by day from Yahoo data
+
 - **What happened:** the plan was to measure the CME basis from Yahoo's `BTC=F` and `BTC-USD`. But the two closes are 2–3 hours apart. That adds about 1.5% of noise a day to a premium of about 0.3%, and the yearly estimates came out impossible (−20% a year in 2018–2019).
 - **What we did:** used only what the data supports, the average rise of the premium with days to expiry (about 4–5% a year). The CME cost model is a constant 5% a year, with 0% and 10% shown.
 - **Lesson:** two prices can only be compared if they were taken at the same moment.
 
 ### 14 Dec: the Fed calendar reader silently missed half the meetings
+
 - **What happened:** the first version of the code that reads the Fed's meeting dates found only 4 meetings a year from 2021 on. The page gives alternate rows a different label, and the code only looked for one of them.
 - **How it was found:** the notebook checks that there are 8 scheduled meetings a year. It printed PROBLEM.
 - **Lesson:** when reading data from a web page, always check a count you already know.
 
 ### 14 Dec: two news and event sources couldn't be reached
+
 - **What happened:**
   - GDELT, the news database planned for headlines, rate-limited every request from this session.
   - The official pages for US inflation (CPI) release dates refused or dropped every request.
@@ -81,6 +89,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
   - **CPI days:** dropped. The dates were not typed from memory, because wrong dates would quietly spoil the test.
 
 ### 13 Dec: Model A2's gains on the training years vanished on new days
+
 - **What happened:** steps 2–7 raised Model A2 from $3.42 to $6.79 on 2020–2024, beating buy-and-hold with about half the worst fall. Then the frozen version was scored once on 6 Aug 2024 – 26 Aug 2026. There it made $1.09, against $1.41 for buy-and-hold, $1.13 for its own control and $1.15 for Model A. It answered "no" to all five frozen questions.
 - **Why:** about 22 versions were tried on the same 2020–2024 days. Each kept change passed a rule (higher median, ahead on 4 of 5 seeds), but with that many tries some changes pass by luck. They fit the quirks of those years: this is **overfitting**, also called the garden of forking paths. The look-elsewhere effect from 3 Dec, on a bigger scale.
 - **What saved us:** the plan for the final check was written and pushed before the new data was downloaded, so the result couldn't be bent after the fact.
@@ -91,6 +100,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
   - A negative result honestly reported is worth more than an impressive number that won't repeat.
 
 ### 13 Dec: inputs still settling in the first training months
+
 - **What happened:** step 4 recalculated the inputs from the new 2014 file. On the test days they agreed with the old ones to about 1 part in 10¹¹, and the labels were identical. Yet step 3's version gave different results: −22% to +14% per seed.
 - **Why:** RSI, MACD and ATR are running averages, so each day's value depends on all earlier days. `data/btc_daily.csv` starts on 1 Sep 2019. In Oct–Dec 2019 these inputs had not settled yet: they were up to about 14–25% off the values calculated from 2014. Dr. Raif's code drops only the first 50 days (the 50-day average's warm-up), which isn't long enough for them. Those ~70 rows were in every training set of steps 1–3, and in Models A and B.
 - **What it changed:**
@@ -103,18 +113,21 @@ Finding problems is part of doing science; several of these make good Q&A answer
   - Our model's results move a lot when a few training rows change slightly. Differences between versions of that size are not evidence.
 
 ### 12 Dec: shuffled-signal random traders are unfair when the model holds for several days
+
 - **What happened:** in step 1, Model A held Bitcoin for 5 days after each buy signal. Its buy signals come in clusters, and a cluster overlaps into one stay. Shuffling the signals spreads the buys out, so each random trader owned Bitcoin on about 1,183 days, against the model's 670. Bitcoin rose 5.5 times over those years, so more days in Bitcoin meant more money, whatever the timing. Model A seemed to beat only 23% of random traders. The 2023 numbers were the most extreme: 0% of random traders beaten, for every seed.
 - **How it was found:** the notebook printed the days in Bitcoin for the model and for the random traders, and they were far apart.
 - **Fix:** a second test that shuffles the model's **trips** (each unbroken stretch in Bitcoin) instead of its signals. Every random trader then owns Bitcoin on the same number of days, and trades as often, as the model. Only the timing differs. With it, the 5-day hold beat 65% of random traders.
 - **Lesson:** a luck test must give the random traders the same chances as the model in everything except the thing being tested (here, timing). Always check what the random traders end up doing.
 
 ### 12 Dec: Model A beat random traders but lost to a one-line trend rule
+
 - **What happened:** in step 1, retrained every quarter, Model A beat 96% of random traders. But 88% of its buy signals came on days when the price was above its 50-day average. The rule "own Bitcoin the day after a close above the 50-day average" turned $1 into $9.24 over the same days, against $4.33 for Model A and $5.50 for buy-and-hold.
 - **Why the random-trader test missed it:** random traders act at random times, so any rule that stays in Bitcoin during rising stretches beats most of them. Beating them shows the timing isn't random. It doesn't show the model is better than a simple rule.
 - **Fix:** compare every Model A2 version with the trend rule as well as with random traders.
 - **Lesson:** always compare a model with the simplest rule that could do the same job.
 
 ### 3 Dec: 13 indicators secretly use future prices
+
 - **What happened:** Dr. Raif suggested training on all the pandas-ta indicators. `df.ta.study("All")` gives 270 columns, and 13 of them use prices from *after* the day they describe:
   - `DPO_20` (its default `centered=True` shifts it into the future);
   - the Ichimoku Chikou span `ICS_26`;
@@ -129,26 +142,31 @@ Finding problems is part of doing science; several of these make good Q&A answer
   - The testing teams can't catch this from the predictions files. It has to be caught at the model-building stage.
 
 ### 3 Dec: the Random Forest with all the indicators never says buy
+
 - **What happened:** with all 233 safe extra columns, the Random Forest gave 0 buy signals on the test period, so $1 stayed $1.00. Its practice score was 49%, no better than random.
 - **Likely reason:** about half the columns are in dollars or volume units, and the test-period prices sit above most of the training range. Its most-used input, `LDECAY_1`, is outside its training range on 88% of test days. A tree model can't extrapolate beyond what it trained on.
 - **Lesson:** more inputs isn't automatically better. Check the units of every input (next items).
 
 ### 3 Dec: tuning on the test period would have been data snooping
+
 - **What happened:** 20 ATR settings were tried. On the test period, 7 of them beat 90% of random traders, and the best beat 99%. But the training-period ranking and the test-period ranking disagreed: rank agreement −0.27. Dr. Raif's setting was 1st on the practice exams and 18th on the test.
 - **What we did instead:** chose the setting on three "practice exams" inside the training period, and used the test period only to report.
 - **Lesson:** this is the **look-elsewhere effect**. Look in enough places and something looks significant by chance. It's one reason particle physics asks for 5σ before claiming a discovery. Never pick the best of many versions on the test period.
 
 ### 3 Dec: a statistical drift check missed the dollar columns
+
 - **What happened:** while building the experiments notebook, the first attempt at spotting drifting columns used the training period alone, and it hardly flagged the dollar-unit columns. (That first check wasn't kept in the notebook.) Bitcoin already rose from about $5k to $73k inside the training period, so drift looked "normal" there.
 - **Fix:** a **dimensional-analysis test**. Recompute every indicator with all prices doubled and volume tripled. A column that changes has units; one that doesn't is dimensionless. On the test period, columns with units were outside their training range on a median 75% of days; dimensionless ones on only 2%.
 - **Lesson:** a physics idea (units) gave a cleaner test than a statistical rule. But dimensionless doesn't guarantee steady: `NVI_1` is a ratio that still builds up over time like a price.
 
 ### 30 Nov: dollar-unit inputs drift between training and test
+
 - **What happened:** Velocity, Acceleration and MACD are in dollars. In a trial run on 30 Nov, their typical size in the test period was about 2.5 times the training period's, and 15–18% of test days fell outside the training data's middle 95% (5% would be normal). RSI (3%) and Spring_Stretch (1%) are unit-free and don't drift.
 - **Status:** a limitation to state on the slides. Model A can't change before 8 Dec.
 - **Suggested fix after the pitch:** percentage versions (velocity as % change, MACD divided by price). See [decisions.md](decisions.md).
 
 ### 30 Nov: Dr. Raif's built-in luck test doesn't test luck
+
 - **What happened:** cell 6 of the starter notebook resamples the strategy's own daily returns 2,000 times (a bootstrap) and t-tests the average profit against a 10% target. That shows the range of the model's *own* profit, but it never compares the model with what random trading would earn, so it can't tell skill from luck. And the t-test becomes "significant" just by running more simulations: the t-value grows with the square root of the number of runs.
 - **What we did instead:** the shuffled-signal random-trader test (hypothesis testing). Shuffle the model's buy/sell/hold signals across the days, and see how many random traders the real model beats.
 - **Lesson:** a test has to compare against what *luck alone* would produce. Never quote cell 6's t-test or its "Ready for deployment" verdict.
@@ -156,43 +174,51 @@ Finding problems is part of doing science; several of these make good Q&A answer
 ## Bugs
 
 ### 3 Dec: Dr. Raif's XGBoost line crashes on our labels
+
 - **What happened:** uncommented as written, the XGBoost line stops with an error. XGBoost needs the classes numbered 0, 1, 2, but our labels are −1, 0, +1. With only the labels shifted, it runs, but says "hold" on 672 of 751 test days, because XGBoost has no `class_weight='balanced'` option.
 - **Fix:** shift the labels by +1 for training (and back by −1 after predicting), and pass `sample_weight=compute_sample_weight('balanced', y)`.
 - **Lesson:** a commented-out line in a starter notebook is an idea, not tested code.
 
 ### 14 Dec: Yahoo had not published the finished day 20 minutes after midnight UTC
+
 - **What happened:** the paper-trading notebook was run at 00:20 UTC on 14 Dec to log the positions for 14 Dec. Yahoo returned 12 Dec and then the unfinished 14 Dec, with 13 Dec missing. The notebook added no rows, which was right.
 - **The hidden risk:** if a day stayed missing while later days arrived, every moving average would quietly shift by one day.
 - **Fix:** the notebook now uses only the unbroken run of days after 12 Dec, and prints a message if a day is missing.
 - **Lesson:** a download can have holes. Check that the dates are consecutive before calculating anything with a window. Run the notebook a few hours after midnight UTC (after about 11am in Kuala Lumpur).
 
 ### 14 Dec: a check failed because its pass mark was stricter than its wording
+
 - **What happened:** the news notebook checks that FinBERT gives three test sentences "the obvious sign". The code asked for a score beyond ±0.5. "Bitcoin crashes 20% as investors panic" scored −0.48. That is clearly negative, but the check printed PROBLEM.
 - **Fix:** the pass mark is now ±0.2, the line the same notebook already uses for "close to neutral". No headline score changed, and the notebook was run again so its saved output matches its code.
 - **Lesson:** set a check's pass mark from what it is meant to test, before running it. Changing a pass mark after a failure is only fair if the reason is written down.
 
 ### 14 Dec: the headline file was almost frozen one request short, with uneven coverage
+
 - **What happened:** the collector asks Google News for one day at a time, in three passes. To save time, a copy was to be frozen after two passes, at "1,814 requests". The right count was 1,815, so the copy missed the request for 10 Dec 2026. A second check showed that two passes also cover the dates unevenly: one date in three is asked for twice, the others once.
 - **How it was found:** before the file was used, its request days were compared with the list of days the two passes should contain.
 - **Fix:** the collector was left to finish all three passes, so every date is asked for twice. No result had been looked at.
 - **Lesson:** don't count by hand what the code can count. Check a data file against what it should contain before using it.
 
 ### 2 Dec: Colab got stuck in a restart loop
+
 - **What happened:** Dr. Raif's install cell uses `pip install "numpy<2.3" --force-reinstall`, which reinstalls numpy every time it runs. Each reinstall asks Colab to restart, and "Run all" after the restart ran the install again, in a loop.
 - **Fix:** the install cell first tries to load `pandas_ta`. If that works, it skips the install. If not, it runs Dr. Raif's two install commands unchanged and stops on purpose until the session is restarted.
 - **Lesson:** install cells should check before they install.
 
 ### 30 Nov: the ticker was typed in at run time
+
 - **What happened:** the starter notebook asks for the coin with `ticker = input(...)`. Each run could use a different coin, and the saved outputs were from ETH.
 - **Fix:** our copy sets `ticker = "BTC-USD"` and loads the saved data file, so every run is identical.
 
 ### 30 Nov: reading the CSV could change the last digit of prices
+
 - **What happened:** pandas' default CSV reader can change the 16th significant digit of a price. That's tiny, but it means two runs aren't exactly identical.
 - **Fix:** every notebook reads the data with `pd.read_csv("data/btc_daily.csv", index_col="Date", parse_dates=True, float_precision="round_trip")`.
 
 ## Documentation and process
 
 ### 30 Nov: comments in Dr. Raif's notebook didn't match the code
+
 - **What happened:** several comments described different numbers from the code:
   - `diff(4)` described as 3 days;
   - `SMA_25` described as 50;
@@ -202,13 +228,22 @@ Finding problems is part of doing science; several of these make good Q&A answer
 - **Fix:** comments and printed text corrected to match the code. No calculation changed. The as-received version is commit `652239f`.
 - **Lesson:** trust the code over the comment, and check both.
 
+### 16 Dec: a markdown auto-fix rewrote a formula as if it were a broken link
+
+- **What happened:** the markdown checker (`markdownlint`) was run with its automatic fix. It read the Garman–Klass formula `(2 ln 2 − 1)[ln(C/O)]²` in `method.md` as a link written backwards and swapped the brackets. It also removed a space inside `L* = μ/σ²` in `decisions.md`.
+- **How it was found:** every changed line that was not a blank line was read before committing.
+- **Fix:** both formulas were restored, with a `×` and escaped asterisks so the checker leaves them alone.
+- **Lesson:** an automatic fix is a suggestion. Read the diff, above all where there is maths.
+
 ### 14 Dec: a docs edit dropped a section heading, and a commit went out half-finished
+
 - **What happened:** an edit to `decisions.md` (by an AI assistant) replaced the heading "What the notebook does" instead of inserting text above it, so that section lost its title (commit `cf1a07b`). The next docs script then failed halfway, but the commit command still ran, so commit `2d74953` held the results page without the other docs.
 - **How it was found:** the next script checks that the text it is about to replace exists exactly once. It didn't, so the script stopped.
 - **Fix:** the heading was restored and the remaining docs were finished in the next commit.
 - **Lesson:** check each edit exists exactly once before making it, and never commit after a step that failed.
 
 ### 3 Dec: experiment advice was written before reading the 2 Dec scope
+
 - **What happened:** the first write-up of Dr. Raif's suggestions (by an AI assistant) recommended them for the slides, without first reading the earlier sessions. There, Bhanu had set the scope on 2 Dec: better models come after the presentation, and each team keeps to one or two tasks. The write-up also didn't warn that the experiments notebook prints the random-trader scores the hypothesis testing team was meant to produce themselves.
 - **Fix:** corrected the same day: backup Q&A slide at most, and not shared with the testing teams before 5 Dec.
 - **Lesson (for people and AI agents):** read [decisions.md](decisions.md) and the latest [progress.md](progress.md) before proposing anything. Mark new ideas as suggestions until the group agrees.

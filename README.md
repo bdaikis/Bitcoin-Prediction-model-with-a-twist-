@@ -11,11 +11,12 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 
 **Group presentation:** given on **8 Dec 2026**. Dr. Raif said it was good.
 
-## Where things stand (14 Dec 2026)
+## Where things stand (16 Dec 2026)
 
 - **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec). The group presentation (8 Dec).
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
-- **The question from 14 Dec on:** how do physics features affect a model that predicts Bitcoin swing points? Bitcoin only; prediction quality first, trading profit second.
+- **The main goal from 16 Dec on:** build the most accurate and precise model that predicts Bitcoin's swing points. Bitcoin only. Paper trading is a demo of the model in real time, not a test.
+- **The question from 14 Dec on:** how do physics features affect a model that predicts Bitcoin swing points? Prediction quality first, trading profit second.
   - **First answer (step 11):** the physics inputs change what the model says, and on the newest days it scored better with them than without (balanced accuracy 33.7% against 29.6%). But neither version can be told apart from guessing (33.3%).
 - **Overnight search, 14 Dec** (every plan frozen before it ran):
   - **Trend strategies and futures:** none beat the 50-day trend rule on Bitcoin. Shorting lost. The trend rule with "temperature sizing" (P5) was slightly better risk-adjusted on paper.
@@ -23,7 +24,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
   - **The AI model as a filter:** it hurt on Bitcoin. It looked like a clear win on 16 other coins, but a check showed that was overfitting.
   - **The strongest lead:** for other coins, follow the 50-day rule only while Bitcoin itself is above its 50-day average. It passed a test on days nobody had looked at. Better on paper, not proven, and it says nothing new about trading Bitcoin itself.
   - **The model on 16 other coins (step 10):** no skill carried over, and the physics inputs helped on only 8 of 16 coins, which is what luck gives. Bitcoin is the calmest coin and the others follow it.
-  - A paper-trading log runs from 13 Dec 2026 (Bitcoin only since 16 Dec).
+  - A paper-trading log runs from 13 Dec 2026 (Bitcoin only since 16 Dec; a demo only).
 - **After the pitch, Model A2 (12–13 Dec):** a seven-step plan to improve Model A, built on the 2020–2024 training years. It looked much better there. Then the frozen version was scored once on days it was never chosen on (the final check). **It did not beat buy-and-hold, its control or Model A on 2024–2026, so its gains were mostly overfitting.** The simple 50-day trend rule beat buy-and-hold in both final-check stretches.
 
 Details are in [docs/progress.md](docs/progress.md).
@@ -61,7 +62,7 @@ Each team's step-by-step brief lives in the shared [SIX1022 Team Task Briefs](ht
 
 ## What's in the repo
 
-```
+```text
 data/
   btc_daily.csv              The one Bitcoin data file every model notebook loads (downloaded once, 30 Nov)
   btc_daily_notes.txt        Where and when it was downloaded, rows, date range
@@ -146,6 +147,7 @@ paper_trading/               The Bitcoin paper-trading log: positions from 13 De
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
+.markdownlint.json           Settings for checking the markdown files (line length is not checked)
 ```
 
 ## How to run a notebook (Google Colab)
@@ -153,6 +155,7 @@ CLAUDE.md                    Instructions for AI agents working on this repo
 Open the notebook in Colab (`File → Upload notebook`, or open it from GitHub). Then:
 
 **`model_A_vs_B.ipynb` and `experiments_atr_xgboost_indicators.ipynb`:**
+
 1. `Runtime → Run all`. The **first time** in a session, the install cell installs the libraries and then **stops on purpose**.
 2. `Runtime → Restart session`. This is needed because the install swaps the numpy version: `pandas-ta` needs numpy below 2.3.
 3. `Runtime → Run all` again. When asked, upload `data/btc_daily.csv` from this repo.

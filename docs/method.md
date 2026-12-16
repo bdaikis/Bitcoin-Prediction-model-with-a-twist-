@@ -40,6 +40,7 @@ flowchart LR
 | `Spring_Stretch` | `(Close − SMA_25) / SMA_25`: how far the price is from its 25-day average, as a fraction | none | **Physics:** Hooke's law displacement x from equilibrium. A spring pulls back with F = −kx; the idea is that prices stretched far from their average tend to snap back | Yes | No |
 
 **Calculated but not inputs:**
+
 - `SMA_25` feeds the spring stretch.
 - `ATRr_14` (the 14-day Average True Range) feeds the label.
 - `SMA_50` and `ATRr_20` are calculated by Dr. Raif's code but aren't inputs. `SMA_50` still matters: the notebook drops every row with a blank in any column, so its 50-day warm-up sets the first usable day (20 Oct 2019).
@@ -95,31 +96,37 @@ RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42, class_wei
 The two testing teams judge the models (see [people.md](people.md)). The rules below were set on 2 Dec ([decisions.md](decisions.md)).
 
 **Precision and recall** (ML testing), for buy and for sell separately:
+
 - **Precision:** when the model says buy, how often was it really a buy day? Compare it with the base rate (14%). That's what you'd get by guessing.
 - **Recall:** of all the real buy days, how many did the model catch?
 
 **Backtest** (ML testing): start with $1 on 6 Aug 2024.
+
 - A **buy** signal means own Bitcoin the next day. **Hold** or **sell** means sit in cash. No short selling, no fees.
 - Compare the final value with **buy-and-hold**: buy on day one and never sell.
 
 **Random-trader test** (hypothesis testing): could the result be luck?
+
 - Shuffle the model's signals randomly across the test days 2,000 times (seed 42). Each shuffle is a "random trader" who makes the same number of buys, holds and sells, at random times.
 - Backtest every random trader the same way. The score is the % of random traders the real model beats (ends with strictly more money).
 - The Task Briefs' bar: **95% or more suggests real skill; the middle of the pack suggests luck.**
 
 **Not used:**
+
 - Dr. Raif's built-in backtest treats a sell as a short sale, which goes against the group's cash rule.
 - His cell 6 t-test doesn't test luck (see [failures.md](failures.md)).
 
 ## 7. Checks that protect the results
 
 Before trusting Model A, the notebook runs four checks. Each prints OK or PROBLEM.
+
 1. **No look-ahead:** every input is rebuilt with all data after the training period deleted. An input that only uses the past comes out identical. One that peeks at the future would change.
 2. **Split by date:** every training day comes before every test day.
 3. **Label counts:** the base rates above.
 4. **No blanks** reach the model.
 
 For Model B, four fairness checks:
+
 - same days, inputs and labels as Dr. Raif's cell;
 - the shared function reproduces Model A exactly;
 - B is exactly A minus the three physics inputs;
@@ -145,6 +152,7 @@ Python 3.13.18, pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1, pandas-ta 0.4.71b
 ## 10. The exploratory notebook (Dr. Raif's suggestions)
 
 `notebooks/experiments_atr_xgboost_indicators.ipynb` is **not** part of Models A or B. It tests Dr. Raif's 3 Dec suggestions with extra safeguards:
+
 - **"Practice exams":** three date-ordered train/test splits *inside* the training period (`TimeSeriesSplit(n_splits=3, gap=5)`). Versions are chosen on these, and the real test period is only used to report. This avoids the look-elsewhere trap.
 - **XGBoost fixes:** labels shifted to 0/1/2, and balanced sample weights.
 - **A look-ahead check for every indicator** (the same idea as check 1 above).
@@ -155,6 +163,7 @@ Results are in [results.md](results.md); what went wrong is in [failures.md](fai
 ## 11. Step 1 for Model A2: measuring Model A with walk-forward tests
 
 `notebooks/step1_walk_forward_model_A.ipynb` (12 Dec, exploratory) keeps Model A's recipe and changes only how it is measured. It is the yardstick suggested for later Model A2 steps ([decisions.md](decisions.md), Open).
+
 - **Only the training period is used** (20 Oct 2019 to 31 Jul 2024; the last 5 days are dropped because their labels use test-period prices). The 2024–2026 test period is kept for one final check.
 - **Walk-forward:** train on the first 365 days, predict the next 91, retrain on everything so far, and repeat, leaving out the 5 training days just before each test quarter (their labels would peek into it).
 - **Backtest:** as in section 6, plus a 0.1% fee per buy or sell, and a holding period of 1 or 5 days after a buy signal.
@@ -194,6 +203,7 @@ The keep rule is the same as step 2's. The final version is compared with a cont
 ## 14. Step 4 for Model A2: more history, and settled inputs
 
 `notebooks/step4_more_history.ipynb` (13 Dec, exploratory) uses `data/btc_daily_2014.csv`: Yahoo BTC-USD from 17 Sep 2014, made by `notebooks/00b_get_data_2014.ipynb`, and identical to `data/btc_daily.csv` from 1 Sep 2019.
+
 - **Same test days as step 3,** with the same quarters. Only what each model learns from changes.
 - **Settled inputs:** RSI, MACD and ATR are calculated from the 2014 file, so they have settled by the time training starts (20 Oct 2019). Calculated from `btc_daily.csv`, they were still up to about 14–25% off in Oct–Dec 2019.
 - **Two changes tried,** with the usual keep rule: learning from Nov 2014 instead of Oct 2019 (dropped), and MACD ÷ price again (dropped).
@@ -215,6 +225,7 @@ For changes 2–4, the option with the best median was compared with the current
 ## 16. Step 6 for Model A2: challengers
 
 `notebooks/step6_challengers.ipynb` (13 Dec, exploratory) keeps everything from step 5 and swaps only the kind of model:
+
 - **XGBoost, held back:** 300 trees, each 2 questions deep, learning rate 0.05, 80% of days and 80% of inputs per tree, `min_child_weight = 5`. It uses the two fixes from 3 Dec: labels shifted to 0/1/2, and balanced sample weights.
 - **Logistic regression:** inputs standardised first (average 0, spread 1), balanced class weights, `C = 1`.
 
@@ -227,11 +238,12 @@ The settings were fixed before running. A challenger would replace the Random Fo
 | Change | Input | Formula | Kept? |
 | --- | --- | --- | --- |
 | 1 | `Spring_Stiffness` (θ) | Fit x(t) ≈ φ·x(t−1) over the last 60 days, where x = `Spring_Stretch`: φ = Σ x(t)x(t−1) ÷ Σ x(t−1)², kept between 0.01 and 0.999. Then θ = −ln φ per day. Half-life = ln 2 / θ | No |
-| 2 | `Temperature` | Garman–Klass volatility: square root of the 14-day average of ½[ln(H/L)]² − (2 ln 2 − 1)[ln(C/O)]² | **Yes** |
+| 2 | `Temperature` | Garman–Klass volatility: square root of the 14-day average of ½[ln(H/L)]² − (2 ln 2 − 1) × [ln(C/O)]² | **Yes** |
 | 3 | `Kinetic_Energy` | ½ × `Velocity_log`² | No |
 | 4 | `Close_Location` | (Close − Low) ÷ (High − Low); 0.5 if High = Low | No |
 
 **Model A2, final:**
+
 - **Inputs:** RSI, three MACD columns, `Velocity_log`, `Acceleration_log`, `Spring_Stretch`, `Temperature` (from the 2014 file).
 - **Label:** first touch, 5 days, ± 1.5 × ATR(14).
 - **Model:** Random Forest (500 trees, depth 5, balanced), retrained every 91 days on everything since 20 Oct 2019, with a 5-day gap.
@@ -242,6 +254,7 @@ Its control drops every physics input.
 ## 18. The final check of Model A2
 
 `notebooks/final_check_model_A2.ipynb` (13 Dec) scores the frozen step-7 recipe **once**, following a plan committed before running (commit `a9c7331`, in [decisions.md](decisions.md)).
+
 - **Data:** `data/btc_daily_2014_to_dec2026.csv` (made by `00c_get_data_to_dec2026.ipynb`), identical to the earlier files up to 31 Aug 2026, plus 103 new days.
 - **One walk-forward:** a single continuous run from 19 Oct 2020 to 12 Dec 2026, on the same 91-day grid. First it reproduces step 7 on the 2020–2024 days. Then two stretches are cut out:
   - **(a)** 6 Aug 2024 – 26 Aug 2026;
@@ -274,6 +287,7 @@ Its control drops every physics input.
 - **T** is the Temperature (14-day Garman–Klass volatility, section 17). **T_typical** is the median of T over all of that coin's earlier days (at least 200).
 
 **Costs and risks modelled:**
+
 - **Fee:** 0.1% of the money per full buy or sell (in proportion for part changes).
 - **Shorts** are held as futures: the daily return is −size × the coin's return + size × funding.
   - **Perpetual swaps:** real Binance funding rates, summed per UTC day (2020 – Nov 2026).
@@ -282,6 +296,7 @@ Its control drops every physics input.
 - **Leverage (P6 only):** the part of a position above 1 pays the funding rate.
 
 **Where it is tested:**
+
 - **Bitcoin,** in three windows: from Apr 2015 (long-only); from 2020 with real funding; from 2018 with the CME cost model.
 - **A 16-coin panel:** ETH, BCH, XRP, DASH, LTC, XMR, NEO, XEM, ETC, QTUM, ZEC, OMG, LSK, ADA, EOS, XLM.
   - **Chosen by rule:** the top 20 by market value on 12 Nov 2017 (CoinMarketCap), minus Bitcoin, Tether, and two coins Yahoo lacks.
@@ -289,11 +304,13 @@ Its control drops every physics input.
   - **Two windows:** Jun 2018 – Dec 2026 (long-only), and each coin's days with funding data (2020 – Nov 2026).
 
 **What counts as better** (fixed before running), against both B0 and B1:
+
 - **Tier 1:** more final money and a higher Sharpe ratio.
 - **Tier 2:** a higher Sharpe ratio and a smaller worst fall, but less money.
 - A candidate must pass on the panel.
 
 **The luck check (White's Reality Check).** Several candidates were tried, so the best one may have won by luck.
+
 - **How:** resample the days 5,000 times in blocks (average 20 days). In each resample, measure how big the best candidate's lead would be if the true lead were zero.
 - **p-value:** the share of resamples in which that lucky lead is at least as big as the real one.
 - **Two versions:** money growth, and the Sharpe ratio.
@@ -301,6 +318,7 @@ Its control drops every physics input.
 - **Checked on simulated data** where the truth is known: with no truly better candidate it raised a false alarm (p below 0.05) in 2% of 120 simulated worlds; with one clearly better candidate it found it every time. It can only detect large edges: a small one looks the same as luck.
 
 **Checks in the notebooks:**
+
 - the code reproduces the known trend-rule and buy-and-hold figures;
 - it matches hand-worked examples (long, short, funding, fees, liquidation, leverage);
 - positions don't change when later data is removed.
@@ -308,14 +326,16 @@ Its control drops every physics input.
 ## 20. Paper trading
 
 `notebooks/paper_trading.ipynb` keeps a dated log (`paper_trading/positions_log.csv`) of the positions of B0, B1, P1, P2 and P5 on Bitcoin, from 13 Dec 2026. Until 16 Dec 2026 it also logged the 16 other coins, and Z1 and Z2 (section 22) on those coins. They were retired when the project became Bitcoin-only; their rows stay in the log.
+
 - **Each run** downloads the newest complete days, adds new rows and never rewrites old ones.
-- **Why:** this is the only test on data nobody could have seen.
+- **Its role (from 16 Dec):** a demo, to show people how the model works in real time. It is not used to test or choose models. It still has one useful property: every row is written before its outcome is known.
 
 ## 21. Step 9: news, events and the AI feature
 
 `notebooks/00e_get_news_sentiment.ipynb` and `notebooks/step9_events_and_ai.ipynb` (14 Dec, exploratory). The plan was pushed before the run ([decisions.md](decisions.md)).
 
 **From headlines to a number (the "AI feature"):**
+
 1. **Collect.** `scripts/collect_google_news.py` asks Google News for "bitcoin" headlines, one day at a time, from 1 Jul 2019 to 12 Dec 2026. Every date is asked for twice. After removing duplicates there are 44,769 headlines.
 2. **Score.** FinBERT, a language model trained on financial news, reads each headline and gives the chances that it is positive, negative or neutral. **Score = chance positive − chance negative** (−1 to +1).
 3. **Time it safely.** About 97 in 100 headlines carry only a date (midnight US Pacific time), so they could have appeared after our day's close. They count **one day later**. Headlines with an exact time count on their own UTC day.
@@ -339,6 +359,7 @@ Its control drops every physics input.
 - US inflation (CPI) release days were planned but couldn't be collected ([failures.md](failures.md)).
 
 **Models.** Model A3 = Model A2 + the nine inputs. The control is Model A2. Both use the final check's recipe (section 18): learn from 20 Oct 2019, retrain every 91 days with a 5-day gap, 5 seeds, hold 1 day after a buy, 0.1% fee, 19 Oct 2020 – 12 Dec 2026.
+
 - **Keep rule (fixed before running):** A3 is better only if its median final money is higher **and** it's ahead on at least 4 of 5 seeds.
 
 **AI filters.** The trend strategy decides how much to hold. The model can only say "not now": if at least 3 of its 5 seeds predict a fall, the strategy is in cash the next day.
@@ -353,6 +374,7 @@ Its control drops every physics input.
 **The timing control.** A filter spends extra days in cash, and that alone lowers risk. So each filter is compared with 1,000 copies of itself whose sell days are slid to random places on the calendar. A filter whose timing carries information should beat 95% or more of the copies.
 
 **Checks in the notebook:**
+
 - Model A2 reproduces the final check's numbers, seed by seed;
 - the event inputs don't change when every source is cut off at 5 Aug 2024;
 - FinBERT gives the obvious sign to hand-written test sentences;
@@ -363,6 +385,7 @@ Its control drops every physics input.
 `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb` (14 Dec, exploratory, added after seeing step 9's results). It reads the model's saved signals, so nothing is retrained.
 
 **Part 1: the split check.** Model A2's recipe was chosen by looking at Bitcoin up to 29 Jul 2024. So a result that uses Model A2 is split into:
+
 - the **design years** (19 Oct 2020 – 29 Jul 2024), and
 - the days **after** (30 Jul 2024 – 12 Dec 2026).
 

@@ -9,6 +9,7 @@ Who is in the group, what each person owns, and what each has done so far. *Last
 ## Advisor
 
 **Dr. Raif Rafideen Norisam**, Physics Department, Faculty of Science, Universiti Malaya.
+
 - Wrote the starter notebook that Model A is built from.
 - After seeing Models A and B (3 Dec), suggested three things: tune the ATR, try XGBoost, and train on all the pandas-ta indicators. These are explored in `notebooks/experiments_atr_xgboost_indicators.ipynb`. The results are in [results.md](results.md).
 
@@ -45,7 +46,9 @@ The people grading the models aren't the people who built them. That separation 
 **Presents:** "How it works", and takes questions about the models (planned in [decisions.md](decisions.md)).
 
 ### Bhanu (Bhanujeet Daiki Singh), leader
+
 Bhanu built the models in Claude Code sessions; the commits in this repo come from those sessions.
+
 - **30 Nov:** saved the one shared data file (`data/btc_daily.csv`) and built Model A. All four checks passed.
 - **1 Dec:** built Model B through one shared recipe, so the only difference from A is the inputs. Model A was reproduced on 751 of 751 test days.
 - **1 Dec:** decided not to build "Model C" (a noise control) for now.
@@ -54,6 +57,7 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 - **4 Dec:** answered the documentation team's nine slide questions (`docs/SIX1022_Slide_Facts.docx`).
 
 ### Haqim (Khairizam Haqim)
+
 - Model building partner; co-presents "How it works".
 
 ## ML testing: Jonah, Asyraf
@@ -61,6 +65,7 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 **Owns:** `notebooks/ml_testing.ipynb` (a starter notebook was added on 2 Dec, saved without outputs).
 
 **Two tasks (2 Dec scope):**
+
 1. Precision and recall for buy and sell, for A and B, next to the base rates.
 2. A backtest chart of A, B and buy-and-hold from $1 (6 Aug 2024 to 26 Aug 2026), with each final value.
 
@@ -69,6 +74,7 @@ Bhanu built the models in Claude Code sessions; the commits in this repo come fr
 ## Hypothesis testing: Anis, Nadira
 
 **Two tasks (2 Dec scope):**
+
 1. Shuffle Model A's signals 2,000 times (seed 42) and backtest each "random trader". Plot a histogram with Model A marked, giving "Model A beat X% of random traders".
 2. The same for Model B.
 

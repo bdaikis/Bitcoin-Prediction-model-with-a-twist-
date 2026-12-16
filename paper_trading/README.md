@@ -2,7 +2,9 @@
 
 A dated record of what each frozen strategy would hold on **Bitcoin**, starting **13 Dec 2026**. No real money is involved.
 
-**Why:** every Bitcoin day up to 12 Dec 2026 was looked at while building and testing strategies. The future is the only data nobody can have peeked at, so this log is the only fully clean test. See "Stage 3" in [docs/decisions.md](../docs/decisions.md).
+**Its role (from 16 Dec 2026): a demo.** It shows people how the work behaves in real time. It is not used to test or choose models. Today it logs five trend rules; logging the model's own predictions is an open suggestion in [docs/decisions.md](../docs/decisions.md).
+
+**Why it started:** every Bitcoin day up to 12 Dec 2026 was looked at while building and testing strategies. The future is the only data nobody can have peeked at. See "Stage 3" in [docs/decisions.md](../docs/decisions.md).
 
 | File | Holds |
 | --- | --- |
@@ -16,6 +18,7 @@ A dated record of what each frozen strategy would hold on **Bitcoin**, starting 
 **Strategies logged, on Bitcoin:** B0 buy-and-hold, B1 the 50-day trend rule, P1 blend, P2 blend + temperature, P5 trend rule + temperature. Their rules are in the notebook and never change.
 
 **Retired on 16 Dec 2026 (Bitcoin only from here on):**
+
 - The same five strategies on 16 other coins: logged for 13 and 14 Dec 2026 only.
 - Z1 and Z2, two rules for other coins that use Bitcoin's trend as a filter: logged for 14 Dec 2026 only.
 - Their 192 rows stay in `positions_log.csv`. No more are added, and none were measured as results.

@@ -51,7 +51,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Overfitting** | When a model (or a series of choices) fits the quirks of the data it was tuned on, so it looks better there than it will on new data. | Model A2's gains on 2020–2024 vanished in the final check (13 Dec). |
 | **pandas-ta** | A Python library of technical-analysis indicators. | Calculates RSI, MACD, SMA and ATR; needs numpy below 2.3. |
 | **Panel** | Several assets tested side by side with the same rule. | The 16 other coins used to confirm results (step 8). |
-| **Paper trading** | Following a strategy on paper, with no real money, to see how it does on days that haven't happened yet. | The log started on 13 Dec 2026 (`paper_trading/`). |
+| **Paper trading** | Following a strategy on paper, with no real money, to see how it does on days that haven't happened yet. | The log started on 13 Dec 2026 (`paper_trading/`). From 16 Dec it is a demo only. |
 | **Perpetual swap** | A futures contract with no expiry date; funding payments keep its price near the real price. | The realistic way to short a coin; used in step 8 with real funding rates. |
 | **Practice exams** | Date-ordered train/test splits *inside* the training period, used to choose between versions without touching the real test period. | The experiments notebook (`TimeSeriesSplit`, 3 splits). |
 | **Pre-registration** | Writing down exactly what you'll test, and how you'll judge it, before you see the results. | The final check of Model A2 (plan committed before running). |

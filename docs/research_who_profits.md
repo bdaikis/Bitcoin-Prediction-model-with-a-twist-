@@ -1,5 +1,8 @@
 # Do quants and big players consistently make money trading Bitcoin?
 
+<!-- markdownlint-disable MD052 -->
+<!-- Numbers in square brackets such as [1][2] are citations to the source list at the end, not links. -->
+
 *Research review for the SIX1022 group and Dr. Raif. Prepared 13 Dec 2026.*
 
 ## Summary
@@ -26,6 +29,7 @@
 **(d) What it needs.** Colocated servers, low-latency code, large balance sheets spread across many exchanges, risk systems that run 24/7, and volume high enough to reach rebate tiers. Binance's first program required over 1,000 BTC of 30-day volume [12].
 
 **(e) Risks and blow-ups.**
+
 - *Hacks:* Wintermute lost about US$160 million from its DeFi operations on 20 Sep 2022. A weak "vanity address" key generator was the likely cause [16].
 - *Bailouts:* Jump Crypto replaced about US$320 million stolen from the Wormhole bridge in Feb 2022 [63]. By Nov 2023 its crypto staff had halved from the 2022 peak, and it spun off Wormhole [15].
 - *Regulation:* An SEC order says Jump's subsidiary Tai Mo Shan secretly bought about US$20 million of TerraUSD in May 2021 to restore its peg, which misled investors. It paid about US$123 million on 20 Dec 2024 (US$73.5 m disgorgement, US$12.9 m interest, US$36.7 m penalty), without admitting or denying the findings [13]. Earlier SEC filings alleged far larger profits, reported as about US$1.28 billion [14].
@@ -37,6 +41,7 @@
 ## 2. Arbitrage and basis trades
 
 **(a) The edge.**
+
 - *Cash-and-carry (basis) trade:* buy Bitcoin spot (or a spot ETF) and sell a futures contract at a higher price. At expiry, the two prices meet. The gap, the *basis*, is the profit. Price direction does not matter.
 - *Perpetual funding:* "Perpetual" futures never expire. Instead, longs pay shorts a *funding rate* every 8 hours when the perp trades above spot. Holding spot and shorting the perp collects it.
 
@@ -45,6 +50,7 @@ The money comes mostly from leveraged speculators, often retail, who pay to be l
 **(b) Who.** Hedge funds on CME, ETF authorized participants, crypto-native funds. Ethena runs a product built on the perp-funding trade [35]. Alameda Research began with a regional-gap trade (see below) [61].
 
 **(c) How consistent, and how it shrank.**
+
 - He, Manela, Ross & von Wachter (arXiv 2212.06888) find large gaps between perp and spot prices. For Bitcoin, a funding-arbitrage strategy has a Sharpe ratio of about 1.8 at retail trading costs and up to 3.5 for fee-free market makers (version 5, June 2024). The gaps shrink by about 11% a year as arbitrage capital grows [2]. (*Sharpe ratio* = average excess return ÷ its standard deviation, per year. Above 1 is considered good.)
 - BitMEX (an exchange, not peer-reviewed) reports funding often above 0.2% per 8 hours in early bull markets (over 200% a year). In 2024–2025 it sat near 0.01% per 8 hours [3]. By my arithmetic, 0.01% × 3 × 365 ≈ 11% a year.
 - The CME basis was near 25% a year in Feb 2024 and above 20% in Nov 2024 (CF Benchmarks, a vendor) [4]. By early 2026 it was about 5% [4]. By August 2026 the three-month basis was about 3%, below the roughly 3.8% two-year US Treasury yield. Leveraged funds flipped from net short to net long (secondary source) [6]. Net shorts had been a record of almost 18,000 CME contracts in June 2024 [7], and the unwind was well under way by Dec 2025 [5].
@@ -64,6 +70,7 @@ The money comes mostly from leveraged speculators, often retail, who pay to be l
 **(b) Who.** CTAs (commodity trading advisors) and managed-futures funds trade CME Bitcoin futures. Many crypto funds run quant directional books. **Could not verify:** named CTA Bitcoin-only track records.
 
 **(c) Evidence.**
+
 - Liu & Tsyvinski (*Review of Financial Studies*, 2021) find strong time-series momentum in Bitcoin, Ethereum and XRP at daily and weekly horizons. Investor-attention measures also forecast returns. Traditional stock, currency and commodity factors explain little [21].
 - Liu, Tsyvinski & Wu find cross-sectional momentum (buy recent winners among coins) works best among larger coins [22].
 - Zarattini, Pagani & Barbon (*Catching Crypto Trends*, Swiss Finance Institute working paper 25-80, 2025) blend Donchian breakout rules over 9 lookbacks from 5 to 360 days. On up to 20 liquid coins, they report a net-of-fees Sharpe ratio of about 1.57 and an alpha of 10.8% a year against Bitcoin. They test fees of 0.10–0.50% per trade. Secondary summaries give the sample as 2015 to March 2025 and the maximum drawdown as 11% [23]. This is a working paper, not peer-reviewed.
@@ -82,6 +89,7 @@ The money comes mostly from leveraged speculators, often retail, who pay to be l
 **(b) Who.** High-frequency trading arms of market makers and quant funds. Individual strategies are not disclosed.
 
 **(c) Evidence.**
+
 - Order-flow imbalance does carry information about the next seconds-to-minutes of returns [29].
 - Jaquart, Dann & Weinhardt (2021) predicted Bitcoin 1–60 minutes ahead. All their machine-learning models beat a random guess. But their long-short strategy "yields returns that are not able to compensate for associated transaction costs." A conference version reports up to 31% a month before costs and negative returns after costs [25].
 - Bysik & Ślepaczuk (arXiv, 2026) find hourly Bitcoin forecasts fail once a 0.10% cost is charged. Only a cost-aware filter that cuts trading restores profit, and only in some settings [27].
@@ -99,6 +107,7 @@ The money comes mostly from leveraged speculators, often retail, who pay to be l
 **(b) Who.** Option market makers and funds on Deribit (the largest crypto options exchange), plus "covered call" funds and DeFi option vaults.
 
 **(c) Evidence.**
+
 - Almeida et al. (arXiv 2410.15195), using Deribit data, find Bitcoin's variance risk premium is larger than the S&P 500's and changes with market regime [30].
 - Alexander & Imeraj built a "Bitcoin VIX" from Deribit prices for Mar 2019–Mar 2020 and compared it with realized variance [31].
 - Anchorage Digital (a vendor) tested selling 20-delta, 30-day Bitcoin calls. It earned 5.5% net in the last 12 months of the study. But over Oct 2021–Apr 2026 the net yield was *negative*, even though most trades were profitable [32].
@@ -116,6 +125,7 @@ The money comes mostly from leveraged speculators, often retail, who pay to be l
 ## 7. Technical analysis and ML direction prediction on daily data
 
 **Evidence that simple rules work (mostly trend rules):**
+
 - Detzel, Liu, Strauss, Zhou & Zhu (*Financial Management*, 2021): ratios of price to moving averages forecast daily Bitcoin returns in and out of sample. Strategies based on them earn alpha and a higher Sharpe ratio than buy-and-hold. They also give a model in which rational investors learning about a hard-to-value asset produce this pattern [38]. Their 2018 working paper tested 5-, 10-, 20-, 50- and 100-day averages. It reported results *before* costs, with break-even costs of 1.1–4.5% per trade [38].
 - Hudson & Urquhart (*Annals of Operations Research*, 2021): tested about 15,000 rules on daily Bitcoin, Litecoin, Ethereum and Ripple. After correcting for data snooping, the rules kept significant predictive power. They beat buy-and-hold on a risk-adjusted basis and "significantly" reduced drawdowns [37].
 - Corbet, Eraslan, Lucey & Sensoy (*Finance Research Letters*, 2019): strong support for moving-average rules on high-frequency Bitcoin data. Variable-length moving averages worked best [39].
@@ -123,6 +133,7 @@ The money comes mostly from leveraged speculators, often retail, who pay to be l
 - Resta, Pagnottoni & De Giuli (*Risks*, 2020): on daily data simple moving averages did best. On 5-minute data, buy-and-hold beat every rule [42].
 
 **Reasons for caution:**
+
 - Grobys, Ahmed & Sapkota (*FRL*, 2020) report an 8.76% a year excess return for a moving-average rule *on a sample that excludes Bitcoin* [40]. My inference, not theirs: the biggest, most-watched coin may be the hardest to beat.
 - Many papers report returns *before* costs [38][41].
 - Jaquart, Köpke & Weinhardt (2022) report an after-cost Sharpe of about 3.2 for a daily long-short neural-network portfolio across many coins, against 1.33 for buy-and-hold [26]. Numbers this high have rarely been matched by live funds (section 8). Treat them as an upper bound.
@@ -179,6 +190,7 @@ Pure price *prediction* with machine learning has weak, fragile evidence after c
 **This fits the literature well.** Moving-average ratios, including the 50-day, forecast daily Bitcoin returns [38]. Trend rules beat buy-and-hold on a risk-adjusted basis mainly by cutting drawdowns [37]. 2020–2024 included the 2022 crash, so a trend rule that sat in cash for much of 2022 would be expected to win.
 
 **Two cautions:**
+
 - It is one market path with one chosen window. Another window or period could rank differently.
 - Trend rules lose to buy-and-hold in choppy markets.
 
@@ -198,66 +210,66 @@ So the honest framing is: "Our model learned a noisy version of a known trend ef
 
 *Most sources were seen through search summaries, not opened in full (see "How this review was done").*
 
-1. Schmeling, M., Schrimpf, A. & Todorov, K. "Crypto carry." BIS Working Paper 1087 (2023, rev. 2025). https://www.bis.org/publ/work1087.htm
-2. He, S., Manela, A., Ross, O. & von Wachter, V. "Fundamentals of Perpetual Futures." arXiv 2212.06888. https://arxiv.org/abs/2212.06888
-3. BitMEX. "The Anchor and the Ceiling: Understanding the Structure of Funding Rates" (Q3 2025 derivatives report). https://blog.bitmex.com/2025q3-derivatives-report
-4. CF Benchmarks. "Revisiting the Bitcoin Basis." https://www.cfbenchmarks.com/blog/revisiting-the-bitcoin-basis-how-momentum-sentiment-impact-the-structural-drivers-of-basis-activity
-5. CoinDesk, 22 Dec 2025. "CME loses top spot to Binance in bitcoin futures open interest." https://www.coindesk.com/markets/2025/12/22/cme-loses-top-spot-to-binance-in-bitcoin-futures-open-interest-as-institutional-demand-wanes
-6. CoinDesk, 10 Aug 2026. "A rare CME shift: hedge funds abandon structural shorts." https://www.coindesk.com/markets/2026/08/10/a-rare-cme-shift-hedge-funds-abandon-structural-shorts-to-bet-on-a-bitcoin-rally
-7. Bloomberg via BNN, 11 Jun 2024. "Popular hedge fund trade pushes bitcoin futures shorts to record." https://ampvideo.bnnbloomberg.ca/popular-hedge-fund-trade-pushes-bitcoin-futures-shorts-to-record-1.2083718
-8. SEC press release 2025-101 (29 Jul 2025). In-kind creations and redemptions for crypto ETPs. https://www.sec.gov/newsroom/press-releases/2025-101-sec-permits-kind-creations-redemptions-crypto-etps
-9. The Block, 5 Apr 2024. "BlackRock names Citi, Citadel Securities, Goldman Sachs as APs." https://www.theblock.co/post/286737/blackrock-bitcoin-etf-citi-citadel-goldman-sachs-ap
-10. Makarov, I. & Schoar, A. "Trading and Arbitrage in Cryptocurrency Markets." *Journal of Financial Economics* 135(2), 2020. https://personal.lse.ac.uk/makarov1/index_files/CryptocurrencyMarkets.pdf
-11. CNBC, 3 Apr 2024. "South Korea's kimchi premium in the spotlight." https://www.cnbc.com/2024/04/03/south-koreas-kimchi-premium-in-the-spotlight-after-btcs-record-highs.html
-12. Binance. "Binance Futures Market Maker Program – Negative Maker Fees." https://www.binance.com/en/support/articles/360039449551 ; 2022 upgrade: https://www.binance.com/en/support/announcement/9ad4e7c30713433f9ebd355567f0d60c
-13. SEC press release 2024-212 (20 Dec 2024). Tai Mo Shan (Jump Crypto). https://www.sec.gov/newsroom/press-releases/2024-212
-14. The Block, 21 Dec 2024. "SEC fines Jump Trading subsidiary $123 million." https://theblock.co/news/regulation/2024-12-21-sec-fines-jump-trading-subsidiary-123-million-for-propping-up-terrausd-stablecoin-during-depeg-332096
-15. Bloomberg, 17 Nov 2023. "Jump spins off Wormhole project, shrinking its crypto business." https://www.bloomberg.com/news/articles/2023-11-17/jump-spins-off-wormhole-project-shrinking-its-crypto-business
-16. The Block, 20 Sep 2022. "Experts blame a 'vanity address' bug for Wintermute's $160 million hack." https://www.theblock.co/post/171192/experts-blame-a-vanity-address-bug-for-wintermutes-160-million-hack
-17. The Block, 3 Nov 2025. "Wintermute's Evgeny Gaevoy says the market maker isn't suing Binance." https://www.theblock.co/news/business/2025-11-03-wintermutes-evgeny-gaevoy-says-the-market-maker-isnt-suing-binance-and-never-had-plans-to-377377
-18. SEC press release 2024-169 (Cumberland DRW complaint) https://sec.gov/newsroom/press-releases/2024-169 ; SEC Litigation Release LR-26276 (dismissal, Mar 2025) https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26276
-19. Fi-Desk. "Jane Street issues US$1.35 billion bond." https://www.fi-desk.com/jane-street-issues-us1-35-billion-bond-as-market-makers-bulk-up-balance-sheets/
-20. Flow Traders, 12 Feb 2026. "4Q and FY 2025 results." https://live.euronext.com/en/products/equities/company-news/2026-02-12-flow-traders-4q-and-fy-2025-results
-21. Liu, Y. & Tsyvinski, A. "Risks and Returns of Cryptocurrency." *Review of Financial Studies* 34(6), 2021. https://www.nber.org/papers/w24877
-22. Liu, Y., Tsyvinski, A. & Wu, X. "Common Risk Factors in Cryptocurrency." https://cowles.yale.edu/sites/default/files/2022-10/LiuTsyvinskiWu2019%20COMMON%20RISK%20FACTORS.pdf
-23. Zarattini, C., Pagani, A. & Barbon, A. "Catching Crypto Trends." SFI Research Paper 25-80 (2025). https://econpapers.repec.org/RePEc:chf:rpseri:rp2580 ; summary: https://concretumgroup.com/catching-crypto-trends-a-tactical-approach-for-bitcoin-and-altcoins/
-24. "Time-Series and Cross-Sectional Momentum in the Cryptocurrency Market" (AUT working paper). https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf
-25. Jaquart, P., Dann, D. & Weinhardt, C. "Short-term bitcoin market prediction via machine learning." *Journal of Finance and Data Science*, 2021. https://www.econbiz.de/Record/short-term-bitcoin-market-prediction-via-machine-learning-jaquart-patrick/10013162705
-26. Jaquart, P., Köpke, S. & Weinhardt, C. "Machine learning for cryptocurrency market prediction and trading." *Journal of Finance and Data Science*, 2022. https://doaj.org/article/cfc09801314441198e3e1c92a3914e54
-27. Bysik & Ślepaczuk. "Machine Learning-Based Bitcoin Trading Under Transaction Costs." arXiv 2606.00060 (2026). https://ideas.repec.org/p/arx/papers/2606.00060.html
-28. Baquero. "Bitcoin Price Prediction: Peer-Reviewed Evidence and Social Media Discourse." arXiv 2606.00071 (2026). https://arxiv.org/abs/2606.00071
-29. "Explainable Patterns in Cryptocurrency Microstructure." arXiv 2602.00776 (2026). https://arxiv.org/abs/2602.00776
-30. Almeida, Grith, Miftachov & Wang. "Risk Premia in the Bitcoin Market." arXiv 2410.15195. https://arxiv.org/html/2410.15195v2
-31. Alexander, C. & Imeraj, A. "The Bitcoin VIX and its Variance Risk Premium." *Journal of Alternative Investments*, 2020. https://sro.sussex.ac.uk/id/eprint/91094/
-32. Anchorage Digital. "Synthetic Yield on Bitcoin: … Systematic Covered Call Writing." https://www.anchorage.com/research/synthetic-yield-on-bitcoin-implementation-discipline-and-performance-boundaries-of-systematic-covered-call-writing
-33. CryptoSlate, Nov/Dec 2026. "Bitcoin fund loses 16.5% in November after Deribit outage leaves it unable to hedge." https://cryptoslate.com/bitcoin-fund-loses-16-5-in-november-after-deribit-outage-leaves-it-unable-to-hedge/
-34. MEV studies: arXiv 2203.15930 https://arxiv.org/pdf/2203.15930 ; arXiv 2405.17944 https://arxiv.org/html/2405.17944 (attribution of each figure to each paper is from search summaries; check before quoting)
-35. The Block, 25 Nov 2025. "Yield compression triggers 50% TVL drop in USDe." https://www.theblock.co/news/markets/2025-11-25-yield-compression-triggers-50-tvl-drop-in-usde-despite-rising-onchain-usage-380210
-36. The Block, 26 Mar 2025. "Hyperliquid delists JELLYJELLY memecoin." https://www.theblock.co/news/defi/2025-03-26-hyperliquid-delists-jellyjelly-memecoin-amid-whale-manipulation-fiasco-348314
-37. Hudson, R. & Urquhart, A. "Technical trading and cryptocurrencies." *Annals of Operations Research* 297, 2021. https://centaur.reading.ac.uk/85715
-38. Detzel, A., Liu, H., Strauss, J., Zhou, G. & Zhu, Y. "Learning and predictability via technical analysis: Evidence from bitcoin and stocks with hard-to-value fundamentals." *Financial Management* 50(1), 2021. https://econpapers.repec.org/RePEc:bla:finmgt:v:50:y:2021:i:1:p:107-137 ; working-paper summary: https://www.cxoadvisory.com/currency-trading/timing-bitcoin-with-smas/
-39. Corbet, S., Eraslan, V., Lucey, B. & Sensoy, A. "The effectiveness of technical trading rules in cryptocurrency markets." *Finance Research Letters* 31, 2019. https://doras.dcu.ie/25053
-40. Grobys, K., Ahmed, S. & Sapkota, N. "Technical trading rules in the cryptocurrency market." *Finance Research Letters* 32, 2020. https://osuva.uwasa.fi/items/e19ff59f-880b-41c1-ba8d-1b3b1c88bbad/full
-41. Gerritsen, D., Bouri, E., Ramezanifar, E. & Roubaud, D. "The profitability of technical trading rules in the Bitcoin market." *Finance Research Letters* 34, 2020. https://research-portal.uu.nl/en/publications/the-profitability-of-technical-trading-rules-in-the-bitcoin-marke/
-42. Resta, M., Pagnottoni, P. & De Giuli, M. E. "Technical Analysis on the Bitcoin Market: Trading Opportunities or Investors' Pitfall?" *Risks* 8(2), 2020. https://mdpi.com/2227-9091/8/2/44
-43. Harvey, C., Liu, Y. & Zhu, H. "… and the Cross-Section of Expected Returns." *Review of Financial Studies* 29(1), 2016. https://www.nber.org/papers/w20592
+1. Schmeling, M., Schrimpf, A. & Todorov, K. "Crypto carry." BIS Working Paper 1087 (2023, rev. 2025). <https://www.bis.org/publ/work1087.htm>
+2. He, S., Manela, A., Ross, O. & von Wachter, V. "Fundamentals of Perpetual Futures." arXiv 2212.06888. <https://arxiv.org/abs/2212.06888>
+3. BitMEX. "The Anchor and the Ceiling: Understanding the Structure of Funding Rates" (Q3 2025 derivatives report). <https://blog.bitmex.com/2025q3-derivatives-report>
+4. CF Benchmarks. "Revisiting the Bitcoin Basis." <https://www.cfbenchmarks.com/blog/revisiting-the-bitcoin-basis-how-momentum-sentiment-impact-the-structural-drivers-of-basis-activity>
+5. CoinDesk, 22 Dec 2025. "CME loses top spot to Binance in bitcoin futures open interest." <https://www.coindesk.com/markets/2025/12/22/cme-loses-top-spot-to-binance-in-bitcoin-futures-open-interest-as-institutional-demand-wanes>
+6. CoinDesk, 10 Aug 2026. "A rare CME shift: hedge funds abandon structural shorts." <https://www.coindesk.com/markets/2026/08/10/a-rare-cme-shift-hedge-funds-abandon-structural-shorts-to-bet-on-a-bitcoin-rally>
+7. Bloomberg via BNN, 11 Jun 2024. "Popular hedge fund trade pushes bitcoin futures shorts to record." <https://ampvideo.bnnbloomberg.ca/popular-hedge-fund-trade-pushes-bitcoin-futures-shorts-to-record-1.2083718>
+8. SEC press release 2025-101 (29 Jul 2025). In-kind creations and redemptions for crypto ETPs. <https://www.sec.gov/newsroom/press-releases/2025-101-sec-permits-kind-creations-redemptions-crypto-etps>
+9. The Block, 5 Apr 2024. "BlackRock names Citi, Citadel Securities, Goldman Sachs as APs." <https://www.theblock.co/post/286737/blackrock-bitcoin-etf-citi-citadel-goldman-sachs-ap>
+10. Makarov, I. & Schoar, A. "Trading and Arbitrage in Cryptocurrency Markets." *Journal of Financial Economics* 135(2), 2020. <https://personal.lse.ac.uk/makarov1/index_files/CryptocurrencyMarkets.pdf>
+11. CNBC, 3 Apr 2024. "South Korea's kimchi premium in the spotlight." <https://www.cnbc.com/2024/04/03/south-koreas-kimchi-premium-in-the-spotlight-after-btcs-record-highs.html>
+12. Binance. "Binance Futures Market Maker Program – Negative Maker Fees." <https://www.binance.com/en/support/articles/360039449551> ; 2022 upgrade: <https://www.binance.com/en/support/announcement/9ad4e7c30713433f9ebd355567f0d60c>
+13. SEC press release 2024-212 (20 Dec 2024). Tai Mo Shan (Jump Crypto). <https://www.sec.gov/newsroom/press-releases/2024-212>
+14. The Block, 21 Dec 2024. "SEC fines Jump Trading subsidiary $123 million." <https://theblock.co/news/regulation/2024-12-21-sec-fines-jump-trading-subsidiary-123-million-for-propping-up-terrausd-stablecoin-during-depeg-332096>
+15. Bloomberg, 17 Nov 2023. "Jump spins off Wormhole project, shrinking its crypto business." <https://www.bloomberg.com/news/articles/2023-11-17/jump-spins-off-wormhole-project-shrinking-its-crypto-business>
+16. The Block, 20 Sep 2022. "Experts blame a 'vanity address' bug for Wintermute's $160 million hack." <https://www.theblock.co/post/171192/experts-blame-a-vanity-address-bug-for-wintermutes-160-million-hack>
+17. The Block, 3 Nov 2025. "Wintermute's Evgeny Gaevoy says the market maker isn't suing Binance." <https://www.theblock.co/news/business/2025-11-03-wintermutes-evgeny-gaevoy-says-the-market-maker-isnt-suing-binance-and-never-had-plans-to-377377>
+18. SEC press release 2024-169 (Cumberland DRW complaint) <https://sec.gov/newsroom/press-releases/2024-169> ; SEC Litigation Release LR-26276 (dismissal, Mar 2025) <https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26276>
+19. Fi-Desk. "Jane Street issues US$1.35 billion bond." <https://www.fi-desk.com/jane-street-issues-us1-35-billion-bond-as-market-makers-bulk-up-balance-sheets/>
+20. Flow Traders, 12 Feb 2026. "4Q and FY 2025 results." <https://live.euronext.com/en/products/equities/company-news/2026-02-12-flow-traders-4q-and-fy-2025-results>
+21. Liu, Y. & Tsyvinski, A. "Risks and Returns of Cryptocurrency." *Review of Financial Studies* 34(6), 2021. <https://www.nber.org/papers/w24877>
+22. Liu, Y., Tsyvinski, A. & Wu, X. "Common Risk Factors in Cryptocurrency." <https://cowles.yale.edu/sites/default/files/2022-10/LiuTsyvinskiWu2019%20COMMON%20RISK%20FACTORS.pdf>
+23. Zarattini, C., Pagani, A. & Barbon, A. "Catching Crypto Trends." SFI Research Paper 25-80 (2025). <https://econpapers.repec.org/RePEc:chf:rpseri:rp2580> ; summary: <https://concretumgroup.com/catching-crypto-trends-a-tactical-approach-for-bitcoin-and-altcoins/>
+24. "Time-Series and Cross-Sectional Momentum in the Cryptocurrency Market" (AUT working paper). <https://acfr.aut.ac.nz/__data/assets/pdf_file/0009/918729/Time_Series_and_Cross_Sectional_Momentum_in_the_Cryptocurrency_Market_with_IA.pdf>
+25. Jaquart, P., Dann, D. & Weinhardt, C. "Short-term bitcoin market prediction via machine learning." *Journal of Finance and Data Science*, 2021. <https://www.econbiz.de/Record/short-term-bitcoin-market-prediction-via-machine-learning-jaquart-patrick/10013162705>
+26. Jaquart, P., Köpke, S. & Weinhardt, C. "Machine learning for cryptocurrency market prediction and trading." *Journal of Finance and Data Science*, 2022. <https://doaj.org/article/cfc09801314441198e3e1c92a3914e54>
+27. Bysik & Ślepaczuk. "Machine Learning-Based Bitcoin Trading Under Transaction Costs." arXiv 2606.00060 (2026). <https://ideas.repec.org/p/arx/papers/2606.00060.html>
+28. Baquero. "Bitcoin Price Prediction: Peer-Reviewed Evidence and Social Media Discourse." arXiv 2606.00071 (2026). <https://arxiv.org/abs/2606.00071>
+29. "Explainable Patterns in Cryptocurrency Microstructure." arXiv 2602.00776 (2026). <https://arxiv.org/abs/2602.00776>
+30. Almeida, Grith, Miftachov & Wang. "Risk Premia in the Bitcoin Market." arXiv 2410.15195. <https://arxiv.org/html/2410.15195v2>
+31. Alexander, C. & Imeraj, A. "The Bitcoin VIX and its Variance Risk Premium." *Journal of Alternative Investments*, 2020. <https://sro.sussex.ac.uk/id/eprint/91094/>
+32. Anchorage Digital. "Synthetic Yield on Bitcoin: … Systematic Covered Call Writing." <https://www.anchorage.com/research/synthetic-yield-on-bitcoin-implementation-discipline-and-performance-boundaries-of-systematic-covered-call-writing>
+33. CryptoSlate, Nov/Dec 2026. "Bitcoin fund loses 16.5% in November after Deribit outage leaves it unable to hedge." <https://cryptoslate.com/bitcoin-fund-loses-16-5-in-november-after-deribit-outage-leaves-it-unable-to-hedge/>
+34. MEV studies: arXiv 2203.15930 <https://arxiv.org/pdf/2203.15930> ; arXiv 2405.17944 <https://arxiv.org/html/2405.17944> (attribution of each figure to each paper is from search summaries; check before quoting)
+35. The Block, 25 Nov 2025. "Yield compression triggers 50% TVL drop in USDe." <https://www.theblock.co/news/markets/2025-11-25-yield-compression-triggers-50-tvl-drop-in-usde-despite-rising-onchain-usage-380210>
+36. The Block, 26 Mar 2025. "Hyperliquid delists JELLYJELLY memecoin." <https://www.theblock.co/news/defi/2025-03-26-hyperliquid-delists-jellyjelly-memecoin-amid-whale-manipulation-fiasco-348314>
+37. Hudson, R. & Urquhart, A. "Technical trading and cryptocurrencies." *Annals of Operations Research* 297, 2021. <https://centaur.reading.ac.uk/85715>
+38. Detzel, A., Liu, H., Strauss, J., Zhou, G. & Zhu, Y. "Learning and predictability via technical analysis: Evidence from bitcoin and stocks with hard-to-value fundamentals." *Financial Management* 50(1), 2021. <https://econpapers.repec.org/RePEc:bla:finmgt:v:50:y:2021:i:1:p:107-137> ; working-paper summary: <https://www.cxoadvisory.com/currency-trading/timing-bitcoin-with-smas/>
+39. Corbet, S., Eraslan, V., Lucey, B. & Sensoy, A. "The effectiveness of technical trading rules in cryptocurrency markets." *Finance Research Letters* 31, 2019. <https://doras.dcu.ie/25053>
+40. Grobys, K., Ahmed, S. & Sapkota, N. "Technical trading rules in the cryptocurrency market." *Finance Research Letters* 32, 2020. <https://osuva.uwasa.fi/items/e19ff59f-880b-41c1-ba8d-1b3b1c88bbad/full>
+41. Gerritsen, D., Bouri, E., Ramezanifar, E. & Roubaud, D. "The profitability of technical trading rules in the Bitcoin market." *Finance Research Letters* 34, 2020. <https://research-portal.uu.nl/en/publications/the-profitability-of-technical-trading-rules-in-the-bitcoin-marke/>
+42. Resta, M., Pagnottoni, P. & De Giuli, M. E. "Technical Analysis on the Bitcoin Market: Trading Opportunities or Investors' Pitfall?" *Risks* 8(2), 2020. <https://mdpi.com/2227-9091/8/2/44>
+43. Harvey, C., Liu, Y. & Zhu, H. "… and the Cross-Section of Expected Returns." *Review of Financial Studies* 29(1), 2016. <https://www.nber.org/papers/w20592>
 44. (Not used in text.)
-45. Galaxy VisionTrack indices page. https://visiontrack.galaxy.com/indices
-46. Bloomberg, 15 Jan 2025. "Crypto hedge funds had a great 2024 but failed to beat bitcoin." https://www.bloomberg.com/news/articles/2025-01-15/crypto-hedge-funds-had-a-great-2024-but-failed-to-beat-bitcoin ; summary: https://news.bitcoin.com/bitcoin-outperformed-crypto-hedge-funds-in-2024
-47. Bloomberg, 19 Dec 2025. "Crypto chaos jolts hedge funds in worst year since 2022 crash." https://news.bgov.com/crypto/crypto-chaos-jolts-hedge-funds-in-worst-year-since-2022-crash
-48. Bianchi, D. & Babiak, M. "On the performance of cryptocurrency funds." *Journal of Banking & Finance* 138, 2022. https://eprints.lancs.ac.uk/id/eprint/169953
-49. PwC/AIMA Global Crypto Hedge Fund Report 2022. https://pwc.com/gx/en/news-room/press-releases/2022/pwc-global-crypto-hedge-fund-report-2022.html ; summary: https://uk.investing.com/news/cryptocurrency-news/market-neutral-was-the-favorite-strategy-among-crypto-hedge-funds-but-it-did-the-worst-2701220
-50. Galaxy. 2023 Institutional Crypto Hedge Fund & Venture Report (VisionTrack). https://glxy.galaxy.com/hubfs/VisionTrack/GLXY_2023_Whitepaper_VisionTrack.pdf
-51. The Block, 4 Aug 2023. "Almost 100 crypto funds have closed this year." https://www.theblock.co/post/243303/almost-100-crypto-funds-have-closed-this-year-report
-52. The Block, 31 May 2026. "The Funding: How crypto hedge funds are navigating weak markets." https://www.theblock.co/newsletters/the-funding/2026-05-31-the-funding-how-crypto-hedge-funds-are-navigating-weak-markets-403128
-53. US Department of Justice (SDNY), 28 Mar 2024. "Samuel Bankman-Fried sentenced to 25 years in prison." https://www.justice.gov/usao-sdny/pr/samuel-bankman-fried-sentenced-25-years-prison
-54. Fortune, 6 Oct 2023 (Gary Wang testimony) https://fortune.com/crypto/2023/10/06/sam-bankman-fried-alameda-research-gary-wang-ftx-criminal-trial ; Blockworks https://blockworks.co/news/sbf-trial-gary-wang-alameda
-55. The Block, 18 Jul 2022. "Three Arrows Capital creditors lent bankrupt fund $3.5 billion." https://www.theblock.co/news/regulation/2022-07-18-three-arrows-capital-3ac-creditors-list-3-5-billion-crypto-affidavits-158169 ; recovery estimate: https://www.theblock.co/post/268781/3ac-liquidators-estimate-46-per-cent-recovery-rate-for-creditors-teneo-report
-56. Bloomberg, 29 Jun 2022. "Crypto hedge fund Three Arrows gets liquidation order." https://www.bloomberg.com/news/articles/2022-06-29/crypto-hedge-fund-three-arrows-said-to-get-liquidation-order
-57. Bloomberg, 11 Dec 2025. "Do Kwon gets 15 years for $40 billion Terraform fraud." https://www.bloomberg.com/news/articles/2025-12-11/do-kwon-gets-15-years-in-prison-for-40-billion-terraform-fraud
-58. Decrypt (Oct 2025), record US$19 billion liquidations: https://decrypt.co/343941/bitcoin-ethereum-dogecoin-down-record-19-billion-crypto-liquidations ; FTI Consulting: https://www.fticonsulting.com/insights/articles/crypto-crash-october-2025-leverage-met-liquidity ; CoinGecko explainer: https://www.coingecko.com/learn/october-10-crypto-crash-explained
-59. The Block, 7 Dec 2026. "Michael Saylor's Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin losses." https://theblock.co/news/business/2026-12-07-michael-saylor-strategy-buys-more-bitcoin-despite-billions-in-unrealized-losses-ai-fears-450894
-60. Crypto Briefing. "Bitcoin sits 32% below its $126,000 record one year later" https://cryptobriefing.com/bitcoin-down-32-percent-year-after-record/ ; "Bitcoin climbs back above $51,000" (Dec 2026) https://cryptobriefing.com/bitcoin-climbs-back-above-51000/
-61. Bloomberg via Yahoo. "Bitcoin trade that gave Bankman-Fried his millions returns in South Korea." https://malaysia.news.yahoo.com/bitcoin-trade-gave-bankman-fried-071815312.html
-62. The Block, 2022. "Deribit initiated Three Arrows Capital's liquidation application in BVI court." https://www.theblock.co/amp/post/155380/deribit-3ac-liquidation-application-bvi-court
-63. Fortune, 4 Feb 2022. "$320 million crypto hack… Jump Trading refunds Wormhole losses." https://fortune.com/2022/02/04/320-million-crypto-hack-blockchain-ether-jump-trading-wormhole-refund-customer-losses
+45. Galaxy VisionTrack indices page. <https://visiontrack.galaxy.com/indices>
+46. Bloomberg, 15 Jan 2025. "Crypto hedge funds had a great 2024 but failed to beat bitcoin." <https://www.bloomberg.com/news/articles/2025-01-15/crypto-hedge-funds-had-a-great-2024-but-failed-to-beat-bitcoin> ; summary: <https://news.bitcoin.com/bitcoin-outperformed-crypto-hedge-funds-in-2024>
+47. Bloomberg, 19 Dec 2025. "Crypto chaos jolts hedge funds in worst year since 2022 crash." <https://news.bgov.com/crypto/crypto-chaos-jolts-hedge-funds-in-worst-year-since-2022-crash>
+48. Bianchi, D. & Babiak, M. "On the performance of cryptocurrency funds." *Journal of Banking & Finance* 138, 2022. <https://eprints.lancs.ac.uk/id/eprint/169953>
+49. PwC/AIMA Global Crypto Hedge Fund Report 2022. <https://pwc.com/gx/en/news-room/press-releases/2022/pwc-global-crypto-hedge-fund-report-2022.html> ; summary: <https://uk.investing.com/news/cryptocurrency-news/market-neutral-was-the-favorite-strategy-among-crypto-hedge-funds-but-it-did-the-worst-2701220>
+50. Galaxy. 2023 Institutional Crypto Hedge Fund & Venture Report (VisionTrack). <https://glxy.galaxy.com/hubfs/VisionTrack/GLXY_2023_Whitepaper_VisionTrack.pdf>
+51. The Block, 4 Aug 2023. "Almost 100 crypto funds have closed this year." <https://www.theblock.co/post/243303/almost-100-crypto-funds-have-closed-this-year-report>
+52. The Block, 31 May 2026. "The Funding: How crypto hedge funds are navigating weak markets." <https://www.theblock.co/newsletters/the-funding/2026-05-31-the-funding-how-crypto-hedge-funds-are-navigating-weak-markets-403128>
+53. US Department of Justice (SDNY), 28 Mar 2024. "Samuel Bankman-Fried sentenced to 25 years in prison." <https://www.justice.gov/usao-sdny/pr/samuel-bankman-fried-sentenced-25-years-prison>
+54. Fortune, 6 Oct 2023 (Gary Wang testimony) <https://fortune.com/crypto/2023/10/06/sam-bankman-fried-alameda-research-gary-wang-ftx-criminal-trial> ; Blockworks <https://blockworks.co/news/sbf-trial-gary-wang-alameda>
+55. The Block, 18 Jul 2022. "Three Arrows Capital creditors lent bankrupt fund $3.5 billion." <https://www.theblock.co/news/regulation/2022-07-18-three-arrows-capital-3ac-creditors-list-3-5-billion-crypto-affidavits-158169> ; recovery estimate: <https://www.theblock.co/post/268781/3ac-liquidators-estimate-46-per-cent-recovery-rate-for-creditors-teneo-report>
+56. Bloomberg, 29 Jun 2022. "Crypto hedge fund Three Arrows gets liquidation order." <https://www.bloomberg.com/news/articles/2022-06-29/crypto-hedge-fund-three-arrows-said-to-get-liquidation-order>
+57. Bloomberg, 11 Dec 2025. "Do Kwon gets 15 years for $40 billion Terraform fraud." <https://www.bloomberg.com/news/articles/2025-12-11/do-kwon-gets-15-years-in-prison-for-40-billion-terraform-fraud>
+58. Decrypt (Oct 2025), record US$19 billion liquidations: <https://decrypt.co/343941/bitcoin-ethereum-dogecoin-down-record-19-billion-crypto-liquidations> ; FTI Consulting: <https://www.fticonsulting.com/insights/articles/crypto-crash-october-2025-leverage-met-liquidity> ; CoinGecko explainer: <https://www.coingecko.com/learn/october-10-crypto-crash-explained>
+59. The Block, 7 Dec 2026. "Michael Saylor's Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin losses." <https://theblock.co/news/business/2026-12-07-michael-saylor-strategy-buys-more-bitcoin-despite-billions-in-unrealized-losses-ai-fears-450894>
+60. Crypto Briefing. "Bitcoin sits 32% below its $126,000 record one year later" https://cryptobriefing.com/bitcoin-down-32-percent-year-after-record/ ; "Bitcoin climbs back above $51,000" (Dec 2026) <https://cryptobriefing.com/bitcoin-climbs-back-above-51000/>
+61. Bloomberg via Yahoo. "Bitcoin trade that gave Bankman-Fried his millions returns in South Korea." <https://malaysia.news.yahoo.com/bitcoin-trade-gave-bankman-fried-071815312.html>
+62. The Block, 2022. "Deribit initiated Three Arrows Capital's liquidation application in BVI court." <https://www.theblock.co/amp/post/155380/deribit-3ac-liquidation-application-bvi-court>
+63. Fortune, 4 Feb 2022. "$320 million crypto hack… Jump Trading refunds Wormhole losses." <https://fortune.com/2022/02/04/320-million-crypto-hack-blockchain-ether-jump-trading-wormhole-refund-customer-losses>

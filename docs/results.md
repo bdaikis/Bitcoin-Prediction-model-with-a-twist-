@@ -35,6 +35,7 @@ Source: `results/run_notes.txt`.
 ## Cross-check numbers (not official)
 
 The model team worked these out with the same rules as the testing teams. The money, random-trader and precision figures come from `notebooks/experiments_atr_xgboost_indicators.ipynb`, the agreement rate from Step 8 of `model_A_vs_B.ipynb`, and recall straight from the prediction files. The rules:
+
 - buy = own Bitcoin; sell or hold = cash; act the next day; no fee;
 - 2,000 shuffled-signal random traders, seed 42. "Beat" means ending with strictly more money.
 
@@ -51,6 +52,7 @@ The model team worked these out with the same rules as the testing teams. The mo
 Models A and B give the same signal on 83.8% of test days.
 
 **What these mean (cross-check numbers, not official):**
+
 - **No sign of skill beyond chance yet, for either model.** The Task Briefs set the bar at beating 95% of random traders. 65% and 58% sit in the middle, which the briefs call "probably luck".
 - **The signals are right about as often as guessing.** Buy and sell precision is 12–14%, and the base rate is 14%.
 - **Neither model beat buy-and-hold** on this test period ($1.10 and $1.08 against $1.41). Model A said buy on only 70 of 751 days, so it sat in cash most of the time while Bitcoin rose.
@@ -61,6 +63,7 @@ These are learning models. A clear, honest "not yet" is a valid result for the p
 ## A physics result about the label (exploratory, but robust)
 
 The label calls a day a swing when the price 5 days later moves more than **1.5 × ATR(14)**. Dr. Raif chose 1.5; the experiments give it a physical meaning:
+
 - **1.5 × ATR(14) is about one standard deviation of a 5-day random walk** (0.98 of one, to be exact).
   - A random walk spreads out as √t, so a typical 5-day move is √5 ≈ 2.2 times a typical daily move σ.
   - In the training period, ATR(14) is typically about 1.46σ, so 1.5 × ATR ≈ 2.2σ: almost exactly one 5-day standard deviation.
@@ -87,6 +90,7 @@ From `notebooks/experiments_atr_xgboost_indicators.ipynb`, run on 3 Dec. Version
 "Practice score" is the average % of random traders beaten across the three practice exams. All rows: `results/experiments/summary.csv`.
 
 **What it shows:**
+
 1. **Choosing fairly picks Model A unchanged.** It has the best practice score.
 2. **ATR tuning:** 20 settings were tried (ATR length 7–28 days, multiplier 0.5–2.5). The practice exams picked Dr. Raif's own 1.5 × ATR(14). The multiplier does almost all the work; the length hardly matters. Details: `results/experiments/atr_tuning.csv`.
    - **Check the slides:** Slide Facts Q5 (4 Dec) says "I did not tune it yet, trying other ATR values is future work." That's true of Model A, which keeps Dr. Raif's value. If asked in Q&A, it's also accurate to say: "we tried 20 settings on the training period, and his 1.5 × ATR(14) came first". Bhanu to decide which answer to give.
@@ -103,6 +107,7 @@ Suggested use (Bhanu to decide): the reply to Dr. Raif, and at most one backup s
 From `notebooks/step1_walk_forward_model_A.ipynb`, run on 12 Dec. **Model A's recipe is unchanged** (the notebook checks it reproduces `predictions_A.csv` on 751 of 751 days). Only the measuring changed. **The 2024–2026 test period was not used.** All tests sit inside the training period.
 
 **How it was measured:**
+
 - **Walk-forward:** the first model trains on one year, then retrains every 91 days on all days so far. That gives 16 quarters and predictions for 1,382 days, 19 Oct 2020 to 31 Jul 2024.
 - **Gap:** the 5 training days just before each quarter are left out, because their labels peek into it.
 - **Fee:** 0.1% per buy or sell. **Seeds:** 5 (42, 1, 2, 3, 4).
@@ -124,6 +129,7 @@ From `notebooks/step1_walk_forward_model_A.ipynb`, run on 12 Dec. **Model A's re
 The test 1 figures with a fee aren't a fair comparison. Shuffled signals are spread out, so test-1 random traders trade more often and pay more fees. Test 2 is unchanged by the fee, because its random traders make exactly as many trips as the model.
 
 **What it shows:**
+
 - **Retraining matters a lot.** $4.33 against $1.31, and 96% against 64% in test 2. On 8 Dec, Model A was used the "train once" way.
 - **The 0.1% fee cuts the final value by about 13%** when holding 1 day ($4.99 without the fee).
 - **Holding for the label's 5 days did worse** than holding for 1 day.
@@ -151,6 +157,7 @@ Over the same days, buy-and-hold turned $1 into **$5.50** and the trend rule int
 | B2: RSI + MACD ÷ price (control for c) | $3.23 ($2.47–3.44) | 92% | control |
 
 **What it shows:**
+
 - **Change a helped a little.** The gain ($4.88 against $4.33) is small next to the seed noise, so it's a lead.
 - ~~**The physics inputs beat their control on all 5 seeds.**~~ **Withdrawn 13 Dec:** with settled inputs, Model A made $3.42 against Model B's $3.67, ahead on only 2 of 5 seeds (step 4). As first measured: Model A beat Model B by a median $1.02; A + change a beat Model B by $1.99. On 8 Dec, one train-once run showed only $1.10 against $1.08.
 - **Retraining had already removed most of the drift.** The median quarter had 0% of test days outside the training range for every input. In the worst quarter: MACD up to 87%, Velocity 26%, the log-price inputs 1% or less.
@@ -164,6 +171,7 @@ Full tables: `results/step2_dimensionless/`.
 > **Corrected 13 Dec:** these numbers used inputs that were still settling in Oct–Dec 2019 (see step 4 below and [failures.md](failures.md)). Read them as a first measurement; step 4 gives the settled ones.
 
 From `notebooks/step3_label.ipynb`, run on 13 Dec. It starts from step 2's version and changes only the label, then the holding period. The yardstick is step 1's: walk-forward inside the training period, a 0.1% fee and 5 seeds. **The test period was not used.**
+
 - **Days:** 1,380, 19 Oct 2020 to 29 Jul 2024. This step stops 2 days earlier than steps 1–2, so a 7-day label stays inside the training period.
 - **Gap:** before each test quarter, it equals the label's horizon.
 - **Keep rule,** set before running and the same as step 2's: a higher median final value, and ahead on at least 4 of the 5 seeds.
@@ -182,6 +190,7 @@ From `notebooks/step3_label.ipynb`, run on 13 Dec. It starts from step 2's versi
 **How often each label calls a buy** (+1 days on the walk-forward days): Model A's label 18.7%, 7 days 19.9%, first touch 23.8%.
 
 **What it shows:**
+
 - **First touch was the biggest gain so far:** ahead on all 5 seeds. It beat buy-and-hold on 4 of the 5 seeds.
 - **Buy precision was 26.8%, against a base rate of 23.8%.** That's 3 points above guessing; earlier versions managed about 1.5.
 - **The 6 Dec lead for 7 days didn't hold up** under this yardstick.
@@ -195,12 +204,14 @@ Full tables: `results/step3_label/`.
 ## Step 4 for Model A2: more history, and a correction (exploratory)
 
 From `notebooks/step4_more_history.ipynb`, run on 13 Dec. It uses the new file `data/btc_daily_2014.csv` (Yahoo BTC-USD from 17 Sep 2014), which is identical to `data/btc_daily.csv` on every day from 1 Sep 2019.
+
 - **Test days:** every version is tested on exactly step 3's days (1,380 days, 19 Oct 2020 to 29 Jul 2024), with the same quarters, a 0.1% fee, a 1-day hold and 5 seeds.
 - **Keep rule:** the same as before.
 - **Not used:** the test period.
 - **Benchmarks over these days:** buy-and-hold turned $1 into $5.69; the trend rule $9.56.
 
 **A correction to steps 1–3: unsettled inputs at the start of training.**
+
 - **What went wrong:** RSI, MACD and ATR are running averages. Calculated from `data/btc_daily.csv`, which starts on 1 Sep 2019, they had not settled by Oct–Dec 2019. They were up to about 14–25% off the values calculated from 2014. By Jul 2020 the difference was below one part in a billion.
 - **Why it mattered:** those ~70 unsettled rows were in every training set of steps 1–3. Removing the error, and changing nothing else, moved step 3's results by −22% to +14% per seed.
 - **The re-measure:** with settled inputs (calculated from 2014, learning from 20 Oct 2019 as before):
@@ -246,6 +257,7 @@ Full tables: `results/step4_more_history/`.
 From `notebooks/step5_forest_tuning.ipynb`, run on 13 Dec. It starts from Model A2 after step 4 and changes only the forest's settings, one at a time. It uses settled inputs and is tested on step 3's days (1,380 days, 19 Oct 2020 to 29 Jul 2024), with a 0.1% fee, a 1-day hold and 5 seeds. **The test period was not used.**
 
 The rules were set before running:
+
 - **500 trees:** kept if it narrows the spread across the seeds.
 - **Other changes:** take the option with the best median, then keep it only if its median is higher and it's ahead on at least 4 of 5 seeds.
 
@@ -271,6 +283,7 @@ Over these days, buy-and-hold turned $1 into $5.69 and the trend rule into $9.56
 | Trend rule (50-day average) | $9.56 | −57% | 1.54 | 756 |
 
 **What it shows:**
+
 - **500 trees cut the seed noise by about two-thirds,** as averaging should.
 - **The other settings and the confidence threshold made things worse.** The threshold kept the model in cash too often while Bitcoin rose.
 - **With less noise, the physics inputs clearly help Model A2's recipe:** +$1.85 over the control, ahead on all 5 seeds. (Model A against Model B, with Dr. Raif's recipe, still shows no gain.)
@@ -288,6 +301,7 @@ Full tables: `results/step5_forest_tuning/`.
 From `notebooks/step6_challengers.ipynb`, run on 13 Dec. Same inputs, label, days and yardstick as step 5: settled inputs, the first-touch label, step 3's 1,380 days, a 0.1% fee, a 1-day hold and 5 seeds. **The test period was not used.**
 
 The challengers' settings were fixed before running, not tuned:
+
 - **XGBoost:** 300 trees, 2 questions deep, learning rate 0.05, 80% of days and inputs per tree.
 - **Logistic regression:** inputs standardised, balanced class weights.
 
@@ -310,6 +324,7 @@ A challenger would replace the forest only with a higher median **and** ahead on
 | Logistic regression | +$0.81 | (no randomness) |
 
 **What it shows:**
+
 - **The Random Forest stays.** Neither challenger beat it on any seed.
 - **Precision was almost the same for all three.** The forest's lead comes from *when* it buys.
 - **The challengers lost less in 2022** ($0.77 and $0.79, against $0.61), but trailed in every other year.
@@ -344,6 +359,7 @@ Over these days, buy-and-hold turned $1 into $5.69 and the trend rule into $9.56
 **Trend rule by length** (same days and fee): 20 days $2.90 (Sharpe 0.86); 50 days $9.56 (1.54); 100 days $7.80 (1.39); 200 days $5.69 (1.20).
 
 **Fees** (what $1 became at 0% / 0.1% / 0.25% / 0.5% / 1% per trade):
+
 - Model A2 (67 trips into Bitcoin): $7.75 / $6.79 / $5.57 / $4.00 / $2.05.
 - Trend rule (34 trips): $10.22 / $9.56 / $8.64 / $7.30 / $5.21.
 - Buy-and-hold: about $5.69 at every fee.
@@ -351,6 +367,7 @@ Over these days, buy-and-hold turned $1 into $5.69 and the trend rule into $9.56
 **A physics result:** the spring's half-life (ln 2 / θ) is about **11 days** on a typical day (middle half of days: 8–17 days). In strong trends it goes slack, with half-lives of 40–60+ days. Chart: `results/step7_new_physics_inputs/spring_half_life.png`.
 
 **What it shows:**
+
 - **Temperature was the biggest single gain in the plan.**
 - **The physics inputs beat their control by +$2.93,** ahead on all 5 seeds.
 - **Against buy-and-hold and the trend rule:**
@@ -365,6 +382,7 @@ Full tables: `results/step7_new_physics_inputs/`.
 ## Final check of Model A2: the frozen version, scored once
 
 From `notebooks/final_check_model_A2.ipynb`, run on 13 Dec, following a plan committed **before** running (commit `a9c7331`; see [decisions.md](decisions.md)). Nothing was changed after seeing the results.
+
 - **Label:** exploratory. The testing teams didn't produce these numbers. But this is the most trustworthy measure of Model A2 we have, because it was chosen on other days.
 - **First check:** the notebook reproduces step 7's per-seed results on the 2020–2024 days.
 - **Setup:** median over 5 seeds where relevant; 0.1% fee; 1-day hold; retrained every quarter.
@@ -401,6 +419,7 @@ From `notebooks/final_check_model_A2.ipynb`, run on 13 Dec, following a plan com
 | 5. Beats ≥ 95% of random traders (test 2)? | no (59%) | no (9%) |
 
 **What it shows:**
+
 - **Model A2's gains on 2020–2024 were mostly overfitting.** On (a) it lost to buy-and-hold, to its control and to Model A. It owned Bitcoin on only 17% of days.
 - **Its "wins" in (b) came from sitting in cash during a crash.** It owned Bitcoin on 3 of 103 days, and those 3 buy signals were all wrong.
 - **The physics question is not settled.** The physics inputs helped on the training years and in (b), but not in (a).
@@ -411,6 +430,7 @@ Full tables: `results/final_check/`.
 ## Step 8: a physics trend family and futures, on Bitcoin and 16 other coins (exploratory)
 
 From `notebooks/step8_trend_family_and_futures.ipynb`, run on 14 Dec. The plan was frozen first (commit `73d251a`; see [decisions.md](decisions.md)): the candidates, costs, data and what counts as "better" were fixed before anything was computed.
+
 - **Costs:** fee 0.1%. Shorts are held as futures, with real Binance perpetual-swap funding.
 - **The 16 other coins** were chosen by rule (the top 20 of 12 Nov 2017) and had never been used in this project.
 - **The code was checked first:** it reproduces the known trend-rule and buy-and-hold figures, and matches a hand-worked example.
@@ -429,10 +449,12 @@ From `notebooks/step8_trend_family_and_futures.ipynb`, run on 14 Dec. The plan w
 | F1 Trend-50 long/short | needs shorts | | | $22.87 | 1.06 | −61% | $1.75 | 0.45 | −78% |
 
 **Other windows:**
+
 - **16-coin panel, long-only, Jun 2018 – Dec 2026:** B0 $0.71 (Sharpe 0.35, worst fall −86%); B1 $6.08 (0.69, −61%); P1 $4.94 (0.65, −67%); P2 $5.02 (0.71, −54%).
 - **Bitcoin with the CME cost model** (shorts earn a constant 5% a year; 2018 – Dec 2026): B1 $29.98 (Sharpe 1.12, −57%); F1 $42.05 (0.97, −62%); P4 $18.23 (0.97, −42%).
 
 **What it shows:**
+
 - **No candidate passed the frozen rule.** The 50-day trend rule stayed the best method.
 - **Shorting made things worse.** On the 16 coins, each long/short version ended far below its long-only version, and shorts were wiped out 18 times. On Bitcoin, shorts helped in 2022 and 2026 and hurt in the other years.
 - **The blend lost to the single 50-day rule:** on 11 of the 16 coins, and in every Bitcoin window.
@@ -446,6 +468,7 @@ Full tables: `results/step8_trend_family/`.
 ## Step 8b (Round 2): temperature sizing on the 50-day trend rule (exploratory, added after seeing results)
 
 From `notebooks/step8b_round2_temperature_on_trend.ipynb`, run on 14 Dec. The idea came from step 8's results, so every number here carries the label **added after seeing results**. The round's plan was still pushed before running (commit `7671b2b`).
+
 - **P5** = the trend rule's position × min(1, typical Temperature ÷ Temperature). No leverage.
 - **P6** = the same with the cap at 2 (up to 2× leverage through futures, paying real funding, with wipe-outs modelled).
 
@@ -458,6 +481,7 @@ From `notebooks/step8b_round2_temperature_on_trend.ipynb`, run on 14 Dec. The id
 | Bitcoin, CME cost model, 2018 – Dec 2026 | $29.98 / 1.12 / −57% | $22.96 / 1.17 / −54% | $50.55 / 1.21 / −61% |
 
 **What it shows:**
+
 - **P5 earns a Tier 2 (risk-adjusted) win on both panels** by the frozen rule: a higher Sharpe ratio and a smaller worst fall than both baselines. It makes less money than the trend rule in total.
 - **Consistency:** against the trend rule, P5 had a smaller worst fall on 16 of 16 coins, a higher Sharpe ratio on 12, and more money on 12. Its worst fall was smaller in all 8 half-periods; its Sharpe ratio was higher in 6, equal in 1 and lower in 1.
 - **The smaller worst fall is mechanical.** The trend rule held at a constant size equal to P5's average (a control) had an even smaller worst fall than P5 in all three datasets (−53%, −56%, −55% against P5's −54%, −59%, −59%). Holding less always shrinks falls.
@@ -478,6 +502,7 @@ Full tables: `results/step8b_round2/`.
 From `notebooks/00e_get_news_sentiment.ipynb` and `notebooks/step9_events_and_ai.ipynb`, run once on 14 Dec. The plan was pushed first ([decisions.md](decisions.md)). Fee 0.1%.
 
 **Facts about the news data:**
+
 - 2,722 daily requests to Google News for "bitcoin", 1 Jul 2019 – 12 Dec 2026; 83,006 headlines returned; **44,769** after removing duplicates.
 - Headlines per day: about 6 in 2019–2020, 38 in 2026.
 - About 97 in 100 headlines carry only a date, so they count one day late.
@@ -557,6 +582,7 @@ From `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, run on 14 Dec. 16
 | Already seen, 19 Oct 2020 – 12 Dec 2026 | $1.38 / 0.46 / −87% | $3.22 / 0.64 / −61% | $5.38 / 0.85 / −54% | $3.99 / 0.82 / −52% |
 
 **What it shows:**
+
 - **Z1 and Z2 pass the frozen rule** (Tier 1 on the unseen block and on the whole window): "better on paper".
 - **Breadth:** more money than the coin's own 50-day rule on 14 of 16 coins (unseen block) and 16 of 16 (whole window). Ahead in 6 of 9 calendar years, level in 2020 and 2024, behind in 2025.
 - **Timing control:** Z1 beat 98.8% of 1,000 slid copies in the unseen block and 99.5% over the whole window (on money; 95.2% and 98.3% on the Sharpe ratio).
@@ -595,6 +621,7 @@ From `notebooks/step10_model_A2_on_other_coins.ipynb`, run on 14 Dec. The plan a
 | Whole, 19 Oct 2020 – 12 Dec 2026 | $1.38 / 0.46 / −87% | $3.22 / 0.64 / −61% | $1.66 / 0.43 / −44% | $1.69 / 0.45 / −44% |
 
 **What it shows:**
+
 - **No skill carried over.** The 12 of 16 against buy-and-hold just reaches the bar, but 11 of the 16 coins fell and the model is in a coin on about 28% of days. It beat buy-and-hold on 10 of the 11 that fell and on 2 of the 5 that rose. Against random traders (the fair test) the typical coin beat 59%; no skill gives 50%.
 - **The trend rule is still ahead:** Model A2 lost to it on 9 of 16 coins and on the 16 together.
 - **The physics inputs are not shown to help:** 8 of 16 pass, 4 go the other way, 4 are undecided, and the result for the 16 together flips between periods.
@@ -641,6 +668,7 @@ From `notebooks/step11_physics_and_prediction_quality.ipynb`, run on 14 Dec. Bit
 | Neither: precision / recall / times said | 68.8% / 30.7% / 241 | 63.1% / 39.8% / 350 |
 
 **What it shows:**
+
 - **The frozen verdict is "improve", narrowly.** The 95% range of the difference starts at +0.2, and the effect is absent in the design years and over the whole period.
 - **Neither model can be told apart from guessing** (added after seeing the verdict). Fair days: Model A2 33.6% (95% range 28.5% to 38.6%), control 29.5% (25.3% to 33.7%). The same holds in the design years and over the whole period.
 - **The physics inputs change what the model says.** It calls "big fall" on 487 of 861 fair days against 355, and "neither" less often. Its higher recall for falls comes mostly from saying "fall" more.
