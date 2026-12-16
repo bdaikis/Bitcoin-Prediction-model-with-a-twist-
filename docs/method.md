@@ -307,7 +307,7 @@ Its control drops every physics input.
 
 ## 20. Paper trading
 
-`notebooks/paper_trading.ipynb` keeps a dated log (`paper_trading/positions_log.csv`) of the positions of B0, B1, P1, P2 and P5, on Bitcoin and the 16 coins, from 13 Dec 2026. Z1 and Z2 (section 22) were added on 14 Dec 2026, on the 16 coins only, with their own start date.
+`notebooks/paper_trading.ipynb` keeps a dated log (`paper_trading/positions_log.csv`) of the positions of B0, B1, P1, P2 and P5 on Bitcoin, from 13 Dec 2026. Until 16 Dec 2026 it also logged the 16 other coins, and Z1 and Z2 (section 22) on those coins. They were retired when the project became Bitcoin-only; their rows stay in the log.
 - **Each run** downloads the newest complete days, adds new rows and never rewrites old ones.
 - **Why:** this is the only test on data nobody could have seen.
 

@@ -236,7 +236,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Bitcoin only.** No more tests on other coins: they are not this project's task. Steps 8 to 10 stay in the repo as a record of what was tried, and nothing in them is deleted.
 - **Profit is now secondary.** The abstract promises signals "judged on profit against buy-and-hold". That work exists (the final check, and steps 1 to 9), so the report keeps it as a short section. It is no longer the main result.
 - **What stays the same:** the ablation design (the same model with and without the physics inputs), no look-ahead, walk-forward testing, and plans written down before they are run.
-- **Not decided yet:** whether the paper-trading log keeps its other-coin rows going. Nothing in the log is changed meanwhile.
+- **Paper trading is Bitcoin-only too (decided 16 Dec).** The log keeps B0, B1, P1, P2 and P5 on Bitcoin. The 16 other coins and the two other-coin rules (Z1, Z2) are retired: no new rows are added for them. Their 192 existing rows stay in the log, unedited.
 
 ### Step 11: do the physics inputs change how well the model predicts? (plan frozen before running, 14 Dec)
 - **What is compared.** On Bitcoin: Model A2 (8 inputs) against its control (the same recipe without velocity, acceleration, spring stretch and temperature). Their daily predictions already exist from step 10 (5 seeds each, walk-forward, 19 Oct 2020 – 12 Dec 2026). Nothing is retrained and nothing is tuned.

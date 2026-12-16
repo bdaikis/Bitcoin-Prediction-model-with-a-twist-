@@ -1,6 +1,6 @@
 # Progress
 
-The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 14 Dec 2026.*
+The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 16 Dec 2026.*
 
 This page has three parts: what's due and its status, what's coming up, and a dated log of what has happened (newest first). Who did what is in [people.md](people.md). Why things were decided is in [decisions.md](decisions.md).
 
@@ -33,7 +33,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | Overnight plan, Rounds 3 and 4: filters on the 16 coins | Model building | n/a | Done 14 Dec (exploratory). AI filter: overfitting. Bitcoin-trend filter: better on paper, not proven | `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb`, `results/step9b_checks_and_round4/` |
 | Step 10: Model A2 on 16 other coins | Model building | n/a | Done 14 Dec (exploratory). No skill carried over; physics inputs not shown to help | `notebooks/step10_model_A2_on_other_coins.ipynb`, `results/step10_other_coins/` |
 | Step 11: physics inputs and prediction quality (Bitcoin) | Model building | n/a | Done 14 Dec (exploratory). Narrow "improve" on the fair days; neither model beats guessing | `notebooks/step11_physics_and_prediction_quality.ipynb`, `results/step11_prediction_quality/` |
-| Overnight plan, Stage 3: paper-trading log | Model building | Ongoing | Started 13 Dec 2026; Z1 and Z2 added from 14 Dec | `notebooks/paper_trading.ipynb`, `paper_trading/` |
+| Overnight plan, Stage 3: paper-trading log | Model building | Ongoing | Started 13 Dec 2026; Bitcoin only since 16 Dec | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 
 ## Against the abstract's four commitments
 
@@ -58,6 +58,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 16 Dec | Paper trading made Bitcoin-only. The 16 other coins and the rules Z1 and Z2 are retired; their 192 rows stay in the log. Five Bitcoin rows added for 15 Dec (written late, on 16 Dec). The slides are not updated yet. | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 | 14 Dec | Step 11 (plan frozen first): Model A2 with and without the physics inputs, scored on prediction. On the fair days the physics version passed the pre-set test narrowly (balanced accuracy 33.7% against 29.6%), but neither can be told apart from guessing (33.3%). The physics inputs mainly make the model call "big fall" more often. | `notebooks/step11_physics_and_prediction_quality.ipynb`, [results.md](results.md) |
 | 14 Dec | The project's question reframed: how physics features affect a model that predicts Bitcoin swing points. Bitcoin only, prediction quality first, profit second. No more tests on other coins. | [decisions.md](decisions.md) |
 | 14 Dec | Paper-trading log updated at 07:38 UTC, once Yahoo had the 13 Dec close: 117 new rows for the positions held on 14 Dec, including the first Z1 and Z2 rows (all 32 in cash, because Bitcoin is below its 50-day average). No earlier row changed. | `paper_trading/positions_log.csv` |

@@ -54,6 +54,6 @@ Bhanu builds both Model A and Model B.
 - **Scope from 14 Dec 2026: Bitcoin only, and prediction first.** The project's question is how physics features affect a model that predicts Bitcoin swing points. Judge models on prediction quality (the label), with trading profit as a secondary section. Don't start new tests on other coins; steps 8 to 10 stay as a record. Details in `docs/decisions.md`.
 - **Event/news data comes after the pitch**, even though it's the group's stated novelty. It was tested on 14 Dec (step 9, exploratory) and made Model A2 worse; see `docs/results.md`.
 - **Later data files follow the same rule.** Steps 8 and 9 added files under `data/` (16 other coins in `data/panel/`, futures, funding, market mood, Fed days, news). Never overwrite them; new data goes in new files.
-- **Paper trading (`paper_trading/`) runs from 13 Dec 2026.** Its log only ever gains rows. Never edit or delete a logged row, and never change a logged strategy's rule; a new idea gets a new name and its own start date.
+- **Paper trading (`paper_trading/`) runs from 13 Dec 2026, on Bitcoin only since 16 Dec.** Its log only ever gains rows, and the retired other-coin rows stay in it. Never edit or delete a logged row, and never change a logged strategy's rule; a new idea gets a new name and its own start date.
 - Don't quote the notebook's built-in t-test or "Ready for deployment" verdict as a result.
 - When proposing something new, label it as a suggestion and add it to the "Open" section of `docs/decisions.md` rather than treating it as decided.
