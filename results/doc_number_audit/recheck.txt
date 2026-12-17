@@ -1,0 +1,321 @@
+
+====================================================================================================
+1. Numbers rounded twice (the doc rounded a number the notebook had already rounded)
+====================================================================================================
+Step 10, 16 coins together, buy-and-hold worst fall %: -86.499 (whole), -86.499 (design years)  -> to a whole number: -86.0
+Step 9 Round 3 panel, B0 worst fall %: -86.499 | Step 9b Round 4, B0 worst fall %: whole window -86.499 , already seen -86.499
+Step 10, lowest 'big rise %' among the 16 other coins: OMG 14.1455 -> to 1 decimal: 14.1
+Step 9, panel luck check against the trend rule, money p: 0.475
+Step 9, Model A2 random traders beaten %, per seed: [99.75, 99.85, 99.2, 99.8, 99.75] | median 99.75 | highest 99.85
+Step 3, test 2 % (median): {'Model A': 96.5, 'Step 2 version': 97.9, 'Model B (control)': 85.05, 'Step 2 version + 7 days': 92.0, 'Step 2 version + first touch': 98.35, 'Step 2 version + first touch + buy only': 96.55, 'Step 2 version + first touch + hold 5 days': 81.25, "Control for step 3's version": 96.5}
+Step 1, test 2 by year, hold 1 day: {2020: 94.35, 2021: 88.5, 2022: 61.8, 2023: 63.9, 2024: 83.8}
+Model A sell signals: 400 | right: 57 | precision %: 14.25
+Step 2, % of test days outside the training range, worst quarter: {'RSI_14': 4.4, 'MACD_12_26_9': 76.92, 'MACDh_12_26_9': 39.56, 'MACDs_12_26_9': 86.81, 'Velocity': 26.37, 'Acceleration': 15.38, 'Spring_Stretch': 13.19, 'Velocity_log': 1.1, 'Acceleration_log': 1.1, 'Spring_Stretch_Z': 1.1, 'MACD_12_26_9_rel': 29.67, 'MACDh_12_26_9_rel': 0.0, 'MACDs_12_26_9_rel': 29.67}
+
+====================================================================================================
+2. Day counts and the dates they belong to (a label needs 5 later days, so scored days end 5 days early)
+====================================================================================================
+days from 2024-07-30 to 2026-12-12: 866
+days from 2024-07-30 to 2026-12-07: 861
+days from 2020-10-19 to 2026-12-12: 2246
+days from 2020-10-19 to 2026-12-07: 2241
+days from 2024-07-30 to 2026-11-30: 854
+days from 2024-07-30 to 2026-11-25: 849
+days from 2019-10-20 to 2019-12-31: 73
+days from 2019-09-01 to 2019-10-19: 49
+Bitcoin's close on 2026-08-31: 78548.63 -> to the nearest $100: 78,500
+Bitcoin's close on 2026-12-12: 47602.06 -> to the nearest $100: 47,600
+Step 13 saved predictions from 30 Jul 2024: rows 854 | last day 2026-11-30
+results/run_notes.txt, three kinds of line:
+    Run on:            2026-12-01
+    Rows after warm-up and label rows dropped: 2503
+    Hold (0)                1200     68.5        541                72.0
+    Run on:            2026-12-01
+Hold share of training days, from the counts in results.md (1,200 of 1,752): 68.4931506849315
+
+====================================================================================================
+3. Step 8b: sentences about P5 (trend rule + temperature) against B1 (trend rule)
+====================================================================================================
+                                                              B1 Sharpe  P5 Sharpe  P5_minus_B1
+Bitcoin full history, first half (2015-04-18 to 2021-02-12)      1.8935     2.2444       0.3509
+Bitcoin full history, second half (2021-02-13 to 2026-12-12)     0.7843     0.8018       0.0175
+Bitcoin perp window, first half (2020-01-01 to 2023-06-16)       1.4691     1.3705      -0.0986
+Bitcoin perp window, second half (2023-06-17 to 2026-11-30)      1.2150     1.2984       0.0834
+Panel A, first half (2018-06-10 to 2022-09-10)                   0.9577     1.0281       0.0704
+Panel A, second half (2022-09-11 to 2026-12-12)                  0.3214     0.3426       0.0212
+Panel B, first half (2020-01-01 to 2023-06-16)                   1.0006     1.1009       0.1003
+Panel B, second half (2023-06-17 to 2026-11-30)                  0.6050     0.6001      -0.0049
+P5's Sharpe ratio higher: 6 | equal: 0 | lower: 2 | P5 worst fall smaller in 8 of 8
+                                           candidates counted  Sharpe: Reality Check p                              best Sharpe lead
+Panel B vs B0 Buy-and-hold                                  7                    0.339             P5 Trend-50 + temperature (+0.28)
+Panel B vs B1 Trend-50                                      7                    0.806             P5 Trend-50 + temperature (+0.06)
+Panel A vs B0 Buy-and-hold                                  3                    0.052             P5 Trend-50 + temperature (+0.39)
+Panel A vs B1 Trend-50                                      3                    0.567             P5 Trend-50 + temperature (+0.05)
+Bitcoin (perp window) vs B0 Buy-and-hold                    7                    0.173   P6 Trend-50 + temperature, up to 2x (+0.52)
+Bitcoin (perp window) vs B1 Trend-50                        7                    0.946  P6 Trend-50 + temperature, up to 2x (+-0.00)
+Bitcoin (CME window) vs B0 Buy-and-hold                     7                    0.082   P6 Trend-50 + temperature, up to 2x (+0.67)
+Bitcoin (CME window) vs B1 Trend-50                         7                    0.694   P6 Trend-50 + temperature, up to 2x (+0.10)
+Bitcoin (full history) vs B0 Buy-and-hold                   3                    0.005             P5 Trend-50 + temperature (+0.56)
+Bitcoin (full history) vs B1 Trend-50                       3                    0.167             P5 Trend-50 + temperature (+0.17)
+                                                      Bitcoin, full history: Sharpe  Panel A: Sharpe  Panel B: Sharpe
+B1 Trend-50                                                                  0.0000           0.0000           0.0000
+P5 (as frozen: 14-day T, typical = all earlier days)                         0.1689           0.0457           0.0564
+Control: B1 at a constant size (P5's average)                                0.0000           0.0021           0.0043
+P5 with a 7-day Temperature                                                  0.0833           0.0210           0.0311
+P5 with a 30-day Temperature                                                 0.1059           0.0842           0.0861
+P5 with typical = last 365 days                                              0.1226           0.0220           0.0364
+three other versions of P5: ahead in 9 of 9 cases, leads 0.021 to 0.1226
+all four versions (with the frozen one): ahead in 12 of 12 cases, leads 0.021 to 0.1689
+                                                      Bitcoin, full history: $1 became  Panel A: $1 became  Panel B: $1 became
+P5 (as frozen: 14-day T, typical = all earlier days)                          415.0007              5.8476              6.5099
+Control: B1 at a constant size (P5's average)                                 353.7866              5.4222              6.2609
+
+====================================================================================================
+4. Step 8 and the final check: sentences that are wider than the saved tables
+====================================================================================================
+Bitcoin, years in which P3 (with shorts) ended above P1: [2022, 2026]
+Bitcoin, years in which P4 (with shorts) ended above P2: [2022, 2026]
+Bitcoin, years in which F1 (with shorts) ended above B1: [2021, 2022, 2025, 2026]
+Step 8 summary, '$1 became' of P1 and P2 in each dataset:
+                         $1 became  Sharpe  worst fall %
+Bitcoin full history P1   403.2953  1.3727      -54.0121
+Bitcoin perp window  P1    10.7806  1.1023      -51.6829
+Bitcoin CME window   P1    13.5157  0.9422      -51.6829
+Panel A              P1     4.9435  0.6483      -66.5866
+Panel B              P1     4.7670  0.7191      -65.3627
+Bitcoin full history P2   225.2666  1.5322      -46.3582
+Bitcoin perp window  P2     8.2795  1.1151      -46.3582
+Bitcoin CME window   P2    12.4750  1.0438      -46.3582
+Panel A              P2     5.0188  0.7141      -53.6677
+Panel B              P2     4.6474  0.7883      -52.6214
+datasets (of 5 ) in which P2 (with temperature sizing) ended with less money than P1: 4 | with more: ['Panel A']
+final check, stretch (a), worst fall %: {'Buy-and-hold': -53.06, 'Model A (settled inputs)': -11.35, 'Model A as frozen on 8 Dec': -19.5, 'Model A2 (frozen)': -27.46, "Model A2's control": -17.86, 'Trend rule (50-day average)': -25.51}
+   trend rule's worst fall as a share of buy-and-hold's: 0.48
+final check, stretch (b), worst fall %: {'Buy-and-hold': -50.33, 'Model A (settled inputs)': -3.56, 'Model A2 (frozen)': -4.87, "Model A2's control": -23.1, 'Trend rule (50-day average)': -6.96}
+   trend rule's worst fall as a share of buy-and-hold's: 0.14
+   Model A2, days in Bitcoin per seed: [4.0, 4.0, 3.0, 3.0, 3.0] | median 3.0 | precision % per seed: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+====================================================================================================
+5. Steps 2 to 7: which change gained most, the fee table, and how a 'gain' is measured
+====================================================================================================
+step2_dimensionless: versions = ['Model A', 'Model B (control)', 'A + change a', 'A + change a + change b', 'A + change a + change c', 'B2 (control for change c)']
+step3_label: versions = ['Model A', 'Step 2 version', 'Model B (control)', 'Step 2 version + 7 days', 'Step 2 version + first touch', 'Step 2 version + first touch + buy only', 'Step 2 version + first touch + hold 5 days', "Control for step 3's version"]
+step5_forest_tuning: versions = ['Model A2 (step 4)', 'Model A2 (step 4) + 500 trees', 'Model A2 (step 4) + 500 trees + leaf 10', 'Model A2 (step 4) + 500 trees + leaf 30', 'Model A2 (step 4) + 500 trees + 4 inputs/question', 'Model A2 (step 4) + 500 trees + 7 inputs/question', 'Model A2 (step 4) + 500 trees + threshold 0.40', 'Model A2 (step 4) + 500 trees + threshold 0.50', 'Control (no physics inputs)']
+step6_challengers: versions = ['Random Forest (Model A2)', 'XGBoost, held back', 'Logistic regression', 'Random Forest (Model A2): control', 'XGBoost, held back: control', 'Logistic regression: control']
+step7_new_physics_inputs: versions = ['Model A2 (step 6)', 'Model A2 (step 6) + Spring_Stiffness', 'Model A2 (step 6) + Temperature', 'Model A2 (step 6) + Temperature + Kinetic_Energy', 'Model A2 (step 6) + Temperature + Close_Location', 'Control (no physics inputs)', 'Model A (settled inputs)']
+(old median, new median, difference of medians, median of per-seed gaps, seeds ahead)
+step 3, first touch against the step 2 version: (np.float64(4.88), np.float64(6.02), np.float64(1.1387), np.float64(1.1698), 5)
+step 7, Temperature against Model A2 (step 6): (np.float64(5.85), np.float64(6.79), np.float64(0.9439), np.float64(0.9439), 5)
+step5_forest_tuning: Model A2 (step 4) + 500 trees against its control: (np.float64(3.89), np.float64(5.85), np.float64(1.9559), np.float64(1.8457), 5)
+step6_challengers: Random Forest (Model A2) against its control: (np.float64(3.89), np.float64(5.85), np.float64(1.9559), np.float64(1.8457), 5)
+step6_challengers: XGBoost, held back against its control: (np.float64(3.36), np.float64(3.46), np.float64(0.1049), np.float64(0.2986), 3)
+step7_new_physics_inputs: Model A2 (step 6) + Temperature against its control: (np.float64(3.89), np.float64(6.79), np.float64(2.8998), np.float64(2.9274), 5)
+                                fee 0.00% fee 0.10% fee 0.25% fee 0.50% fee 1.00%  trips into Bitcoin
+Model A2 (step 6) + Temperature     $7.75     $6.79     $5.57     $4.00     $2.05                  67
+Trend rule (50-day average)        $10.22     $9.56     $8.64     $7.30     $5.21                  34
+Buy-and-hold                        $5.69     $5.69     $5.68     $5.66     $5.63                   1
+step5_forest_tuning: control columns = ['Control (no physics inputs)']
+step6_challengers: control columns = ['Logistic regression: control', 'Random Forest (Model A2): control', 'XGBoost, held back: control']
+step7_new_physics_inputs: control columns = ['Control (no physics inputs)']
+step 3, first touch: difference of medians to 2 decimals: 1.14
+step 7, Temperature: difference of medians to 2 decimals: 0.94
+Step 3, buy precision minus base rate, in points: {'Model A': 1.21, 'Step 2 version': 1.6, 'Model B (control)': 0.66, 'Step 2 version + 7 days': 1.54, 'Step 2 version + first touch': 2.98, 'Step 2 version + first touch + buy only': 2.98, 'Step 2 version + first touch + hold 5 days': 2.98, "Control for step 3's version": 1.65}
+   to 1 decimal: {'Model A': 1.2, 'Step 2 version': 1.6, 'Model B (control)': 0.7, 'Step 2 version + 7 days': 1.5, 'Step 2 version + first touch': 3.0, 'Step 2 version + first touch + buy only': 3.0, 'Step 2 version + first touch + hold 5 days': 3.0, "Control for step 3's version": 1.6}
+versions listed in each step's runs.csv (starting points and controls included): {'step2_dimensionless': 6, 'step3_label': 8, 'step4_more_history': 8, 'step5_forest_tuning': 9, 'step6_challengers': 6, 'step7_new_physics_inputs': 7} | total 44
+changed versions per step: {'step2_dimensionless': 3, 'step3_label': 4, 'step4_more_history': 2, 'step5_forest_tuning': 7, 'step6_challengers': 2, 'step7_new_physics_inputs': 4} | total 22
+test days of step 2 (19 Oct 2020 to 31 Jul 2024): 1382 | of steps 3 to 7 (to 29 Jul 2024): 1380
+
+====================================================================================================
+6. Step 9, 9b and 10: statements that named the wrong thing
+====================================================================================================
+Round 4, coins (of 16) with more money than the coin's own 50-day rule:
+                                                more money than B1  higher Sharpe than B1  smaller worst fall than B1
+unseen block Z1 Trend-50, Bitcoin-trend filter                  14                     14                          16
+             Z2 P5, Bitcoin-trend filter                        14                     14                          16
+whole window Z1 Trend-50, Bitcoin-trend filter                  16                     16                          15
+             Z2 P5, Bitcoin-trend filter                        13                     15                          16
+already seen Z1 Trend-50, Bitcoin-trend filter                  14                     13                          15
+             Z2 P5, Bitcoin-trend filter                        13                     13                          16
+                       $1 became  Sharpe
+block        strategy                   
+unseen block Z1           2.5362  1.1393
+             Z2           2.4808  1.1736
+whole window Z1          13.7346  0.9345
+             Z2           9.9668  0.9254
+unseen block B1           1.8736  0.8256
+whole window B1           6.0821  0.6923
+Step 9, Bitcoin candidates with more money than the trend rule: ['F1 Trend-50 long/short', 'P6 Trend-50 + temperature, up to 2x'] | with a higher Sharpe ratio: []
+                                     $1 became  Sharpe against both baselines
+F1 Trend-50 long/short                 16.7435  1.0932                 no win
+P6 Trend-50 + temperature, up to 2x    15.3643  1.2807                 no win
+to 2 decimals: {'B1 Trend-50': '14.29', 'F1 Trend-50 long/short': '16.74', 'P6 Trend-50 + temperature, up to 2x': '15.36'}
+Step 10, importance of velocity and acceleration over 17 coins: lowest 5.51 highest 10.28
+coins where velocity and acceleration are the two least important inputs: 16 of 17 | not on: ['QTUM']
+most important input, coin by coin: {'Temperature': 6, 'MACD_12_26_9': 5, 'MACDs_12_26_9': 4, 'MACDh_12_26_9': 1, 'RSI_14': 1} | coins where it is Temperature, MACD or the MACD signal line: 15 of 17
+rounded to whole numbers: velocity/acceleration 6.0 to 10.0
+Temperature, MACD, MACD signal: lowest 12.08 highest 19.33 | physics inputs together: lowest 40.52 highest 50.77
+Step 10, links between coin properties and results (rank correlations):
+                                                with A2's lead over buy-and-hold  with A2's lead over its control
+Temperature %                                                              0.441                            0.034
+moves with Bitcoin                                                        -0.147                            0.069
+beta                                                                       0.105                           -0.125
+big rise %                                                                -0.451                           -0.282
+big fall %                                                                -0.147                           -0.309
+fat tails %                                                               -0.239                            0.352
+spring half-life (days)                                                   -0.289                           -0.120
+worst fall %                                                              -0.625                           -0.059
+the coin's own buy-and-hold result, days after                            -0.775                           -0.206
+
+====================================================================================================
+7. Steps 12 and 13
+====================================================================================================
+2018-10-01 to 2024-07-29 | start 36.64
+     hourly shape                             median 36.83  against the start +0.19  (to 1 decimal: +0.2)
+     buying pressure                          median 36.99  against the start +0.34  (to 1 decimal: +0.3)
+     noise control 1 (4 random columns)       median 36.14  against the start -0.50  (to 1 decimal: -0.5)
+     noise control 2 (4 random columns)       median 39.26  against the start +2.61  (to 1 decimal: +2.6)
+     noise control 3 (4 random columns)       median 37.08  against the start +0.43  (to 1 decimal: +0.4)
+2021-01-31 to 2024-07-29 | start 35.15
+     funding                                  median 35.28  against the start +0.13  (to 1 decimal: +0.1)
+     noise control 1 (3 random columns)       median 34.90  against the start -0.25  (to 1 decimal: -0.2)
+     noise control 2 (3 random columns)       median 36.69  against the start +1.54  (to 1 decimal: +1.5)
+     noise control 3 (3 random columns)       median 33.16  against the start -1.99  (to 1 decimal: -2.0)
+                                                             days  balanced accuracy % (average of seeds)     95% range against guessing (33.3%)
+development days, all                  Model A4              3040                                    38.2  35.0 to 41.3                    above
+                                       Control (no physics)  3040                                    38.4  35.4 to 41.3                    above
+development days, 2016 to Oct 2020     Model A4              1660                                    39.0  35.1 to 42.8                    above
+                                       Control (no physics)  1660                                    39.4  35.7 to 43.1                    above
+development days, Oct 2020 to Jul 2024 Model A4              1380                                    37.0  31.9 to 42.2     cannot be told apart
+                                       Control (no physics)  1380                                    37.3  32.6 to 41.9     cannot be told apart
+kept-back days                         Model A4               861                                    33.4  29.0 to 37.7     cannot be told apart
+                                       Control (no physics)   861                                    29.2  25.4 to 33.0                    below
+          Unnamed: 0                   Unnamed: 1  days  balanced accuracy %     95% range against guessing (50%)
+0   development days                     Model S1  1276                 53.3  48.8 to 57.9   cannot be told apart
+1   development days  One-line rule (hotter week)  1276                 51.6  47.2 to 55.9   cannot be told apart
+2     kept-back days                     Model S1   849                 54.2  49.5 to 59.2   cannot be told apart
+3     kept-back days  One-line rule (hotter week)   849                 53.3  48.3 to 58.1   cannot be told apart
+4  all its test days                     Model S1  2125                 53.9  50.5 to 57.3                  above
+5  all its test days  One-line rule (hotter week)  2125                 52.2  48.8 to 55.5   cannot be told apart
+hourly file: days 3393 | days with fewer than 20 bars: 10 | days with fewer than 20 hourly moves: 11 | days with no bar at all: 0 | first day 2017-08-17 has 20 bars
+
+====================================================================================================
+8. docs/why_news_did_not_help.md
+====================================================================================================
+balanced accuracy %, mean of seeds:
+model             A2  A2 + market mood  A2 + sentiment      A3
+block                                                         
+design years  34.380            34.865          34.983  34.074
+fair days     33.610            30.915          33.788  33.112
+whole         34.707            33.960          34.957  34.097
+each model minus A2 (mean of seeds):
+model          A2  A2 + market mood  A2 + sentiment      A3
+block                                                      
+design years  0.0            0.4853          0.6030 -0.3060
+fair days     0.0           -2.6957          0.1779 -0.4982
+whole         0.0           -0.7466          0.2501 -0.6105
+medians of seeds:
+model            A2  A2 + market mood  A2 + sentiment     A3
+block                                                       
+design years  34.69             35.06           35.05  34.10
+fair days     33.72             31.00           34.16  33.09
+whole         34.89             33.76           35.24  34.17
+fair days, A2 minus A3 per seed: {1: 0.633, 2: 0.391, 3: 0.372, 4: 0.609, 42: 0.486}
+      Unnamed: 0        Unnamed: 1 Unnamed: 2  point (mean of seeds)  95% low  95% high  seeds behind A2  resamples diff>=0 %
+4   design years                A3   minus A2                  -0.31     -4.0       3.3              3.0                 43.1
+5   design years    A2 + sentiment   minus A2                   0.60     -2.2       3.6              0.0                 66.0
+6   design years  A2 + market mood   minus A2                   0.49     -3.2       4.0              1.0                 59.5
+11     fair days                A3   minus A2                  -0.50     -4.4       3.6              5.0                 41.6
+12     fair days    A2 + sentiment   minus A2                   0.18     -3.8       4.3              2.0                 52.9
+13     fair days  A2 + market mood   minus A2                  -2.70     -5.2      -0.1              5.0                  1.9
+18         whole                A3   minus A2                  -0.61     -3.4       2.2              5.0                 34.8
+19         whole    A2 + sentiment   minus A2                   0.25     -2.1       2.8              1.0                 58.2
+20         whole  A2 + market mood   minus A2                  -0.75     -3.3       1.9              4.0                 28.1
+          days  big rise %  big fall %
+P1 low   288.0     30.9028     12.5000
+   mid   287.0     20.5575     17.7700
+   high  288.0     25.3472     20.4861
+P2 low   294.0     25.5102     13.9456
+   mid   294.0     24.4898     13.2653
+   high  294.0     17.3469     24.4898
+P3 low   287.0     13.9373     18.8153
+   mid   287.0     18.4669     19.5122
+   high  287.0     19.5122     18.1185
+Event_tomorrow, days in the 'high' third per period: [18.0, 19.0, 19.0]
+    return day relative to tone day (k)   corr  95% low  95% high  rank corr    days
+0                                    -5  0.064    0.023     0.102      0.051  2595.0
+1                                    -4  0.085    0.044     0.128      0.090  2596.0
+2                                    -3  0.106    0.067     0.145      0.111  2597.0
+3                                    -2  0.130    0.092     0.170      0.131  2598.0
+4                                    -1  0.183    0.144     0.222      0.174  2599.0
+5                                     0  0.178    0.130     0.227      0.134  2600.0
+6                                     1  0.018   -0.021     0.058      0.023  2599.0
+7                                     2  0.000   -0.042     0.038      0.007  2598.0
+8                                     3  0.006   -0.034     0.045      0.012  2597.0
+9                                     4 -0.004   -0.046     0.035     -0.010  2596.0
+10                                    5 -0.007   -0.063     0.048      0.016  2595.0
+'whole: $1 became' by family of run (lowest, highest, runs):
+                                             min     max  count
+family                                                         
+A2                                        6.9566  8.4175      2
+A2 + 9 real inputs slid in time           1.5913  3.4201      6
+A2 + 9 shuffled real inputs               2.4247  4.1665      6
+A2 + 9 slow-noise columns, autocorr 0.96  1.7153  2.4332      6
+A2 + 9 white-noise columns                3.1408  7.4799      6
+A2 + market mood                          3.8743  4.7483      2
+A2 + sentiment                            2.8086  2.8579      2
+A3                                        1.9851  2.6263      2
+event inputs only (9)                     0.9949  1.4939      2
+A2 runs: [8.42, 6.96] | A3 runs: [2.63, 1.99] | slow-noise runs: [1.72, 1.77, 1.78, 2.05, 2.19, 2.43]
+slow-noise runs below A3's lower run: 3 of 6 | below A3's higher run: 6 of 6 | below A2's lower run: 6 of 6
+fair days, mean of seeds to 1 decimal: A2 33.6 | A3 33.1
+
+====================================================================================================
+9. Small counts
+====================================================================================================
+data/market_and_event_data_notes.txt mentions panel: True
+data/market_and_event_data_notes.txt mentions btc_cme_futures.csv: True
+data/market_and_event_data_notes.txt mentions macro_daily.csv: True
+data/market_and_event_data_notes.txt mentions fear_greed.csv: True
+data/market_and_event_data_notes.txt mentions funding_daily.csv: True
+data/market_and_event_data_notes.txt mentions event_calendar.csv: True
+data/market_and_event_data_notes.txt mentions btc_hourly_binance: False
+paper_trading/positions_log.csv: rows 214 | rows for coins other than Bitcoin: 192 | rows written at 2026-12-14 07:38: 117
+data/btc_daily.csv: rows 2557 | first day 2019-09-01 | rows before 20 Oct 2019: 49
+
+====================================================================================================
+10. Step 4: how far off were the inputs in Oct-Dec 2019, when calculated from the short file?
+====================================================================================================
+(Re-running the step 4 notebook's own cells 4, 6 and 8, which build the inputs from both data files.)
+days from 20 Oct to 31 Dec 2019: 73
+              largest difference, % of typical size median difference, % of typical size last day the difference is 1 part in a billion or more
+RSI_14                                    14.351771                             0.886621                                             2020-06-27
+MACD_12_26_9                              15.005723                             0.942398                                             2020-06-03
+MACDs_12_26_9                             25.030088                             1.549735                                             2020-06-09
+MACDh_12_26_9                             30.931077                             1.859235                                             2020-06-11
+ATRr_14                                    0.795545                              0.05521                                             2020-04-26
+largest differences to whole numbers: {'RSI_14': 14.0, 'MACD_12_26_9': 15.0, 'MACDs_12_26_9': 25.0, 'MACDh_12_26_9': 31.0, 'ATRr_14': 1.0} | median differences to 1 decimal: {'RSI_14': 0.9, 'MACD_12_26_9': 0.9, 'MACDs_12_26_9': 1.5, 'MACDh_12_26_9': 1.9, 'ATRr_14': 0.1}
+on the test days (from 19 Oct 2020): largest difference 1.68e-11 % of typical size = 1.68e-13 as a fraction = 1 part in 5.9e+12
+
+====================================================================================================
+11. Step 7: the spring's half-life (the chart is capped at 60 days; these are the numbers behind it)
+====================================================================================================
+(Re-running the step 7 notebook's own cells 4, 6 and 8, which build the inputs.)
+training days: 1745 (2019-10-20 to 2024-07-29)
+median 11.1 days; middle half 8.1 to 16.7 days
+days with a half-life of 40 days or more: 104 (6.0% of days)
+days with a half-life of 60 days or more: 65 (3.7% of days)
+longest: 693 days (the fit is stopped at phi = 0.999, which is this value)
+months holding the days of 40 or more: {'2020-03': 3, '2020-08': 3, '2020-10': 1, '2020-11': 14, '2020-12': 5, '2021-01': 11, '2021-02': 1, '2021-05': 1, '2022-05': 4, '2022-06': 5, '2023-01': 17, '2023-02': 2, '2023-10': 9, '2023-11': 8, '2023-12': 3, '2024-02': 4, '2024-03': 13}
+
+====================================================================================================
+12. Step 8b: how alike are P5 and B1 day by day, and how many years would settle a lead that small?
+====================================================================================================
+(Re-running the step 8b notebook's own cells 2, 3, 5, 7 and 9, which rebuild the daily returns.)
+Bitcoin, full history: 4257 days (11.7 years) | rebuilt $1 became B1 715.6348, P5 415.0007 (same as the saved summary) | correlation of daily returns 0.9429 | Sharpe lead 0.1689 | years needed 16.0
+Panel A: 3108 days (8.5 years) | rebuilt $1 became B1 6.0821, P5 5.8476 (same as the saved summary) | correlation of daily returns 0.9714 | Sharpe lead 0.0457 | years needed 109.7
+
+====================================================================================================
+13. Rule-of-thumb widths in docs/why_news_did_not_help.md
+====================================================================================================
+average % of test days outside the training minimum and maximum, MACD columns: {'MACD_12_26_9': 6.81, 'MACDh_12_26_9': 3.6, 'MACDs_12_26_9': 8.43}
+half-widths of the nine 95% ranges for 'model minus A2', in points: lowest 2.45 highest 4.05

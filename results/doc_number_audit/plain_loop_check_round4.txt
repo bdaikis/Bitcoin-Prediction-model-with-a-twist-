@@ -1,0 +1,9 @@
+unseen block, B1: plain loops (1.8736, 0.8256, -38.17)  notebook (1.8736, 0.8256, -38.17)  MATCH
+unseen block, Z1: plain loops (2.5362, 1.1393, -29.37)  notebook (2.5362, 1.1393, -29.37)  MATCH
+whole window, B1: plain loops (6.0821, 0.6923, -61.44)  notebook (6.0821, 0.6923, -61.44)  MATCH
+whole window, Z1: plain loops (13.7346, 0.9345, -54.29)  notebook (13.7346, 0.9345, -54.29)  MATCH
+ALL MATCH
+
+($1 became, Sharpe ratio, worst fall %)
+design years (2020-10-19 to 2024-07-29): B1 (2.5216, 0.7311, -61.44)  Z1 (3.8856, 0.996, -54.29)  | step 10 saved for B1: $1 became 2.5216
+after the design years (2024-07-30 to 2026-12-12): B1 (1.2748, 0.4645, -49.77)  Z1 (1.3801, 0.5672, -47.66)  | step 10 saved for B1: $1 became 1.2748

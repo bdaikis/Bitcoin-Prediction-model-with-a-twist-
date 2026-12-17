@@ -11,7 +11,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 
 **Group presentation:** given on **8 Dec 2026**. Dr. Raif said it was good.
 
-## Where things stand (16 Dec 2026)
+## Where things stand (17 Dec 2026)
 
 - **Done:** the data file, Models A and B, and their prediction files (30 Nov to 1 Dec). The group presentation (8 Dec).
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
@@ -83,7 +83,7 @@ data/
   event_calendar.csv         Scheduled Fed decision days, 2019-2026
   btc_hourly_binance.csv.gz  Hourly Bitcoin bars with buy-side volume, Aug 2017 to Nov 2026 (Binance public files), with a notes file
   market_and_event_data_notes.txt
-                             Sources, dates and fingerprints for the seven items above
+                             Sources, dates and fingerprints for the six items above the hourly file
   news_sentiment_daily.csv   News tone per day: number of Bitcoin headlines and the sum of their FinBERT scores
   news/                      The collected headlines (Google News, Jul 2019 to 12 Dec 2026), the scored headlines, and notes
 notebooks/
@@ -155,9 +155,11 @@ results/
   step12_better_model/       Outputs of step 12, with Model A4's saved predictions (not official results)
   step13_new_information/    Outputs of step 13, with Model S1's saved predictions (not official results)
   news_diagnosis/            Outputs of the news diagnosis scripts (not official results)
+  doc_number_audit/          Outputs of the 17 Dec audit of the numbers in the docs (a check, not results)
 paper_trading/               The live demo's logs: daily predictions (Model A2, Model S1, the one-line rule), scorecards, and paper positions. No real money
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
                              news_diagnosis/: the scripts behind docs/why_news_did_not_help.md
+                             audit_doc_numbers.py, audit_recheck.py, plain_loop_check_round4.py: the 17 Dec audit of the numbers in the docs
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 .markdownlint.json           Settings for checking the markdown files (line length is not checked)

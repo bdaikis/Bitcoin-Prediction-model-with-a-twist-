@@ -42,14 +42,14 @@ This page has three parts: what's due and its status, what's coming up, and a da
 | # | Commitment ([abstract.md](abstract.md)) | Where it stood at the 8 Dec presentation |
 | --- | --- | --- |
 | 1 | Technical-analysis features plus velocity, acceleration and spring stretch | Delivered: Model A |
-| 2 | Real-world event data as inputs (the stated novelty) | Not yet. Moved to after the pitch (decided 30 Nov). **Tested 14 Dec (step 9, exploratory):** news tone, market mood and Fed days made Model A2 worse, so they were dropped |
+| 2 | Real-world event data as inputs (the stated novelty) | Not yet. Moved to after the pitch (decided 30 Nov). **Tested 14 Dec (step 9, exploratory):** news tone, market mood and Fed days lowered Model A2's trading result without measurably changing its prediction quality, so they were dropped |
 | 3 | Buy, sell and hold signals, judged on profit against buy-and-hold | Signals delivered. Backtest: cross-check numbers in [results.md](results.md) |
 | 4 | Show the physics and event features improve on a baseline | Physics: Model A vs Model B, cross-check numbers in [results.md](results.md). Events: after the pitch. **14 Dec:** the event features did not improve on the baseline (step 9), and across 17 coins the physics inputs helped on about half (step 10). Scored on prediction, Bitcoin only (step 11): a narrow pass on the fair days, with both versions at guessing level |
 
 ## Coming up
 
 - **Now that the pitch is done:** the after-pitch items in [decisions.md](decisions.md) (under Open and Limitations). The main ones:
-  - add the event and news data (the abstract's stated novelty): *tested 14 Dec, step 9; it made the model worse*;
+  - add the event and news data (the abstract's stated novelty): *tested 14 Dec, step 9; it lowered the trading result and did not measurably change prediction quality*;
   - make the dollar-based inputs dimensionless (velocity, acceleration, MACD);
   - test a label that looks 7 days ahead instead of 5;
   - walk-forward testing;
@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 17 Dec | Audit of every number in the docs, at the user's request. A matching script (with a made-up-number control) and eleven independent AI readers compared the docs with the saved outputs, and every flag was re-checked by code. Rounding slips, sentences wider than their tables and a few numbers with no code behind them were corrected, in the docs and in the notebooks' explanatory text. No code cell, saved output or result file changed. Two checks are now marked *to confirm*. | [results.md](results.md), [failures.md](failures.md), `scripts/`, `results/doc_number_audit/` |
 | 17 Dec | New working rule: every number must come from code that was run or from a model's saved output; the AI assistant never works one out itself. | [decisions.md](decisions.md), `CLAUDE.md` |
 | 17 Dec | The one-line rule (named R1: "swing" when this week was hotter than this fortnight) added to the paper-trading demo, so there is a "swing or not?" call every day while Model S1 runs a month late. First call logged, for the close of 15 Dec: "no swing" (ratio 0.47). It is a yardstick, not a model. | `notebooks/paper_trading.ipynb`, `paper_trading/`, [decisions.md](decisions.md) |
 | 16 Dec | Model S1 added to the paper-trading demo. Its calls start with 1 Dec 2026 and arrive about a month late, because the funding rate it needs is published monthly; none could be logged yet. Model A2's prediction for the close of 15 Dec logged: "neither" (all 5 forests). | `notebooks/paper_trading.ipynb`, `paper_trading/` |

@@ -10,7 +10,7 @@ This page explains the result of step 9 ([results.md](results.md)). It was produ
 - **What got worse was the trading money.** A3 called "big rise" on fewer of the right days, and a few big days decide the money ($2.63 against $6.96).
 - **Nine columns of slow random noise did the same damage.** Added to Model A2, they left $1.72 to $2.43 on the same test. So the lesson is mostly "more slow columns, same amount of data", not "news is harmful".
 - **The news tone follows the price.** It is tied to yesterday's and today's price move (correlation +0.18) and not to tomorrow's (+0.02).
-- **We can't say news is useless.** This test only sees effects larger than about 3 to 4 percentage points, and the early news data is mostly noise.
+- **We can't say news is useless.** This test only sees effects larger than about 2.5 to 4 percentage points, and the early news data is mostly noise.
 
 ## Words used here
 
@@ -18,7 +18,7 @@ This page explains the result of step 9 ([results.md](results.md)). It was produ
 - **Percentage point:** the gap between two percentages. 34% against 33% is 1 percentage point.
 - **95% range:** we resample the days 5,000 times in blocks (20 days on average) and take the middle 95% of the answers. If the range includes zero, the gap could be luck.
 - **Design years:** 19 Oct 2020 to 29 Jul 2024. Model A2's recipe was chosen while looking at these days.
-- **Fair days:** 30 Jul 2024 to 12 Dec 2026. Nobody looked at them when choosing the recipe.
+- **Fair days:** 30 Jul 2024 to 12 Dec 2026. Nobody looked at them when choosing the recipe. The prediction scores use the 861 of these days whose outcome is known (the last is 7 Dec 2026).
 - **Correlation:** a number from −1 to +1. Zero means no straight-line link.
 
 ## 1. What got worse: the money, not the prediction score
@@ -55,13 +55,13 @@ Change in balanced accuracy against Model A2 (average of 5 seeds), with its 95% 
 | --- | --- | --- | --- |
 | A3 | −0.3 (−4.0 to +3.3) | −0.5 (−4.4 to +3.6) | −0.6 (−3.4 to +2.2) |
 | A2 + sentiment | +0.6 (−2.2 to +3.6) | +0.2 (−3.8 to +4.3) | +0.3 (−2.1 to +2.8) |
-| A2 + market mood | +0.5 (−3.2 to +4.0) | −2.7 (−5.2 to −0.1) | −0.8 (−3.3 to +1.9) |
+| A2 + market mood | +0.5 (−3.2 to +4.0) | −2.7 (−5.2 to −0.1) | −0.7 (−3.3 to +1.9) |
 
 **What this shows.**
 
 - **No measurable change in prediction quality.** Eight of the nine ranges include zero.
 - **All four models are at guessing.** Every model's own 95% range includes 33.3% (for example A2 on the fair days: 28.5% to 38.6%).
-- **A3 was behind on 5 of 5 seeds on the fair days, but only by 0.3 to 0.6 points each.** The seeds agree because they all see the same days. The 95% range shows that a different set of days could flip the gap.
+- **A3 was behind on 5 of 5 seeds on the fair days, but only by 0.4 to 0.6 points each.** The seeds agree because they all see the same days. The 95% range shows that a different set of days could flip the gap.
 - **One exception: market mood on the fair days** (−2.7 points, range −5.2 to −0.1). It is one of nine comparisons, so one such result can appear by luck. Section 2 gives a possible reason.
 
 **Then why did the money fall?** (whole period, 19 Oct 2020 to 12 Dec 2026)
@@ -97,11 +97,11 @@ Share of big rises after the high third minus after the low third, in percentage
 **What this shows.**
 
 - **Seven of nine inputs change sign between periods.** A forest that learns the P1 and P2 pattern meets the opposite pattern later.
-- **News tone flipped.** In P1 and P2, the most negative third of news tone was followed by *more* rises (30.9% against 25.4%, then 25.5% against 17.4%). In P3 it was followed by *fewer* (13.9% against 19.5%).
+- **News tone flipped.** In P1 and P2, the most negative third of news tone was followed by *more* rises (30.9% against 25.3%, then 25.5% against 17.3%). In P3 it was followed by *fewer* (13.9% against 19.5%).
 - **The interest-rate input flipped too.** In P2, big falls followed the high third 24.5% of the time against 13.3% for the low third (+11.2 points, range +0.6 to +21.6). In P3 the gap was −2.4 points. The model learned "rising rates, falling Bitcoin" from 2022, and it stopped holding. This may be why market mood did worst on the fair days.
-- **Few links stand out at all.** We made 81 checks (9 inputs, 3 periods, 3 measures). Eight ranges exclude zero. Luck alone gives about 4. None repeats in all three periods.
+- **Few links stand out at all.** We made 81 checks (9 inputs, 3 periods, 3 measures). Eight ranges exclude zero (a ninth ends just below zero and is hidden by rounding). Luck alone gives about 4. None repeats in all three periods.
 - **Fear & Greed is the only steady one, and it is not new information.** Model A2's inputs predict 57% of its ups and downs (it moves with MACD, rank correlation +0.79). RSI shows the same pattern on its own (+23.3, +8.2 and +2.8 points).
-- **The Fed-day flag has too few days to learn from:** about 18 flagged days per period.
+- **The Fed-day flag has too few days to learn from:** 18 or 19 flagged days per period.
 
 ## 3. News follows the price; it does not lead it
 
@@ -115,12 +115,12 @@ Share of big rises after the high third minus after the low third, in percentage
 | the same day | +0.18 | +0.13 to +0.23 |
 | the day after | +0.02 | −0.02 to +0.06 |
 | 2 days after | 0.00 | −0.04 to +0.04 |
-| 3 days after | +0.01 | −0.03 to +0.05 |
+| 3 days after | +0.01 | −0.03 to +0.045 |
 
 **What this shows.**
 
 - **Headlines describe what the price just did.** Past and same-day returns explain 10.6% of the daily tone. The next five days' returns explain 0.0%.
-- **Price headlines carry most of the tone.** 40.3% of headlines contain a price-move word or a dollar figure ("Bitcoin dives below $75K"). They supply 55.6% of the total score. Their tone has correlation +0.21 with yesterday's return; the other headlines' tone has +0.04.
+- **Price headlines carry most of the tone.** 40.3% of headlines contain a price-move word or a dollar figure ("Bitcoin dives below $75K"). They supply 55.6% of the total size of the scores. Their tone has correlation +0.21 with yesterday's return; the other headlines' tone has +0.04.
 - **The model's input is a blurred copy of inputs it already had.** `News_tone7` has correlation +0.49 with RSI and +0.47 with Spring_Stretch. Its correlation with the next 5 days' return is −0.03 (range −0.12 to +0.05).
 
 **What the one-day delay costs.** Almost nothing we can measure.
@@ -154,7 +154,7 @@ Share of big rises after the high third minus after the low third, in percentage
 
 **Two things this test did not support.**
 
-- **"Test values fall outside the training range."** They rarely do. On average 0% to 3.2% of test days were outside the training minimum and maximum for the event inputs. Two of Model A2's own MACD columns were worse (6.8% and 8.4%), because MACD is in dollars.
+- **"Test values fall outside the training range."** They rarely do. On average 0% to 3.2% of test days were outside the training minimum and maximum for the event inputs. Model A2's own three MACD columns were worse (3.6%, 6.8% and 8.4%), because MACD is in dollars.
 - **"Only the event inputs are slow."** Model A2's own inputs are slow too (RSI: about 17 independent examples in the first year; MACD: about 14). A forest could already tell the date fairly well from A2's eight inputs: 47.6% of the variation in the day number at depth 5, against 49.2% with the nine event inputs added. So the event inputs made an existing weakness worse. They did not create it.
 
 ## 5. More columns, same data: the noise control
@@ -181,7 +181,7 @@ The refits of A2, A3, A2 + sentiment and A2 + market mood gave exactly the predi
 **What this shows.**
 
 - **Pure noise costs money too.** Over the whole period, 23 of the 24 noise runs ended below Model A2 with the same seed. In the design years all 24 did ($1.58 to $6.19, against $6.79 to $7.14 for A2).
-- **Slow noise costs as much as the real event inputs.** A3's $1.99 to $2.63 sits inside the slow-noise range ($1.72 to $2.43).
+- **Slow noise costs as much as the real event inputs.** A3's two runs made $1.99 and $2.63. The six slow-noise runs made $1.72 to $2.43: all six less than A3's better run, three of them less than A3's worse run, and all of them far less than Model A2 ($6.96 and $8.42).
 - **Slow noise costs more than fast noise.** The two ranges do not overlap ($1.72 to $2.43 against $3.14 to $7.48). This supports section 4.
 - **The balanced accuracy cannot tell any of them apart.** The 24 noise runs scored 32.9% to 37.0% on the test days. A2 scored 34.9% and A3 34.3%.
 - **"42% of the importance" was not evidence of usefulness.** Slow random columns got 49%. A forest splits on whatever columns it is given.
@@ -228,7 +228,7 @@ The refits of A2, A3, A2 + sentiment and A2 + market mood gave exactly the predi
 
 These are suggestions drawn from the evidence above. None is tested or decided.
 
-1. **A sharper test first.** The score's 95% range is about ±3 to 4 percentage points, and noise columns alone score 32.9% to 37.0%. Any new input should be run next to a noise control. Otherwise we can't tell a real effect from luck (sections 1 and 5).
+1. **A sharper test first.** The score's 95% range is about ±2.5 to 4 percentage points, and noise columns alone score 32.9% to 37.0%. Any new input should be run next to a noise control. Otherwise we can't tell a real effect from luck (sections 1 and 5).
 2. **Add one fast input at a time, not nine slow ones.** Slow columns did the most damage (sections 4 and 5).
 3. **Take the price out of the news.** Most of the tone is the price talking (section 3). An input built from non-price headlines, or from the part of tone that past returns do not explain, would at least be new information.
 4. **Use timed news and faster prices.** The tone's link is with the same day and the day before. Only 4.4% of headlines have an exact time. Daily bars with a one-day delay cannot see a reaction that takes hours (section 3).
@@ -239,7 +239,7 @@ These are suggestions drawn from the evidence above. None is tested or decided.
 
 - **Everything here is exploratory** and was done after seeing step 9's results.
 - **The noise control used 2 seeds and 3 draws of each kind** (6 runs per kind). The dollar ranges across runs are not a formal test.
-- **Balanced accuracy is a blunt tool here.** It cannot see effects smaller than about 3 percentage points. "No measurable change" is not "no effect".
+- **Balanced accuracy is a blunt tool here.** It cannot see effects smaller than about 2.5 to 4 percentage points. "No measurable change" is not "no effect".
 - **Many checks were made**, so one or two will stand out by luck. We flagged this where it matters.
 - **The thirds in section 2 are cut inside each period.** They describe the data; they are not usable inputs.
 - **The shuffle test in section 6 is hard to read** when inputs are tied to each other, as news tone and RSI are.

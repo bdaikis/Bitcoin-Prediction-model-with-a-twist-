@@ -35,7 +35,10 @@ import sys
 from collections import Counter, defaultdict
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "results/doc_number_audit"
-AUDIT_FOLDER = "results/doc_number_audit"            # never read our own output as a source
+OWN_OUTPUT = ("all_numbers.csv", "to_review.csv", "summary.csv")   # never read this script's own output as a source
+# Parts of a doc that report on the audit itself (and quote old, wrong numbers on purpose) are
+# fenced with these two comment lines and are not checked.
+SKIP_FROM, SKIP_TO = "<!-- audit: skip -->", "<!-- audit: resume -->"
 
 # ---------------------------------------------------------------------------------------------
 # 1. Which docs are checked, and which are not
@@ -156,7 +159,7 @@ def read_notebook(path):
 
 
 for path in sorted(glob.glob("results/**/*", recursive=True)):
-    if path.startswith(AUDIT_FOLDER):
+    if path.endswith(OWN_OUTPUT) and "doc_number_audit" in path:
         continue
     if path.endswith(".csv"):
         read_csv_file(path)
@@ -195,6 +198,18 @@ NOT_RESULTS = [                                         # things that contain di
     r"\b\d+(?:st|nd|rd|th)\b",                          # 5th
 ]
 DOC_NUMBER = re.compile(r"(?P<sign>[-−+])?(?P<dollar>\$)?(?P<num>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?P<pct>\s?%)?")
+
+
+def lines_to_check(path):
+    # The doc's lines, with fenced parts blanked out (so line numbers stay right).
+    out, skipping = [], False
+    for line in open(path, encoding="utf-8").read().splitlines():
+        if SKIP_FROM in line:
+            skipping = True
+        out.append("" if skipping else line)
+        if SKIP_TO in line:
+            skipping = False
+    return out
 
 
 def doc_numbers(line):
@@ -309,12 +324,11 @@ def fakes_of(number):
 # 6. Go through the docs
 # ---------------------------------------------------------------------------------------------
 STATUSES = ["confirmed", "found, no neighbours", "too short to check", "same-line arithmetic", "NOT FOUND"]
-results_md_numbers = {(n["value"], n["decimals"]) for line in open("docs/results.md", encoding="utf-8")
-                      for n in doc_numbers(line)}
+results_md_numbers = {(n["value"], n["decimals"]) for line in lines_to_check("docs/results.md") for n in doc_numbers(line)}
 rows = []
 fake_count = Counter()
 for doc in DOCS:
-    lines = open(doc, encoding="utf-8").read().splitlines()
+    lines = lines_to_check(doc)
     per_line = [doc_numbers(line) for line in lines]
     section, home_files = "", WHOLE_DOC_HOMES.get(doc)
     for i, line in enumerate(lines):

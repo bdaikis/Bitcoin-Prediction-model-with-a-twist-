@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-language meanings of the terms used in this project, in alphabetical order. *Last updated: 14 Dec 2026.* Add a term whenever someone in the group has to ask what one means.
+Plain-language meanings of the terms used in this project, in alphabetical order. *Last updated: 17 Dec 2026.* Add a term whenever someone in the group has to ask what one means.
 
 | Term | What it means | Where it matters here |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Beta** | How far one thing moves when another moves 1%. A beta of 1.1 to Bitcoin: when Bitcoin rises 1%, the coin rises about 1.1% on average. | Step 10: the 16 other coins have betas of 0.84 to 1.17. |
 | **Bitcoin-trend filter** | A rule for other coins: only hold a coin while Bitcoin itself is above its own 50-day average. | Z1 and Z2 in step 9b: the strongest lead so far, not proven. |
 | **Buy-and-hold** | Buy on the first day and never sell. The simplest strategy, and the usual benchmark. | The backtest compares A and B against it: $1 became $1.41. |
-| **Class weight (balanced)** | Make mistakes on rare labels count more during training, so the model doesn't just predict the common label. | Without it, a model could say "hold" (69% of training days) all the time. |
+| **Class weight (balanced)** | Make mistakes on rare labels count more during training, so the model doesn't just predict the common label. | Without it, a model could say "hold" (68.5% of training days) all the time. |
 | **Control** | The same model without the part being tested. The difference between the two shows what that part is worth. | Model B is Model A's control; B2 was the control for MACD ÷ price in step 2. |
 | **Correlation** | A number from −1 to +1 for how closely two things move together. +1: always together; 0: unrelated. | Step 10: other coins' daily returns have a correlation of 0.40 to 0.82 with Bitcoin's. |
 | **Cross-check** | A number worked out a second time, by someone else, to see if both agree. | In [results.md](results.md), the model team's numbers to compare with the testing teams' official ones. |
@@ -50,6 +50,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Monte Carlo** | Answering a question by running many random simulations. | The random-trader test is a Monte Carlo. |
 | **Noise control** | The same test with the new inputs replaced by random numbers. If random numbers do as much as the real inputs, the test can't tell them apart. | The news diagnosis: slow random columns cost Model A2 as much money as the real news inputs. |
 | **One-line rule (R1)** | A "swing or not?" call from one line of arithmetic: say "swing" when this week's temperature is above this fortnight's. Nothing is trained. | The yardstick for Model S1: 53.3% against Model S1's 54.2% on the kept-back days (step 13). Logged daily in the demo since 17 Dec. |
+| **Double rounding** | Rounding a number that was already rounded. −86.499 rounds to −86, but printed first as −86.50 and rounded again it becomes −87. Always round from the longest value. | The 17 Dec audit found this in several places ([failures.md](failures.md)). |
 | **Out-of-sample** | Data the model never saw during training. | The test period. |
 | **Overfitting** | When a model (or a series of choices) fits the quirks of the data it was tuned on, so it looks better there than it will on new data. | Model A2's gains on 2020–2024 vanished in the final check (13 Dec). |
 | **pandas-ta** | A Python library of technical-analysis indicators. | Calculates RSI, MACD, SMA and ATR; needs numpy below 2.3. |
@@ -68,7 +69,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Reality Check (White's)** | A test of whether the best of many tried strategies could have won by luck alone. | The luck check in steps 8, 8b and 9. |
 | **Recall** | Of all the real buy days, how many the model caught. | ML testing task 1. |
 | **RSI (Relative Strength Index)** | A 0–100 score comparing recent gains with recent losses. High means it's been rising hard. | Input in both models. Dimensionless. |
-| **Seed** | A starting number for the random number generator, so "random" results repeat exactly. | 42 in all our notebooks. |
+| **Seed** | A starting number for the random number generator, so "random" results repeat exactly. | 42 for Models A and B. The later notebooks use five seeds (42, 1, 2, 3, 4) and report the median. |
 | **Sentiment (news tone)** | The mood of a text as a number. Here: the chance a headline is positive minus the chance it is negative (−1 to +1), averaged over the headlines of the last days. | `News_tone7` and `News_tone_chg` in step 9. |
 | **Sharpe ratio** | Average return ÷ how much the returns wobble (standard deviation), scaled to a year. Higher means steadier gains. | Reported from step 5: Model A2 1.42, buy-and-hold 1.04, trend rule 1.54. |
 | **SMA (Simple Moving Average)** | The average closing price over the last N days. | SMA_25 is the "equilibrium" for Spring_Stretch. |

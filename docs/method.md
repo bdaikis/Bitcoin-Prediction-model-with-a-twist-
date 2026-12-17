@@ -1,6 +1,6 @@
 # How the models work
 
-Models A and B are Random Forest classifiers. Each looks at today's indicators and predicts whether Bitcoin will make a big move up, a big move down, or neither over the next 5 days. Model A also gets three physics inputs; Model B doesn't. Comparing them shows whether the physics helps. *Last updated: 6 Dec 2026.*
+Models A and B are Random Forest classifiers. Each looks at today's indicators and predicts whether Bitcoin will make a big move up, a big move down, or neither over the next 5 days. Model A also gets three physics inputs; Model B doesn't. Comparing them shows whether the physics helps. *Last updated: 17 Dec 2026.*
 
 The code is in `notebooks/model_A_vs_B.ipynb`. The exact settings of the official run are in `results/run_notes.txt`. Terms are defined in [glossary.md](glossary.md).
 
@@ -175,7 +175,7 @@ Results are in [results.md](results.md); what went wrong is in [failures.md](fai
 
 ## 12. Step 2 for Model A2: dimensionless inputs
 
-`notebooks/step2_dimensionless_inputs.ipynb` (12 Dec, exploratory) keeps Model A's label and Random Forest, and the measuring from section 11. It tries three new inputs, one at a time:
+`notebooks/step2_dimensionless_inputs.ipynb` (12 Dec, exploratory) keeps Model A's label and Random Forest, and the measuring from section 11. It tries three changes to the inputs, one at a time:
 
 | Change | New input | Formula | Kept? |
 | --- | --- | --- | --- |
@@ -205,7 +205,7 @@ The keep rule is the same as step 2's. The final version is compared with a cont
 `notebooks/step4_more_history.ipynb` (13 Dec, exploratory) uses `data/btc_daily_2014.csv`: Yahoo BTC-USD from 17 Sep 2014, made by `notebooks/00b_get_data_2014.ipynb`, and identical to `data/btc_daily.csv` from 1 Sep 2019.
 
 - **Same test days as step 3,** with the same quarters. Only what each model learns from changes.
-- **Settled inputs:** RSI, MACD and ATR are calculated from the 2014 file, so they have settled by the time training starts (20 Oct 2019). Calculated from `btc_daily.csv`, they were still up to about 14–25% off in Oct–Dec 2019.
+- **Settled inputs:** RSI, MACD and ATR are calculated from the 2014 file, so they have settled by the time training starts (20 Oct 2019). Calculated from `btc_daily.csv`, RSI and the MACD columns were still up to 14% to 31% of their typical size off in Oct–Dec 2019 (ATR under 1%).
 - **Two changes tried,** with the usual keep rule: learning from Nov 2014 instead of Oct 2019 (dropped), and MACD ÷ price again (dropped).
 - **Report only:** the version that learns from 2014 is also walked forward from Jan 2016, to see how it did in the 2017 boom and the 2018 crash. No decision uses those years.
 
@@ -315,7 +315,7 @@ Its control drops every physics input.
 - **p-value:** the share of resamples in which that lucky lead is at least as big as the real one.
 - **Two versions:** money growth, and the Sharpe ratio.
 - **It counts every candidate tried.**
-- **Checked on simulated data** where the truth is known: with no truly better candidate it raised a false alarm (p below 0.05) in 2% of 120 simulated worlds; with one clearly better candidate it found it every time. It can only detect large edges: a small one looks the same as luck.
+- **Checked on simulated data** where the truth is known: the check behaved as it should (few false alarms, and a clearly better candidate was found). *To confirm:* the code and output of this simulation were not saved, so its numbers are left out until it is run again. It can only detect large edges: a small one looks the same as luck.
 
 **Checks in the notebooks:**
 
@@ -406,7 +406,7 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 
 - **The test:** the Tier rule of section 19 against B0 and B1 on the 16-coin panel, on the **unseen block** (10 Jun 2018 – 18 Oct 2020) and on the whole window (10 Jun 2018 – 12 Dec 2026). A candidate must pass on both.
 - **Also run:** the timing control (Bitcoin's trend signal slid to random times), a count of coins and years, the luck check over the nine long-only strategies tried on the panel, a 0.25% fee, the filter one day late, and other lengths for Bitcoin's average (20, 100, 200 days).
-- **Second calculation:** B1 and Z1 were worked out again with separately written code (plain loops). The numbers match.
+- **Second calculation:** B1 and Z1 were worked out again with separately written code (plain loops, `scripts/plain_loop_check_round4.py`). The numbers match.
 
 ## 23. Step 10: Model A2 on other coins
 
@@ -435,7 +435,7 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 - **Why not plain accuracy:** about 6 days in 10 are "neither", so always saying "neither" scores about 60% and has learned nothing.
 - **The verdict rule (fixed before running),** on the fair days: higher median balanced accuracy, ahead on at least 4 of 5 seeds, and a 95% range for the difference that lies above zero.
 - **The 95% range:** resample the days 5,000 times in blocks (average 20 days, because neighbouring days share most of their 5-day label), work out the score each time, and take the middle 95%. The seeds only show the forest's randomness; this shows how much the score depends on which days happened.
-- **Checks in the notebook:** the predictions are the same ones step 9 saved; the scoring function matches a 6-day example worked by hand. On made-up random predictions the same code gives about 33%, as it should.
+- **Checks in the notebook:** the predictions are the same ones step 9 saved; the scoring function matches a 6-day example worked by hand. A check on made-up random predictions was also run, but its output was not saved (*to confirm*).
 
 ## 25. Step 12: searching for a better model (Model A4)
 
@@ -479,7 +479,7 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 | | `Funding_7` | its 7-day average |
 | | `Funding_change` | the 7-day average − the 30-day average |
 
-- A day with fewer than 20 hourly bars takes the previous day's values (11 days).
+- A day with fewer than 20 hourly bars takes the previous day's values (11 days: the 10 with fewer than 20 bars, and the file's first day).
 
 **Two questions.** "Which first?" is the usual three-outcome label. "Swing or not?" merges big rise and big fall into one outcome, "swing"; guessing gives 50% balanced accuracy.
 
@@ -488,3 +488,16 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 **Scoring the finished model.** Once, on the kept-back days (30 Jul 2024 – 30 Nov 2026), with 95% ranges from block resampling as in section 24. For "swing or not?" the precision of "swing" calls is compared with the base rate inside each resample.
 
 **Checks in the notebook:** the hourly file's fingerprint; the new inputs don't change when all three data files are cut off at 30 Jun 2022; Model S1 retrained for one seed matches the saved predictions.
+
+## 27. Checking the numbers in the docs (17 Dec)
+
+From 17 Dec every number in a doc must come from code that was run ([decisions.md](decisions.md)). The numbers written before that were audited in two ways. The findings are in [results.md](results.md).
+
+- **A matching script** (`scripts/audit_doc_numbers.py`) reads every number in the docs and looks for it in the saved result files, the notebooks' saved outputs, the data notes and the code. A number counts as confirmed only when it sits in the same row of code output as at least two of its neighbours in the doc.
+- **Its control:** made-up numbers, a few steps of the last digit away from each real one, go through the same test. The share of made-up numbers that pass shows how much a pass is worth. For short numbers it is worth almost nothing.
+- **Independent readers:** AI sub-agents, each given one part of the docs and the saved outputs, traced each number to its source row and recomputed derived numbers with code.
+- **A re-check by code** (`scripts/audit_recheck.py`): every flag was recomputed from the saved files before a doc was changed. Where a number had no saved output, the script re-runs the notebook cells that build the inputs or the daily returns, and nothing else.
+- **A second calculation** (`scripts/plain_loop_check_round4.py`): step 9b's trend rule and Bitcoin-trend filter, written again with plain loops.
+- **Rounding rule:** round once, from the longest saved value, and write an exact half out in full.
+- **Parts of a doc that report on the audit itself** are fenced with two comment lines and are not checked.
+- **To run it again:** `python scripts/audit_doc_numbers.py` from the repo's top folder. `to_review.csv` lists the numbers it could not confirm.

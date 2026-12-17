@@ -1,6 +1,6 @@
 # Failures, bugs and lessons
 
-What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 14 Dec 2026.*
+What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 17 Dec 2026.*
 
 Finding problems is part of doing science; several of these make good Q&A answers. **Add an entry** whenever you hit a problem, even a small one: the date, what happened, the fix, and the lesson.
 
@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 17 Dec | An audit of the docs found rounding slips, sentences wider than their tables, and a few numbers with no code behind them | Documentation | Corrected; two checks marked *to confirm*; every number now has to come from code |
 | 16 Dec | Model S1 can't predict in real time: its funding-rate input is published monthly | Data | The demo logs its calls about a month late; stated plainly |
 | 16 Dec | The last day of the funding file (30 Nov 2026) holds 2 of its 3 payments | Data | No scored result is affected; the frozen value is kept |
 | 16 Dec | Without a noise control, three useless input families would have been kept | Method | Avoided: the noise control was in the keep rule from the start of step 13 |
@@ -61,7 +62,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 ### 16 Dec: without a noise control, three useless input families would have been kept
 
 - **What happened:** in step 13, hourly shape, buying pressure and funding each raised the "which first?" score by 0.1 to 0.4 points and were ahead on 4 or 5 of 5 seeds. Step 12's keep rule would have kept all three.
-- **What stopped it:** the new third rule. Four columns of random numbers, tried three times, moved the score by −0.5 to +2.6 points. One random draw beat every real family.
+- **What stopped it:** the new third rule. Four columns of random numbers, tried three times, moved the score by −0.5 to +2.6 points (for funding, three random columns: −2.0 to +1.5). One random draw beat every real family.
 - **Lesson:** "ahead on 5 of 5 seeds" is weak evidence, because all five seeds see the same days. Compare a new input with random columns before believing it.
 
 ### 16 Dec: a data check found 43 hourly bars that don't start on the hour
@@ -150,8 +151,8 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 ### 13 Dec: inputs still settling in the first training months
 
-- **What happened:** step 4 recalculated the inputs from the new 2014 file. On the test days they agreed with the old ones to about 1 part in 10¹¹, and the labels were identical. Yet step 3's version gave different results: −22% to +14% per seed.
-- **Why:** RSI, MACD and ATR are running averages, so each day's value depends on all earlier days. `data/btc_daily.csv` starts on 1 Sep 2019. In Oct–Dec 2019 these inputs had not settled yet: they were up to about 14–25% off the values calculated from 2014. Dr. Raif's code drops only the first 50 days (the 50-day average's warm-up), which isn't long enough for them. Those ~70 rows were in every training set of steps 1–3, and in Models A and B.
+- **What happened:** step 4 recalculated the inputs from the new 2014 file. On the test days they agreed with the old ones to better than 1 part in 10¹², and the labels were identical. Yet step 3's version gave different results: −22% to +14% per seed.
+- **Why:** RSI, MACD and ATR are running averages, so each day's value depends on all earlier days. `data/btc_daily.csv` starts on 1 Sep 2019. In Oct–Dec 2019 these inputs had not settled yet: RSI and the MACD columns were up to 14% to 31% of their typical size off the values calculated from 2014 (ATR under 1%). Dr. Raif's code drops only the first 49 days (the 50-day average's warm-up), which isn't long enough for them. Those early rows (73 of them up to 31 Dec 2019) were in every training set of steps 1–3, and in Models A and B.
 - **What it changed:**
   - Re-measured with settled inputs, the keep decisions of steps 2 and 3 still hold (each ahead on 4 of 5 seeds).
   - **The finding that Model A's physics inputs beat Model B on every seed is withdrawn.** With settled inputs, Model A made $3.42 against Model B's $3.67, ahead on only 2 of 5 seeds.
@@ -210,7 +211,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 ### 30 Nov: dollar-unit inputs drift between training and test
 
-- **What happened:** Velocity, Acceleration and MACD are in dollars. In a trial run on 30 Nov, their typical size in the test period was about 2.5 times the training period's, and 15–18% of test days fell outside the training data's middle 95% (5% would be normal). RSI (3%) and Spring_Stretch (1%) are unit-free and don't drift.
+- **What happened:** Velocity, Acceleration and MACD are in dollars. In a trial run on 30 Nov, their typical size in the test period was about 2.5 times the training period's (that run's output was not saved, so this number can't be re-checked), and 15–18% of test days fell outside the training data's middle 95% (5% would be normal). RSI (3%) and Spring_Stretch (1%) are unit-free and don't drift.
 - **Status:** a limitation to state on the slides. Model A can't change before 8 Dec.
 - **Suggested fix after the pitch:** percentage versions (velocity as % change, MACD divided by price). See [decisions.md](decisions.md).
 
@@ -265,6 +266,19 @@ Finding problems is part of doing science; several of these make good Q&A answer
 - **Fix:** every notebook reads the data with `pd.read_csv("data/btc_daily.csv", index_col="Date", parse_dates=True, float_precision="round_trip")`.
 
 ## Documentation and process
+
+### 17 Dec: an audit found rounding slips, loose sentences and numbers with no code behind them
+
+- **What happened:** every number in the docs was checked against the saved outputs, by a matching script and by eleven independent AI readers. The table of what was found is in [results.md](results.md) ("Audit of the numbers in these docs"). No balanced-accuracy, precision or dollar figure in a results table was wrong. The slips were around them.
+- **Why it happened:**
+  - **Double rounding.** A number was copied from a notebook's printed table, already rounded, and then rounded again.
+  - **Exact halves.** Python's print formats send some exact halves to the even digit, so a reader with a calculator gets a different answer.
+  - **Sentences written from memory of a table,** not with the table open: "biggest gain", "in every case", "exactly the same".
+  - **Numbers typed in without saved code.** A few were worked out during a session and written down. Most were right when recomputed. One sentence, about how far off the early inputs were, was not.
+  - **Labels dropped on the way.** A count of scored days was written next to the period's last calendar day; an average was shown under a "median" heading.
+- **What we did:** corrected the docs and the same sentences in the notebooks' explanatory text (no code cell or saved output changed). Saved the code for the recomputed numbers in `scripts/`. Marked two checks *to confirm* because their code was never saved.
+- **A second lesson, about the audit itself:** the first version of the checking script "confirmed" almost every number. A control with made-up numbers showed it would have confirmed most of those too. A checker needs its own control, like any other test here.
+- **Lesson:** round once, from the longest value. Write a sentence about a table with the table open. Save the code behind every number, even a small one. Test a checker on numbers you know are wrong.
 
 ### 30 Nov: comments in Dr. Raif's notebook didn't match the code
 

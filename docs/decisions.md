@@ -152,7 +152,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 
 - **No candidate passed.** The 50-day trend rule stayed the best method on Bitcoin and on the 16-coin panel. The luck check supports none of the five (p from 0.67 to 0.99 against the trend rule).
 - **Shorting made things worse,** badly so on the 16 coins.
-- **Temperature sizing** raised the Sharpe ratio and cut the worst fall in all five comparisons, but made less money without leverage.
+- **Temperature sizing** raised the Sharpe ratio and cut the worst fall in all five comparisons, but made less money without leverage in four of the five (all but Panel A).
 - **CME basis:** it couldn't be measured day by day from Yahoo's data, so the CME cost model uses a constant 5% a year (0% and 10% as sensitivity).
 - **CPI release days:** they couldn't be collected, so the "event tomorrow" input uses Fed decision days only.
 
@@ -175,7 +175,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 **Round 2 done (14 Dec)** in `notebooks/step8b_round2_temperature_on_trend.ipynb` (numbers in [results.md](results.md)).
 
 - **P5 passes on the panel as a Tier 2 (risk-adjusted) win:** a higher Sharpe ratio and a smaller worst fall than both baselines on both panels. It makes less money than the trend rule.
-- **A control shows what is real.** The smaller worst fall is mechanical: the trend rule at a constant smaller size does even better on that measure. The Sharpe lead (about 0.05 on the panels) does come from the timing of the sizing, and it holds for other Temperature windows (12 of 12 cases).
+- **A control shows what is real.** The smaller worst fall is mechanical: the trend rule at a constant smaller size does even better on that measure. The Sharpe lead (about 0.05 on the panels) does come from the timing of the sizing, and it holds for other Temperature windows (9 of 9 cases).
 - **It is not proven.** The Sharpe-ratio luck check over the seven candidates gives p = 0.57 to 0.81 on the panels.
 - **P6 (up to 2×) does not pass.** It made more money on Bitcoin, but was worse on the 16 coins, with deeper worst falls everywhere.
 - **Status: P5 is "slightly better on paper, risk-adjusted, not proven".** It goes into the paper-trading log.
@@ -200,7 +200,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 
 **Round 4: Bitcoin's own trend as the filter (frozen 14 Dec, 04:05 Kuala Lumpur time, before anything was run on days before 19 Oct 2020).**
 
-- **Where it came from.** A first check split Round 3's result at 29 Jul 2024, the last day used to design Model A2. The Model A2 filter's lead was all in the design years. After them it lost to the plain 50-day rule ($0.88 against $1.27). As a one-line control, the same test was run with **Bitcoin's own 50-day trend** as the filter. The control held on both sides of the split ($3.89 against $2.52 before, $1.38 against $1.27 after).
+- **Where it came from.** A first check split Round 3's result at 29 Jul 2024, the last day used to design Model A2. The Model A2 filter's lead was all in the design years. After them it lost to the plain 50-day rule ($0.88 against $1.27). As a one-line control, the same test was run with **Bitcoin's own 50-day trend** as the filter. The control held on both sides of the split ($3.89 against $2.52 before, $1.38 against $1.27 after; re-run and saved on 17 Dec by `scripts/plain_loop_check_round4.py`).
 - **So this round is "added after seeing results".** The candidates below have been seen on 19 Oct 2020 – 12 Dec 2026. Nothing has been looked at before 19 Oct 2020.
 - **Candidates,** for each of the 16 coins (all long-only):
   - **Z1:** the coin's 50-day trend rule (B1), in cash whenever Bitcoin's close is not above Bitcoin's own 50-day average.
@@ -226,7 +226,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 
 **Round 4 done (14 Dec)** in `notebooks/step9b_checks_and_bitcoin_trend_filter.ipynb` (numbers in [results.md](results.md)).
 
-- **Z1 and Z2 pass the frozen rule:** Tier 1 on the unseen block ($2.54 against $1.87 for the 50-day rule) and on the whole window ($13.73 against $6.08).
+- **Z1 and Z2 pass the frozen rule:** Tier 1 on the unseen block (Z1: $2.54 against $1.87 for the 50-day rule) and on the whole window (Z1: $13.73 against $6.08). Z2 made $2.48 and $9.97.
 - **Checks that support it:** more money than the coin's own rule on 14 of 16 coins in the unseen block; it beat 98.8% of its slid copies there; it holds with a 0.25% fee and with the filter one day late.
 - **Checks that weaken it:** with Bitcoin's 20-day or 200-day average as the filter it did worse than the plain rule. The luck check against the 50-day rule gives p = 0.28 to 0.43.
 - **Status: Z1 and Z2 are "better on paper, not proven".** This is the strongest lead so far. It applies to other coins only (on Bitcoin, Z1 is just the 50-day rule). Both go into the paper-trading log from 14 Dec 2026.
@@ -369,7 +369,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
   | Heat and squeeze (4), for "swing or not" only | as in step 12 | Made for exactly this question. It was dropped in step 12 for "which first" and is not retried there | 2015 |
 
 - **The starting model** for both questions is Model A4's 10 inputs with the same forest.
-- **Each family is tested on its own** against the starting model, on the same development days (walk-forward test days up to 29 Jul 2024; from Oct 2018 for the hourly families and heat, from Feb 2021 for funding).
+- **Each family is tested on its own** against the starting model, on the same development days (walk-forward test days up to 29 Jul 2024; from Oct 2018 for the hourly families and heat, from 31 Jan 2021 for funding).
 - **The keep rule, stricter than before.** A family is kept only if all three hold on the development days:
   1. the median balanced accuracy over 5 seeds is higher than the starting model's;
   2. it is ahead on at least 4 of 5 seeds;
@@ -389,7 +389,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **"Which first?": no new model.** No new-information family passed the keep rule; a noise control did better than all three. Model A4 stands, at guessing level on recent days.
 - **"Swing or not?": Model S1 did not meet its target, narrowly.** On the kept-back days it scored 54.2% balanced accuracy (95% range 49.5% to 59.2%; guessing 50%), and its "swing" calls were right 40.4% of the time against a base rate of 35.8% (gap −0.5 to +11.9 points).
 - **A one-line rule does almost as well** (53.3%): "swing if this week was hotter than this fortnight".
-- **The noise control earned its place.** Without it, three families would have been added to the "which first?" model on gains of 0.1 to 0.4 points.
+- **The noise control earned its place.** Without it, three families would have been added to the "which first?" model on gains of 0.1 to 0.3 points.
 - **Status:** Model S1 is "leans above guessing, not proven". Model A2 stays in the demo. The kept-back days have now been used twice.
 
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
@@ -417,6 +417,8 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **This covers small things too:** counts, percentages, differences between two numbers, numbers of days between dates, and rounding.
 - **Why:** an AI assistant can state a wrong number with full confidence (this is called hallucinating). A number printed by code can be checked and reproduced by anyone in the group.
 - **If a number cannot be produced by code,** write *to confirm* instead of a number.
+- **The numbers already in the docs were audited the same day,** at the user's request. What was checked, corrected and left unchecked is in [results.md](results.md) ("Audit of the numbers in these docs").
+- **Rounding:** round once, from the longest saved value. Write an exact half out in full (88.5%) instead of rounding it.
 
 ## What the notebook does (facts checked from the file)
 
@@ -455,11 +457,13 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 ### Limitations to state
 
 - Velocity is in dollars, so a $500 move in 2019 and in 2025 mean very different things.
-  - *Evidence (trial run on BTC, 30 Nov, not an official result):* in the test period the typical size of Velocity, Acceleration and MACD is about 2.5× the training period's, and 15–18% of test days fall outside the training data's middle 95% (5% would be normal). Spring_Stretch (1%) and RSI (3%) are unitless and don't drift. A random forest can't extrapolate beyond the values it trained on, so this probably hurts both models. MACD is also in dollars, so Model B is affected too, but less.
+  - *Evidence (trial run on BTC, 30 Nov, not an official result):* in the test period the typical size of Velocity, Acceleration and MACD is about 2.5× the training period's (the trial run's output was not saved, so this one number can't be re-checked), and 15–18% of test days fall outside the training data's middle 95% (5% would be normal). Spring_Stretch (1%) and RSI (3%) are unitless and don't drift. A random forest can't extrapolate beyond the values it trained on, so this probably hurts both models. MACD is also in dollars, so Model B is affected too, but less.
   - *Suggestion (after the pitch):* percentage-based versions (velocity as % change, MACD divided by price). Not for Model A or B before 8 Dec.
-- The 5-day label horizon overlaps the train/test boundary slightly (small effect at ~2,000 rows).
+- The 5-day label horizon overlaps the train/test boundary slightly (small effect at about 2,500 rows).
 
 ## Open (suggested, not yet adopted)
+
+- **Re-run two checks whose outputs were not saved (suggestion, 17 Dec).** The luck-check simulation (method.md, section 19) and step 11's check on made-up random predictions (section 24) are marked *to confirm* since the audit. Running them again from saved code would put their numbers back. The 6 Dec horizon run could be redone the same way, if its numbers are ever to be quoted.
 
 - **After step 12: where a better model could come from (suggestions, 16 Dec).** *The first two are being tried in step 13 (see Decided); "let the model forget" is still open.* Re-mixing daily prices and volume has now been tried about 40 ways without beating guessing on recent days. Three directions that bring something new:
   - **New information, not new arithmetic.** Inputs that are not made from daily price and volume: what futures traders are paying to hold positions (the funding rate, already in `data/funding_daily.csv` from 2020), or prices by the hour instead of by the day.
@@ -479,6 +483,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
   - *Why it's a lead, not a result:* about 75 settings have now been tried on the same test period. The Random Forest's seed alone moves Model A's practice score between 90% and 95% (seed 42 gives 97%), so differences under about 5 points are noise.
   - *How to test it:* pick k on the practice exams before looking at any new data. k = 0.5 scored best but labels 73% of days as swings; k = 2.0 (29% of days) is closer to Model A's 32%. Freeze that version, then test it once next to Model A on data nobody has seen (the Sep–Nov 2026 holdout above) and with walk-forward testing.
   - *Also tried in the same run:* ATR lengths of 1–4 days did worse (practice averages 79–86%, against 89–93% for 7–28 days), so ATR(14) stays.
+  - *Audit note (17 Dec):* the 6 Dec run's outputs were not saved in the repo. Its numbers in the three bullets above can't be re-checked, except the 5-day ones (89%, 81–97%, 89–93%, 97%, 65%, 32%), which match `results/experiments/`.
 - **Backtest additions (after the pitch):** 0.1% fee per position change; short as well as cash; max drawdown, number of trades, win rate. (Before 8 Dec the scope is the two tasks under Decided.)
 - **Hypothesis test additions (after the pitch):** test whether the A vs B gap beats random shuffling; keep a bootstrap only as a profit range. (The shuffled-signal random-trader test itself is now Decided. Dr. Raif's cell 6 is not used: it reshuffles the strategy's own returns and t-tests against a 10% target, which doesn't test luck and becomes "significant" as simulations grow.)
 - **"Hold" as keep-your-position (after the pitch):** today 0 means out of the market (Dr. Raif's rule). A trader might read hold as "keep what you have"; that changes the backtest and is worth comparing later.
@@ -531,7 +536,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Lessons from how professionals trade Bitcoin (suggestions, 13 Dec; from [research_who_profits.md](research_who_profits.md)).** The review finds that steady profits mostly come from structure (market making, basis and funding trades, licensed ETF dealing), not from predicting price. On daily data, trend following has the best evidence, mainly because it sits out crashes. Suggested for Model A2:
   - **Make the trend rule an official benchmark,** fixed before any final test. Check whether 20-, 100- and 200-day versions agree with the 50-day one; if only 50 works, it may be luck. *Checked 13 Dec (step 7): 20 days $2.90, 50 days $9.56, 100 days $7.80, 200 days $5.69 (buy-and-hold $5.69). The trend effect holds for 50–100 days, not for all lengths.*
   - **Report risk, not just final dollars:** maximum drawdown, Sharpe ratio, time in the market and the year-by-year table.
-  - **Find each strategy's break-even fee** (the cost per trade at which its edge disappears), and count trades per year. *Checked 13 Dec (step 7): Model A2 falls to about buy-and-hold at 0.25% per trade; the trend rule stays ahead even at 1%.*
+  - **Find each strategy's break-even fee** (the cost per trade at which its edge disappears), and count trades per year. *Checked 13 Dec (step 7): Model A2 falls to about buy-and-hold at 0.25% per trade; the trend rule stays ahead of buy-and-hold up to a 0.5% fee ($7.30 against $5.66) and falls behind at 1% ($5.21 against $5.63). Corrected 17 Dec: this used to say "stays ahead even at 1%".*
   - **Count every version tried,** and be wary of gains smaller than the seed-to-seed spread. Use the test period once.
   - **No leverage, and a cap on position size,** if anything is ever traded for real.
 - **After the final check: what next? (suggestions, 13 Dec; group to decide)**
