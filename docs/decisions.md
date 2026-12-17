@@ -411,6 +411,13 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **No paper position:** like Model S1, the rule says nothing about direction.
 - **This does not change the main model.** Model A2 stays the demo's main model. R1 is not a candidate for "best model" on the strength of the demo; the demo is not used to choose models.
 
+### Every number comes from code that was run (decided 17 Dec)
+
+- **The rule:** the AI assistant never works out a number itself. Every number in a reply or a document must come from code that was actually run, or from a model's saved output, and be copied from that output.
+- **This covers small things too:** counts, percentages, differences between two numbers, numbers of days between dates, and rounding.
+- **Why:** an AI assistant can state a wrong number with full confidence (this is called hallucinating). A number printed by code can be checked and reproduced by anyone in the group.
+- **If a number cannot be produced by code,** write *to confirm* instead of a number.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.

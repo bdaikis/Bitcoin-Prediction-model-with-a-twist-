@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 17 Dec | New working rule: every number must come from code that was run or from a model's saved output; the AI assistant never works one out itself. | [decisions.md](decisions.md), `CLAUDE.md` |
 | 17 Dec | The one-line rule (named R1: "swing" when this week was hotter than this fortnight) added to the paper-trading demo, so there is a "swing or not?" call every day while Model S1 runs a month late. First call logged, for the close of 15 Dec: "no swing" (ratio 0.47). It is a yardstick, not a model. | `notebooks/paper_trading.ipynb`, `paper_trading/`, [decisions.md](decisions.md) |
 | 16 Dec | Model S1 added to the paper-trading demo. Its calls start with 1 Dec 2026 and arrive about a month late, because the funding rate it needs is published monthly; none could be logged yet. Model A2's prediction for the close of 15 Dec logged: "neither" (all 5 forests). | `notebooks/paper_trading.ipynb`, `paper_trading/` |
 | 16 Dec | Step 13 (plan frozen first). "Which first?": hourly shape, buying pressure and funding were all stopped by the noise control, so no new model. "Swing or not?": Model S1 (20 inputs) scored 54.2% balanced accuracy on the kept-back days against 50% for guessing; its 95% range starts at 49.5%, so it narrowly missed its target. A one-line rule scored 53.3%. | `notebooks/step13_new_information_and_swing.ipynb`, [results.md](results.md) |
