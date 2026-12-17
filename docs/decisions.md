@@ -401,6 +401,16 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **No paper position:** Model S1 says nothing about direction.
 - **New days for Model S1 are a clean test,** unlike the kept-back days, which have been used twice. How many days are needed before judging it is still to be decided.
 
+### The one-line rule (R1) joins the paper-trading demo (decided 17 Dec)
+
+- **Why:** Model S1's "swing or not?" calls arrive about a month late. The demo needs an answer to the same question every day.
+- **The rule, named R1:** say "swing" when the 5-day temperature divided by the 14-day temperature (the input `Heat_5_14`) is above 1; otherwise "no swing". A swing is a close beyond the close ± 1.5 × ATR(14) within 5 days, the same label as always.
+- **It is the rule from step 13, unchanged.** There it scored 53.3% balanced accuracy on the kept-back days (95% range 48.3% to 58.1%; guessing 50%), next to Model S1's 54.2%. It has not been shown to beat guessing.
+- **It is a rule, not a model.** Nothing is trained and nothing can be tuned. It is a yardstick: if Model S1 cannot beat one line of arithmetic on new days, its 20 inputs add nothing.
+- **What is logged:** one row per day from the close of 15 Dec 2026 in `paper_trading/rule_R1_predictions_log.csv`, with a scorecard rebuilt on every run. The first row was written late, on 17 Dec.
+- **No paper position:** like Model S1, the rule says nothing about direction.
+- **This does not change the main model.** Model A2 stays the demo's main model. R1 is not a candidate for "best model" on the strength of the demo; the demo is not used to choose models.
+
 ## What the notebook does (facts checked from the file)
 
 - Ticker is asked for at run time (`ticker = input(...)`); the saved run used `ETH-USD`. Replace with `ticker = "BTC-USD"` so runs are identical.

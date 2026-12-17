@@ -49,6 +49,7 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Max drawdown** | The worst fall from a previous peak, in %. Buy-and-hold Bitcoin fell 77% at worst in 2020–2024. | Reported from step 5. Funds are judged on it. |
 | **Monte Carlo** | Answering a question by running many random simulations. | The random-trader test is a Monte Carlo. |
 | **Noise control** | The same test with the new inputs replaced by random numbers. If random numbers do as much as the real inputs, the test can't tell them apart. | The news diagnosis: slow random columns cost Model A2 as much money as the real news inputs. |
+| **One-line rule (R1)** | A "swing or not?" call from one line of arithmetic: say "swing" when this week's temperature is above this fortnight's. Nothing is trained. | The yardstick for Model S1: 53.3% against Model S1's 54.2% on the kept-back days (step 13). Logged daily in the demo since 17 Dec. |
 | **Out-of-sample** | Data the model never saw during training. | The test period. |
 | **Overfitting** | When a model (or a series of choices) fits the quirks of the data it was tuned on, so it looks better there than it will on new data. | Model A2's gains on 2020–2024 vanished in the final check (13 Dec). |
 | **pandas-ta** | A Python library of technical-analysis indicators. | Calculates RSI, MACD, SMA and ATR; needs numpy below 2.3. |

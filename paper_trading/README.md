@@ -1,6 +1,6 @@
 # Paper trading: a live demo of the model
 
-A dated record of what **Model A2 predicts for Bitcoin each day**, of **Model S1's "swing or not?" calls**, and of what Model A2 and five simple trend rules would hold. No real money is involved.
+A dated record of what **Model A2 predicts for Bitcoin each day**, of **two answers to "swing or not?"** (a one-line rule every day, and Model S1 about a month late), and of what Model A2 and five simple trend rules would hold. No real money is involved.
 
 **Its role: a demo.** It shows people how the model works in real time. It is not used to test or choose models ([docs/decisions.md](../docs/decisions.md), 16 Dec 2026).
 
@@ -10,6 +10,8 @@ A dated record of what **Model A2 predicts for Bitcoin each day**, of **Model S1
 | --- | --- |
 | `model_predictions_log.csv` | One row per day since 14 Dec 2026: Model A2's prediction (big rise, neither, big fall), the five forests' votes, the close, and the two price levels that decide the outcome. Rows are only ever added. |
 | `model_scorecard.csv` | Rebuilt on every run: each logged prediction with its outcome and whether it was right, once known |
+| `rule_R1_predictions_log.csv` | One row per day from 15 Dec 2026: the one-line rule's call (swing or no swing within 5 days), the number it is read from, and the two price levels that decide it. Rows are only ever added. |
+| `rule_R1_scorecard.csv` | Rebuilt on every run: each call of the rule with its outcome |
 | `model_S1_predictions_log.csv` | One row per day from 1 Dec 2026: Model S1's call (swing or no swing within 5 days), the five forests' votes, and the two price levels that decide it. It appears with the first batch of calls, early in January 2027. |
 | `model_S1_scorecard.csv` | Rebuilt on every run: each Model S1 call with its outcome |
 | `positions_log.csv` | One row per decision: the day it was decided, the day it is held, the coin, the strategy, the position (0 to 1), and when the row was written. Rows are only ever added. |
@@ -29,6 +31,8 @@ A dated record of what **Model A2 predicts for Bitcoin each day**, of **Model S1
 
 The answer logged is the one most of the model's five forests give; a tie counts as "neither". The scorecard marks it right or wrong as soon as the outcome is decided.
 
+**The one-line rule (R1) gives a "swing or not?" call every day.** It says "swing" when this week has been hotter than this fortnight: the 5-day temperature divided by the 14-day temperature is above 1. "Swing" means a close beyond either of the two levels above within 5 days. The rule needs only daily prices, so it is never late. It is a rule, not a model: nothing is trained. It has not been shown to beat guessing either. On the kept-back days it scored 53.3% balanced accuracy, where guessing gives 50% and the 95% range was 48.3% to 58.1% ([docs/results.md](../docs/results.md), step 13). It is here as a yardstick for Model S1, which scored 54.2% on the same days.
+
 **Model S1's calls arrive late.** Model S1 needs the futures funding rate, which Binance publishes as one public file per month, after the month ends. So its calls for a month are added early in the next month, all at once. That is still a fair record: its recipe was frozen in this repo on 16 Dec 2026 and its forests are retrained on fixed days, so nothing is chosen after a day's outcome is known. Model S1 predicts no direction, so it has no paper position.
 
 **Strategies in `positions_log.csv`, on Bitcoin:**
@@ -44,6 +48,6 @@ Their rules are in the notebook and never change.
 - Z1 and Z2, two rules for other coins that use Bitcoin's trend as a filter: logged for 14 Dec 2026 only.
 - Their 192 rows stay in `positions_log.csv`. No more are added, and none were measured as results.
 
-**Reading the logs:** `logged_utc` shows when a row was written. If it is later than the day the row is about, the row was added late and proves less. The model's first prediction (close of 14 Dec) was written on 16 Dec.
+**Reading the logs:** `logged_utc` shows when a row was written. If it is later than the day the row is about, the row was added late and proves less. The model's first prediction (close of 14 Dec) was written on 16 Dec. The one-line rule's first call (close of 15 Dec) was written on 17 Dec.
 
 **When to judge:** this is a demo, so it is not for judging. A few hundred predictions would be needed before the scorecard meant anything.
