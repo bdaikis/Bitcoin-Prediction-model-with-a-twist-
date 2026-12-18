@@ -876,6 +876,29 @@ From `notebooks/step16_noise_range_for_model_S1.ipynb`, run on 18 Dec. Bitcoin o
 
 **How to describe it:** on these days, adding the AI news tone to Model S1 did what adding random numbers does. Adding all nine news and event inputs lowered it by about as much as the unluckier sets of random numbers do.
 
+## Graphs for presenting: each model against its baseline (18 Dec; drawn from saved results)
+
+Five graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentation_graphs.py`. They show numbers that are already on this page; nothing was retrained. "Baseline" means the same model without the physics inputs (Model B for Model A, the control for the later models). In graph 4 the baseline is Model S1 itself. Every number drawn is listed in `numbers_behind_the_graphs.csv`, and the counts below are in `summary.txt`.
+
+| Graph | What it shows |
+| --- | --- |
+| `1_accuracy_vs_baseline.png` | Balanced accuracy of Models A, A2, A4 and S1, each beside its baseline, with 95% ranges and the guessing line |
+| `2_what_physics_adds.png` | Model minus baseline, in points, with the 95% range. The range clears zero in 3 of 4 models |
+| `3_precision_vs_base_rate.png` | How often each kind of call was right, beside its baseline and the base rate. 5 of 7 kinds of call are above the base rate; the largest margin is 4.6 points |
+| `4_news_version_vs_baseline.png` | Model S1 against its two news versions and the 30 copies given random columns (steps 14 and 16) |
+| `5_model_S1_year_by_year.png` | Model S1 and its baseline in each year. Model S1 was above 50% in 5 of 6 years, and ahead of its baseline in 3 of 6 |
+
+**One new number (cross-check, not official):** the balanced accuracy of Models A and B was not on this page before. It is worked out from the two frozen prediction files, on their 751 test days, with the same 95% range method as the later steps. The files themselves were not changed.
+
+| | Model A (with physics) | Model B (no physics) | Model A minus Model B |
+| --- | --- | --- | --- |
+| Balanced accuracy (guessing = 33.3%) | 34.27% | 31.63% | +2.64 points |
+| 95% range | 29.8% to 39.1% | 26.7% to 36.5% | −0.9 to +6.8 |
+
+**How to read it:** Model A scores above Model B, but the range of the difference includes zero, and both models' ranges include guessing. So on the 8 Dec models alone, the physics inputs cannot be told apart from luck.
+
+**Say this when showing the graphs:** the newest days in graphs 1 to 3 are shared by Models A2, A4 and S1 and have been used twice, so the three results are not independent.
+
 ## Two method checks, re-run with saved code (18 Dec; checks, not results)
 
 Both were first run on 14 Dec, but their code and output were not saved, so the 17 Dec audit marked them *to confirm*. They were written again as scripts. The settings were committed before the full runs (commit `da4bdad`), and only a small trial on other random seeds was looked at first. Outputs: `results/method_checks/`.
@@ -923,7 +946,7 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,734 | 710 | 191 | 833 | 0 |
+| `docs/results.md` | 1,752 | 717 | 193 | 842 | 0 |
 | `docs/decisions.md` | 475 | 88 | 59 | 326 | 2 |
 | `docs/method.md` | 221 | 21 | 28 | 171 | 1 |
 | `docs/progress.md` | 94 | 21 | 23 | 50 | 0 |
@@ -935,11 +958,11 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | `README.md` | 36 | 5 | 5 | 26 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,378 | 1,036 | 454 | 1,882 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 8,976 | 902 | 6,207 | 0 | 1,867 |
-| *Control: made-up numbers, 1 or 2 digits* | 11,292 | 0 | 0 | 11,257 | 35 |
+| **All docs** | 3,396 | 1,043 | 456 | 1,891 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 9,030 | 902 | 6,261 | 0 | 1,867 |
+| *Control: made-up numbers, 1 or 2 digits* | 11,346 | 0 | 0 | 11,311 | 35 |
 
-Code-made numbers read: 113,273, in 15,352 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 113,954, in 15,559 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.

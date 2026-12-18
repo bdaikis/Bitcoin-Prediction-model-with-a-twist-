@@ -80,6 +80,7 @@ HOMES = {
     "Step 11": ["results/step11_prediction_quality/", "notebooks/step11_physics_and_prediction_quality.ipynb"],
     "Step 12": ["results/step12_better_model/", "notebooks/step12_better_model_A4.ipynb"],
     "Two method checks": ["results/method_checks/", "results/step8b_round2/"],
+    "Graphs for presenting": ["results/presentation_graphs/"],
     "Step 14": ["results/step14_news_on_swing/", "notebooks/step14_news_on_the_swing_question.ipynb"],
     "Step 15": ["results/step15_inputs_offered/", "notebooks/step15_inputs_offered_per_question.ipynb"],
     "Step 16": ["results/step16_noise_range/", "notebooks/step16_noise_range_for_model_S1.ipynb"],

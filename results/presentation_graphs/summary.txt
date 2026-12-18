@@ -1,0 +1,7 @@
+Models A and B on their 751 test days: balanced accuracy 34.27% and 31.63% (guessing = 33.3%)
+their 95% ranges: 29.8% to 39.1% and 26.7% to 36.5%
+Model A minus Model B: +2.64 points, 95% range -0.9 to +6.8
+physics gaps whose 95% range clears zero: 3 of 4
+kinds of call with precision above the base rate: 5 of 7; the largest margin is 4.6 points
+random-column copies scoring below the nine-input news version: 5 of 30
+years Model S1 was above 50%: 5 of 6; years it was ahead of its baseline: 3 of 6
