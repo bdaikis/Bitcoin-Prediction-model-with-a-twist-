@@ -486,6 +486,26 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Step 15's hint is withdrawn for the news inputs as a whole.** It rested on three sets of random columns.
 - **No model changes.** The kept-back days were not opened. The second logged check (do the inputs' links to swings flip between periods?) is still open.
 
+### Step 17: Models A2 and A4's inputs, trained exactly like Model A (decided 18 Dec; plan frozen before running)
+
+- **Decision (18 Dec, the user):** train Models A2 and A4 on the same data and with the same method as Model A, and test them on the same days. Until now, Models A2 and A4 were trained and scored differently from Model A, so the three could not be compared fairly.
+- **Kept the same as Model A, for every model:** the data file (`data/btc_daily.csv`); the label (the close 5 days later beyond ± 1.5 × ATR(14)); the days (Model A's 1,752 training days and 751 test days, 6 Aug 2024 – 26 Aug 2026); one training run, no retraining; the forest (100 trees, depth 5, balanced class weights).
+- **The only thing that changes is the inputs:**
+
+  | Version | Inputs |
+  | --- | --- |
+  | Model A | RSI, 3 MACD columns, Velocity, Acceleration, Spring_Stretch (as frozen) |
+  | Model B | RSI, 3 MACD columns (as frozen). Also the no-physics version of Model A2's inputs |
+  | Model A2's inputs | RSI, 3 MACD columns, Velocity_log, Acceleration_log, Spring_Stretch, Temperature |
+  | Model A4's inputs | Model A2's inputs plus Rel_volume and Volume_trend |
+  | Model A4's inputs, no physics | RSI, 3 MACD columns, Rel_volume, Volume_trend |
+
+- **All inputs are worked out from `data/btc_daily.csv`** with the same formulas as before. Volume_trend needs 60 days of history, so the few earliest training days without it are left out of the two versions that use it; their test days are unchanged.
+- **Seeds:** 42 (Model A's) and 1, 2, 3, 4, for every version. Seed 42 must reproduce the frozen Model A and Model B predictions on all 751 test days.
+- **What is reported:** balanced accuracy (guessing = 33.3%), with 95% ranges from the usual block resampling (5,000 resamples, mean block 20 days, seed 42); the precision of rise and fall calls against their base rates; and these differences: Model A2's inputs minus Model A, Model A4's inputs minus Model A, Model A2's inputs minus Model B, Model A4's inputs minus its no-physics version.
+- **The rule, fixed now.** A difference is **ahead** if its 95% range (average of 5 seeds) is wholly above zero, **behind** if wholly below, and **cannot be told apart** otherwise. The number of seeds on which the version is ahead is reported too.
+- **Honest limits, known in advance.** The 751 test days are inside the kept-back days, which have already been looked at (steps 11 to 13). This is a fair-comparison check, not a way to choose a model: no model changes, whatever it shows. Model A's training ends right where its test days start, with no gap, so the labels of the last 5 training days look into the first test days; this is kept, because it is Model A's method, and it is the same for every version.
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
