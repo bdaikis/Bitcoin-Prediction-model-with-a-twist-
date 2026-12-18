@@ -429,6 +429,27 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The noise control mattered again:** one set of random columns scored well above Model S1 and above every real family.
 - **Status of the news idea:** tried on both questions, with a control each time, and it helped on neither. It is not retried without new information, such as timed news or full articles.
 
+### Step 15: how many inputs should a tree be offered at each question? (decided 18 Dec; plan frozen before running)
+
+- **Decision (18 Dec, the user's question):** "can't each tree take in every input?" Test it now.
+- **Background.** At each yes/no question, a tree is offered only some of the inputs, picked at random: 4 of Model S1's 20. Adding nine news columns makes the useful inputs turn up less often. Offering more inputs would undo that, but it also makes the trees more alike, which weakens the vote.
+- **What is run,** on the development days only (31 Jan 2021 – 29 Jul 2024), for "swing or not?", 5 seeds each:
+
+  | Offered at each question | Model S1 (20 inputs) | Model S1 + nine event inputs (29) | Model S1 + nine random columns (29), three draws |
+  | --- | --- | --- | --- |
+  | Standard: the square root | 4 | 5 | 5 |
+  | Half | 10 | 14 | 14 |
+  | All | 20 | 29 | 29 |
+
+- **Nothing else changes:** the same 500 trees, depth, seeds, retraining and days as Model S1.
+- **Three questions, with their rules fixed now.**
+  1. **Does offering more inputs make Model S1 itself better?** A setting counts as better than the standard only if its median balanced accuracy is higher and it is ahead on at least 4 of 5 seeds.
+  2. **With more inputs offered, does the news copy beat Model S1?** At the same setting, it must have a higher median, be ahead on at least 4 of 5 seeds, and be above all three random-column copies at that setting.
+  3. **Is the news copy's gap to Model S1 dilution?** If it is, the gap should shrink as more inputs are offered, for the news columns and for the random columns alike. This one is a description, with no pass mark.
+- **A check built in:** at the standard setting, the three kinds of run must reproduce step 14's scores exactly.
+- **The kept-back days are not opened in this step, whatever it shows.** If a setting passes question 1 or 2, it is logged as a lead, and opening the kept-back days for it is a separate decision.
+- **Honest limits, known in advance.** Two new settings are tried, so one may look better by luck. Step 14 showed that these 1,276 days cannot tell a 3-point gain from luck. Step 5 tried this dial once before, on another model and judged on trading profit, and more inputs did worse.
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
