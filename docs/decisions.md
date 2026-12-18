@@ -514,6 +514,12 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Physics inputs against none:** Model A and Model A2's inputs are both ahead of Model B (95% ranges wholly above zero).
 - **No model changes.**
 
+**Step 17, added after seeing the result (18 Dec; plan written before this part was run):** Model A3's inputs are trained the same way, so the AI/news model can sit in the same presentation graph.
+
+- **Model A3's inputs:** Model A2's inputs plus the nine event inputs of step 9 (market mood, AI-scored news tone, world markets, Fed meeting days), built by the same code as in step 9, with the news one day late as before and blanks set to 0.
+- **Everything else is step 17's method.** Compared with Model A2's inputs, by the same rule: ahead or behind only if the 95% range leaves out zero.
+- **Labelled "added after seeing the result"** wherever it is reported. No model changes.
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
