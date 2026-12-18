@@ -458,6 +458,27 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **A hint, added after seeing the result:** the news copy scored below every random-column copy at every setting. This bears on the first of the two checks logged under Open.
 - **Model S1 keeps its standard setting.** The kept-back days were not opened.
 
+### Step 16: many more noise controls for Model S1 (decided 18 Dec; plan frozen before running)
+
+- **Decision (18 Dec, the user):** run the first of the two checks logged under Open. Steps 14 and 15 hinted that the news and event inputs cost Model S1 more than random columns do, but with only three sets of random columns.
+- **What is run,** on the development days only (31 Jan 2021 – 29 Jul 2024), for "swing or not?", 5 seeds each, Model S1's standard forest: Model S1 plus random columns, **30 sets of each kind and width.**
+
+  | Kind of random column | How it moves | Widths |
+  | --- | --- | --- |
+  | Slow, as in steps 13 to 15 | each day is 0.9 × the day before, plus a fresh random step | 2, 6 and 9 columns |
+  | Very slow (new) | 0.96 × the day before, plus a random step: about as slow as the news tone itself | 6 and 9 columns |
+
+- **Why a second kind:** the news and market inputs change slowly. A slow random column is the fairer comparison for them, so the verdict must hold against both kinds.
+- **What is compared:** each family's median score from step 14 (already saved, not re-run) against the 30 medians of the same width.
+- **The rule, fixed now.**
+  - A family is **worse than random columns** if at most 1 of the 30 sets scores below it. For the two families with 6 or 9 inputs this must hold for both kinds of random column.
+  - A family is **better than random columns** if at most 1 of the 30 sets scores above it, on the same terms.
+  - Anything in between: **no different from random columns.**
+- **Also reported, as descriptions:** how far random columns move Model S1 (lowest, middle and highest of the 30), and how many sets score above Model S1 itself.
+- **A check built in:** sets 1 to 3 of the slow kind must reproduce step 14's noise controls exactly.
+- **The kept-back days are not opened.** No model changes, whatever this shows.
+- **Honest limits, known in advance.** Five families are compared, so one could land in a tail by luck. The rule looks at each family's median of 5 seeds, on one stretch of 1,276 days. "Worse than random" here would mean worse on these days, with these kinds of random column.
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
