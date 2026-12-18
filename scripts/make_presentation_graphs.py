@@ -30,6 +30,16 @@ OUT = "results/presentation_graphs"
 R = "results"
 BLUE, ORANGE, AQUA, GREY = "#257de0", "#f47230", "#00b894", "#8c8c8c"       # model, baseline, news version, reference
 INK, SOFT, GRID = "#191919", "#666666", "#e6e6e6"
+BLUE_TEXT, ORANGE_TEXT = "#1a62b8", "#c2501d"     # darker shades of the dot colours, so the names stay easy to read
+
+
+def coloured_names(ax, names, gap):
+    # Writes each row's two names left of the plot: the model in blue (beside its blue dot or line),
+    # its baseline in orange (beside the orange one), so every dot can be matched to its name at a glance.
+    ax.set_yticks([])
+    for y, (model, baseline) in enumerate(names):
+        ax.text(-0.02, y - gap, model, transform=ax.get_yaxis_transform(), color=BLUE_TEXT, fontsize=10.5, ha="right", va="center")
+        ax.text(-0.02, y + gap, baseline, transform=ax.get_yaxis_transform(), color=ORANGE_TEXT, fontsize=10.5, ha="right", va="center")
 N_BOOT, MEAN_BLOCK, BOOT_SEED = 5000, 20, 42                                # as in every notebook since step 8
 log = []                                                                    # every plotted number, with its source
 
@@ -247,8 +257,7 @@ for y, (label, model, base, diff, added, source) in enumerate(rows):
     note("1 accuracy", f"{label.replace(chr(10), ' ')}: difference in points (low, high)", tuple(round(float(x), 2) for x in diff), source)
 ax.axvline(guess, color=GREY, linewidth=1.2, linestyle=(0, (4, 3)), zorder=0)
 ax.text(guess + 0.15, -0.62, "random guessing", color=SOFT, fontsize=9.5, ha="left", va="bottom")
-ax.set_yticks(range(len(rows)))
-ax.set_yticklabels([r[0] for r in rows], color=INK, fontsize=10.5)
+coloured_names(ax, [r[0].split("\n") for r in rows], 0.16)
 ax.set_ylim(len(rows) - 0.5, -0.75)
 ax.set_xlim(min(min(r[1][1], r[2][1]) for r in rows) - 0.8, max(max(r[1][2], r[2][2]) for r in rows) + 0.8)
 ax.set_xlabel("score, %", color=SOFT, fontsize=10)
@@ -267,17 +276,19 @@ clear = sum(1 for r in physics_rows if r[3][1] > 0)
 # Each dot = how often the call was right (precision) minus how often that move happens anyway (base rate).
 # ---------------------------------------------------------------------------------------------
 calls = []   # label, model precision, baseline precision, base rate, source
+baseline_names = []
 for name, version, baseline in (("Model A", "Model A", "Model B"), ("Model A2", "Model A2's inputs", "Model B"),
                                 ("Model A4", "Model A4's inputs", "Model A4's inputs, no physics"),
                                 ("Model A3 (AI/news)", A3_17, "Model A2's inputs")):
     for call in ("rise", "fall"):
+        baseline_names.append({"Model B": "vs Model B", "Model A2's inputs": "vs Model A2"}.get(baseline, "vs no physics"))
         calls.append((f"{name}: {call} calls", float(p17.loc[(version, call), "precision % (median of 5 seeds)"]),
                       float(p17.loc[(baseline, call), "precision % (median of 5 seeds)"]), float(p17.loc[(version, call), "base rate %"]), S17))
 edge = [(label, model - rate, base - rate) for label, model, base, rate, _ in calls]
 above = sum(1 for _, m, _ in edge if m > 0)
 margin = max(m for _, m, _ in edge)
-fig, ax = plt.subplots(figsize=(11, 5.6))
-fig.subplots_adjust(left=0.25, right=0.86, top=0.74, bottom=0.15)
+fig, ax = plt.subplots(figsize=(11, 6.8))
+fig.subplots_adjust(left=0.25, right=0.86, top=0.78, bottom=0.13)
 heading(fig, f"Big-move calls beat chance in {above} of {len(calls)} cases, and by {fmt(margin)} points at most",
         "How often a call was right, minus how often that move happens anyway. Right of the line = better than chance.")
 for y, (label, m, b) in enumerate(edge):
@@ -288,8 +299,7 @@ for (label, model, base, rate, source), (_, m, b) in zip(calls, edge):
     note("2 precision", f"{label}: model, baseline, base rate (%)", (round(float(model), 2), round(float(base), 2), round(float(rate), 2)), source)
 ax.axvline(0, color=GREY, linewidth=1.2, linestyle=(0, (4, 3)), zorder=0)
 ax.text(0.12, -0.75, "no better than chance", color=SOFT, fontsize=9.5, ha="left", va="bottom")
-ax.set_yticks(range(len(edge)))
-ax.set_yticklabels([e[0] for e in edge], color=INK, fontsize=10.5)
+coloured_names(ax, [(e[0], b) for e, b in zip(edge, baseline_names)], 0.2)
 ax.set_ylim(len(edge) - 0.5, -0.85)
 reach = max(abs(v) for _, m, b in edge for v in (m, b)) + 0.6
 ax.set_xlim(-reach, reach)

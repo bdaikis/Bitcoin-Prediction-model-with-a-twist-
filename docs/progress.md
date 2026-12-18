@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 18 Dec | Presentation graphs: the names on the left are now colour-coded, the model in blue and its baseline in orange, matching the dots. No numbers changed. | `scripts/make_presentation_graphs.py`, `results/presentation_graphs/` |
 | 18 Dec | Model A3's inputs added to step 17 (labelled "added after seeing the result"; plan pushed first): 36.11%, 0.24 points below Model A2's inputs, could be luck. The two presentation graphs now draw step 17's results, so every model is trained and tested the same way on the same 751 days. | `scripts/step17_same_setup_as_model_A.py`, `scripts/make_presentation_graphs.py`, [results.md](results.md) |
 | 18 Dec | Step 17 run (plan frozen first): Models A2 and A4's inputs trained exactly like Model A (same data, label, days and forest; 5 seeds). Model A2's inputs scored highest (36.35% against Model A's 35.07%, average of 5 seeds), but the gap could be luck. Model A4's inputs scored lower. Seed 42 reproduced the frozen Models A and B. | `scripts/step17_same_setup_as_model_A.py`, `results/step17_same_setup_as_model_A/`, [results.md](results.md) |
 | 18 Dec | Cross-check: Models A2 and A4 scored against Model A on the same 751 days and the same question, from saved predictions. They score slightly below Model A, but every difference could be luck. | `scripts/compare_with_model_A.py`, [results.md](results.md) |
