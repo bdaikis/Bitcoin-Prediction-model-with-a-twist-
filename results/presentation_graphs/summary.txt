@@ -2,5 +2,7 @@ Models A and B on their 751 test days: balanced accuracy 34.27% and 31.63% (gues
 their 95% ranges: 29.8% to 39.1% and 26.7% to 36.5%
 Model A minus Model B: +2.64 points, 95% range -0.9 to +6.8
 physics gaps whose 95% range clears zero: 2 of 3
-kinds of call with precision above the base rate: 4 of 6; the largest margin is 1.6 points
-models whose 95% range is wholly above guessing: 0 of 3
+kinds of call with precision above the base rate: 4 of 8; the largest margin is 1.6 points
+models whose 95% range is wholly above guessing: 0 of 4
+Model A3 on the 861 newest days: balanced accuracy 33.11% (28.4% to 38.2%); medians of 5 runs: Model A3 33.1%, Model A2 33.7%; Model A3 ahead on 0 of 5 runs
+most physics inputs in one version: 8 (step 12); medians of 5 runs: 37.4% against 37.7% with 4; ahead on 0 of 5 runs

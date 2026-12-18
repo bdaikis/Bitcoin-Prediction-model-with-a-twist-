@@ -878,15 +878,21 @@ From `notebooks/step16_noise_range_for_model_S1.ipynb`, run on 18 Dec. Bitcoin o
 
 ## Graphs for presenting: each model against its baseline (18 Dec; drawn from saved results)
 
-Three graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentation_graphs.py`. They show numbers that are already on this page; nothing was retrained. "Baseline" means the same model without the physics inputs (Model B for Model A, the control for Models A2 and A4). Every number drawn is listed in `numbers_behind_the_graphs.csv`, and the counts below are in `summary.txt`.
+Five graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentation_graphs.py`. They show numbers that are already on this page or in the saved result files; nothing was retrained. Every number drawn is listed in `numbers_behind_the_graphs.csv`, and the counts below are in `summary.txt`.
 
-Model S1 is left out of these graphs (asked for on 18 Dec, after a first set of five that included it). Its numbers stay in steps 13 to 16 above.
+- **Graphs 1 to 3:** "baseline" means the same model without the physics inputs (Model B for Model A, the control for Models A2 and A4). Model A3, the AI/news model, was never run without its physics inputs, so it appears alone in graphs 1 and 3 and not at all in graph 2.
+- **Graphs 4 and 5:** the baseline is Model A2 (or its inputs), and the question is what extra inputs add.
+- **Model S1** is left out (asked for on 18 Dec). Its numbers stay in steps 13 to 16 above.
 
 | Graph | What it shows |
 | --- | --- |
-| `1_accuracy_vs_baseline.png` | Balanced accuracy of Models A, A2 and A4, each beside its baseline, with 95% ranges and the guessing line. No model's range is wholly above guessing (0 of 3) |
+| `1_accuracy_vs_baseline.png` | Balanced accuracy of Models A, A2, A3 and A4 with 95% ranges and the guessing line; A, A2 and A4 each beside their baseline. No model's range is wholly above guessing (0 of 4) |
 | `2_what_physics_adds.png` | Model minus baseline, in points, with the 95% range. The range clears zero in 2 of 3 models |
-| `3_precision_vs_base_rate.png` | How often each kind of call was right, beside its baseline and the base rate. 4 of 6 kinds of call are above the base rate; the largest margin is 1.6 points |
+| `3_precision_vs_base_rate.png` | How often each kind of call was right, beside the base rate. 4 of 8 kinds of call are above the base rate; the largest margin is 1.6 points |
+| `4_news_model_vs_model_A2.png` | Model A3 against Model A2 on the 861 newest days, run by run: medians 33.1% against 33.7%, and Model A3 is ahead on 0 of 5 runs |
+| `5_most_physics_inputs_vs_model_A2.png` | The version with the most physics inputs against Model A2's inputs, run by run (see below) |
+
+**The version with the most physics inputs.** Models A2, A3 and A4 all have 4 physics inputs; Model A has 3. The most ever put in one version is 8: step 12 added four "heat and squeeze" inputs to Model A2's inputs. It was scored only on step 12's development days, where it had a median of 37.4% against 37.7% with 4 physics inputs, and was ahead on 0 of 5 runs, so it was dropped. Those days were looked at while building, so their scores run higher than on new days, and no 95% range was saved for this comparison.
 
 **One new number (cross-check, not official):** the balanced accuracy of Models A and B was not on this page before. It is worked out from the two frozen prediction files, on their 751 test days, with the same 95% range method as the later steps. The files themselves were not changed.
 
@@ -897,7 +903,7 @@ Model S1 is left out of these graphs (asked for on 18 Dec, after a first set of 
 
 **How to read it:** Model A scores above Model B, but the range of the difference includes zero, and both models' ranges include guessing. So on the 8 Dec models alone, the physics inputs cannot be told apart from luck.
 
-**Say this when showing the graphs:** Models A2 and A4 are scored on the same newest days, and those days have been used twice, so their two results are not independent.
+**Say this when showing the graphs:** Models A2, A3 and A4 are scored on the same newest days, and those days have been used more than once, so their results are not independent.
 
 ## Two method checks, re-run with saved code (18 Dec; checks, not results)
 
@@ -946,7 +952,7 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,750 | 717 | 193 | 840 | 0 |
+| `docs/results.md` | 1,756 | 720 | 195 | 841 | 0 |
 | `docs/decisions.md` | 475 | 88 | 59 | 326 | 2 |
 | `docs/method.md` | 221 | 21 | 28 | 171 | 1 |
 | `docs/progress.md` | 94 | 21 | 23 | 50 | 0 |
@@ -958,11 +964,11 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | `README.md` | 36 | 5 | 5 | 26 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,394 | 1,043 | 456 | 1,889 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 9,030 | 902 | 6,261 | 0 | 1,867 |
-| *Control: made-up numbers, 1 or 2 digits* | 11,334 | 0 | 0 | 11,299 | 35 |
+| **All docs** | 3,400 | 1,046 | 458 | 1,890 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 9,060 | 902 | 6,287 | 0 | 1,871 |
+| *Control: made-up numbers, 1 or 2 digits* | 11,340 | 0 | 0 | 11,305 | 35 |
 
-Code-made numbers read: 113,684, in 15,487 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 113,837, in 15,543 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.
