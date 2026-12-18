@@ -1,5 +1,5 @@
 doc,numbers checked,confirmed,"found, no neighbours",too short to check,same-line arithmetic,NOT FOUND
-docs/results.md,1777,730,198,849,0,0
+docs/results.md,1774,727,198,849,0,0
 docs/decisions.md,475,88,59,326,0,2
 docs/method.md,221,21,28,171,0,1
 docs/progress.md,95,21,24,50,0,0
@@ -11,6 +11,6 @@ docs/people.md,8,3,2,3,0,0
 README.md,36,5,5,26,0,0
 CLAUDE.md,1,0,0,1,0,0
 paper_trading/README.md,16,3,4,9,0,0
-ALL,3422,1056,462,1898,0,6
-"CONTROL: made-up numbers, 3 digits or more",9144,905,6353,0,0,1886
+ALL,3419,1053,462,1898,0,6
+"CONTROL: made-up numbers, 3 digits or more",9126,904,6340,0,0,1882
 "CONTROL: made-up numbers, 1 or 2 digits",11388,0,0,11352,0,36
