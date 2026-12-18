@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 18 Dec | A second, focused slide deck made for presenting the findings to a general audience: the two versions of Model S1, without and with the AI news inputs, told mostly in charts. The first deck (the full story) is unchanged. | [Model S1 deck](https://claude.ai/artifact/Con9tnuqvDXdNM14JrPtWp) (private until shared) |
 | 18 Dec | Plan for step 16 frozen before running: 30 sets of random columns of each kind and width are added to Model S1, to see where the news and event families fall among them. Development days only. | [decisions.md](decisions.md) |
 | 18 Dec | Step 15 run (plan frozen first): each tree was offered more inputs at every question (half, then all). Model S1 did best with the standard few. The news copy stayed behind at every setting, and behind every random-column copy, so its gap is not a crowding-out effect. The kept-back days were not opened. | `notebooks/step15_inputs_offered_per_question.ipynb`, [results.md](results.md) |
 | 18 Dec | Plan for step 15 frozen before running: offer each tree more inputs at every question (the standard few, half, or all), for Model S1, its news copy and random-column copies, on the development days only. The user's question. | [decisions.md](decisions.md) |
