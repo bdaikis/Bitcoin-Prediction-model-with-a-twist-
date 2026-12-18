@@ -1,0 +1,76 @@
+inputs offered,model,inputs,offered at each question,seed,balanced accuracy %,times said swing,development days
+standard (square root),Model S1,20,4,42,53.397081932724475,673,2021-01-31 to 2024-07-29
+standard (square root),Model S1,20,4,1,53.26295782870694,670,2021-01-31 to 2024-07-29
+standard (square root),Model S1,20,4,2,53.427044460275866,670,2021-01-31 to 2024-07-29
+standard (square root),Model S1,20,4,3,53.546894570481385,658,2021-01-31 to 2024-07-29
+standard (square root),Model S1,20,4,4,52.89054804420565,658,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine event inputs,29,5,42,52.603267844421175,632,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine event inputs,29,5,1,52.7121874188247,643,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine event inputs,29,5,2,51.56358099784219,643,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine event inputs,29,5,3,51.70246309979708,651,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine event inputs,29,5,4,51.95643731402016,642,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 1),29,5,42,52.816348995290866,649,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 1),29,5,1,52.185206998629184,641,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 1),29,5,2,52.518138259704386,646,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 1),29,5,3,52.756423940188114,655,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 1),29,5,4,53.07983920538862,650,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 2),29,5,42,52.31933110264673,644,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 2),29,5,1,52.96616163304777,634,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 2),29,5,2,52.548100787255756,643,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 2),29,5,3,52.522896257641726,651,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 2),29,5,4,51.82231321000259,639,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 3),29,5,42,54.3088172131506,631,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 3),29,5,1,52.80207500147884,634,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 3),29,5,2,52.811590997353534,644,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 3),29,5,3,53.63819669306283,616,2021-01-31 to 2024-07-29
+standard (square root),Model S1 + nine random columns (draw 3),29,5,4,54.20465563668442,625,2021-01-31 to 2024-07-29
+half,Model S1,20,10,42,52.73597740851142,668,2021-01-31 to 2024-07-29
+half,Model S1,20,10,1,53.02943014616055,666,2021-01-31 to 2024-07-29
+half,Model S1,20,10,2,53.88934182743128,673,2021-01-31 to 2024-07-29
+half,Model S1,20,10,3,52.80541845948886,672,2021-01-31 to 2024-07-29
+half,Model S1,20,10,4,53.854621301942544,671,2021-01-31 to 2024-07-29
+half,Model S1 + nine event inputs,29,14,42,50.20999488193735,669,2021-01-31 to 2024-07-29
+half,Model S1 + nine event inputs,29,14,1,50.97526098261659,680,2021-01-31 to 2024-07-29
+half,Model S1 + nine event inputs,29,14,2,50.711770772518825,679,2021-01-31 to 2024-07-29
+half,Model S1 + nine event inputs,29,14,3,50.18954835026066,682,2021-01-31 to 2024-07-29
+half,Model S1 + nine event inputs,29,14,4,51.66632803438104,682,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 1),29,14,42,52.17903446076453,669,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 1),29,14,1,51.62209151301762,670,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 1),29,14,2,52.641331827919934,672,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 1),29,14,3,52.14907193321314,672,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 1),29,14,4,52.39687360957155,691,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 2),29,14,42,52.32408910058408,649,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 2),29,14,1,52.4976917280277,659,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 2),29,14,2,52.13955593733846,662,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 2),29,14,3,53.154038254303416,659,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 2),29,14,4,51.98022730370686,667,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 3),29,14,42,53.50265804911797,646,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 3),29,14,1,53.12073226874201,624,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 3),29,14,2,52.30981510677204,634,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 3),29,14,3,52.30029911089736,624,2021-01-31 to 2024-07-29
+half,Model S1 + nine random columns (draw 3),29,14,4,53.28957689824829,629,2021-01-31 to 2024-07-29
+all,Model S1,20,20,42,52.879617508403655,681,2021-01-31 to 2024-07-29
+all,Model S1,20,20,1,53.0341881440979,671,2021-01-31 to 2024-07-29
+all,Model S1,20,20,2,52.78021392987483,680,2021-01-31 to 2024-07-29
+all,Model S1,20,20,3,52.87485951046631,676,2021-01-31 to 2024-07-29
+all,Model S1,20,20,4,52.75976739819813,693,2021-01-31 to 2024-07-29
+all,Model S1 + nine event inputs,29,29,42,51.319122779493796,662,2021-01-31 to 2024-07-29
+all,Model S1 + nine event inputs,29,29,1,50.99570751429327,667,2021-01-31 to 2024-07-29
+all,Model S1 + nine event inputs,29,29,2,50.73697530213287,671,2021-01-31 to 2024-07-29
+all,Model S1 + nine event inputs,29,29,3,51.33339677330583,677,2021-01-31 to 2024-07-29
+all,Model S1 + nine event inputs,29,29,4,50.45779655829576,688,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 1),29,29,42,52.95523109724576,657,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 1),29,29,1,52.93478456556907,670,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 1),29,29,2,52.068700346433694,691,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 1),29,29,3,52.556202243203145,686,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 1),29,29,4,52.19806645251389,689,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 2),29,29,42,52.43776667292494,665,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 2),29,29,1,52.14907193321314,672,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 2),29,29,2,52.80541845948886,672,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 2),29,29,3,52.61136930036856,675,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 2),29,29,4,52.666536357533964,664,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 3),29,29,42,52.279852579220666,637,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 3),29,29,1,52.792559005604154,624,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 3),29,29,2,53.051291217764565,620,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 3),29,29,3,52.991366162661805,626,2021-01-31 to 2024-07-29
+all,Model S1 + nine random columns (draw 3),29,29,4,52.93144110755905,632,2021-01-31 to 2024-07-29
