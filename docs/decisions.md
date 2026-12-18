@@ -505,6 +505,12 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **No paper position:** like Model S1, the rule says nothing about direction.
 - **This does not change the main model.** Model A2 stays the demo's main model. R1 is not a candidate for "best model" on the strength of the demo; the demo is not used to choose models.
 
+### Model A is the baseline for Model A3 in the presentation graphs (decided 18 Dec)
+
+- **What:** in the presentation graphs, Model A3 (the AI/news model) is compared with Model A, not with a copy of itself without physics. The other models keep the same model without the physics inputs as their baseline.
+- **Why:** chosen in the 18 Dec working session (who in the group made the call: *to confirm*). No copy of Model A3 without physics was ever run, and Model A was the 8 Dec model the group presented.
+- **How it is compared:** on Model A's 751 test days, which Model A3 also predicted. Each model is scored on its own question; a cross-check scores both on each question. Numbers are in [results.md](results.md).
+
 ### Every number comes from code that was run (decided 17 Dec)
 
 - **The rule:** the AI assistant never works out a number itself. Every number in a reply or a document must come from code that was actually run, or from a model's saved output, and be copied from that output.

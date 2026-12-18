@@ -1,11 +1,12 @@
 graph,what,value,source
-1 accuracy,"Model A  vs  Model B: with physics, balanced accuracy % (low, high)","(34.27, 29.84, 39.06)",worked out here from results/predictions_A.csv and predictions_B.csv
-1 accuracy,"Model A  vs  Model B: baseline without physics (low, high)","(31.63, 26.73, 36.46)",worked out here from results/predictions_A.csv and predictions_B.csv
-1 accuracy,"Model A2: with physics, balanced accuracy % (low, high)","(33.6, 28.5, 38.6)",results/step11_prediction_quality/against_guessing.csv
-1 accuracy,"Model A2: baseline without physics (low, high)","(29.5, 25.3, 33.7)",results/step11_prediction_quality/against_guessing.csv
-1 accuracy,"Model A3 (A2 + AI/news): with physics, balanced accuracy % (low, high)","(33.11, 28.4, 38.2)",results/news_diagnosis/q1_bootstrap.csv
-1 accuracy,"Model A4: with physics, balanced accuracy % (low, high)","(33.4, 29.0, 37.7)",results/step12_better_model/kept_back_against_guessing.csv
-1 accuracy,"Model A4: baseline without physics (low, high)","(29.2, 25.4, 33.0)",results/step12_better_model/kept_back_against_guessing.csv
+1 accuracy,"Model A  vs  Model B (no physics): with physics, balanced accuracy % (low, high)","(34.27, 29.84, 39.06)",worked out here from results/predictions_A.csv and predictions_B.csv
+1 accuracy,"Model A  vs  Model B (no physics): baseline (low, high)","(31.63, 26.73, 36.46)",worked out here from results/predictions_A.csv and predictions_B.csv
+1 accuracy,"Model A2  vs  no physics: with physics, balanced accuracy % (low, high)","(33.6, 28.5, 38.6)",results/step11_prediction_quality/against_guessing.csv
+1 accuracy,"Model A2  vs  no physics: baseline (low, high)","(29.5, 25.3, 33.7)",results/step11_prediction_quality/against_guessing.csv
+1 accuracy,"Model A3  vs  Model A: with physics, balanced accuracy % (low, high)","(33.89, 28.66, 39.36)",worked out here from results/step9_events_and_ai/model_signals.csv and predictions_A.csv
+1 accuracy,"Model A3  vs  Model A: baseline (low, high)","(34.27, 29.84, 39.06)",worked out here from results/step9_events_and_ai/model_signals.csv and predictions_A.csv
+1 accuracy,"Model A4  vs  no physics: with physics, balanced accuracy % (low, high)","(33.4, 29.0, 37.7)",results/step12_better_model/kept_back_against_guessing.csv
+1 accuracy,"Model A4  vs  no physics: baseline (low, high)","(29.2, 25.4, 33.0)",results/step12_better_model/kept_back_against_guessing.csv
 2 what physics adds,"Model A  minus  Model B: points (low, high)","(2.64, -0.95, 6.82)",worked out here from the two frozen prediction files
 2 what physics adds,"Model A2  minus  its baseline: points (low, high)","(4.12, 0.2, 8.0)",results/step11_prediction_quality/verdict.csv
 2 what physics adds,"Model A4  minus  its baseline: points (low, high)","(4.3, 1.0, 7.6)",results/step12_better_model/kept_back_differences.csv
@@ -13,11 +14,11 @@ graph,what,value,source
 3 precision,"Model A says “strong sell”: model, baseline, base rate (%)","(14.25, 12.53, 13.98)",frozen prediction files
 3 precision,"Model A2 says “big rise”: model, baseline, base rate (%)","(18.94, 15.33, 17.3)",results/step11_prediction_quality/
 3 precision,"Model A2 says “big fall”: model, baseline, base rate (%)","(17.86, 14.72, 18.82)",results/step11_prediction_quality/
-3 precision,"Model A3 says “big rise”: model, baseline, base rate (%)","(16.18, None, 17.3)",results/news_diagnosis/q1_per_seed.csv
-3 precision,"Model A3 says “big fall”: model, baseline, base rate (%)","(18.41, None, 18.82)",results/news_diagnosis/q1_per_seed.csv
+3 precision,"Model A3 says “big rise”: model, baseline, base rate (%)","(14.41, None, 17.84)","step 9's saved predictions, on Model A's 751 days"
+3 precision,"Model A3 says “big fall”: model, baseline, base rate (%)","(17.68, None, 17.44)","step 9's saved predictions, on Model A's 751 days"
 3 precision,"Model A4 says “big rise”: model, baseline, base rate (%)","(16.04, 10.68, 17.3)",results/step12_better_model/scores_median.csv
 3 precision,"Model A4 says “big fall”: model, baseline, base rate (%)","(19.36, 14.7, 18.82)",results/step12_better_model/scores_median.csv
-4 news model,Model A2 (the baseline here): median of 5 runs %,33.72,results/news_diagnosis/q1_per_seed.csv
-4 news model,Model A3 = Model A2 + nine AI/news and event inputs: median of 5 runs %,33.09,results/news_diagnosis/q1_per_seed.csv
+4 news model,"Model A (the baseline here, 1 run): median of 5 runs %",34.27,results/step9_events_and_ai/model_signals.csv and results/predictions_A.csv
+4 news model,Model A3 = Model A2 + nine AI/news and event inputs: median of 5 runs %,33.57,results/step9_events_and_ai/model_signals.csv and results/predictions_A.csv
 5 most physics,Model A2's inputs: 4 physics inputs (the baseline here): median of 5 runs %,37.75,results/step12_better_model/search_on_development_days.csv
 5 most physics,"+ 4 more physics inputs: 8 in all (heat ratios, squeeze and shock): median of 5 runs %",37.38,results/step12_better_model/search_on_development_days.csv

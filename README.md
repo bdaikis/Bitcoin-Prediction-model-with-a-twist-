@@ -170,7 +170,7 @@ results/
   news_diagnosis/            Outputs of the news diagnosis scripts (not official results)
   doc_number_audit/          Outputs of the 17 Dec audit of the numbers in the docs (a check, not results)
   method_checks/             Outputs of two method checks re-run on 18 Dec: the luck check on made-up worlds, the scoring code on made-up predictions
-  presentation_graphs/       Five graphs for presenting: Models A, A2, A3 and A4 against their baselines, drawn from the saved results (18 Dec)
+  presentation_graphs/       Five graphs for presenting: Models A, A2, A3 (AI/news) and A4 against their baselines, drawn from the saved results (18 Dec)
 paper_trading/               The live demo's logs: daily predictions (Model A2, Model S1, the one-line rule), scorecards, and paper positions. No real money
 scripts/                     collect_google_news.py: the slow headline collector behind the news sentiment (already run)
                              news_diagnosis/: the scripts behind docs/why_news_did_not_help.md
