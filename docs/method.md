@@ -515,3 +515,14 @@ From 17 Dec every number in a doc must come from code that was run ([decisions.m
 - **The keep rule** is step 13's (section 26): a higher median than the starting model, ahead on at least 4 of 5 seeds, and above all three noise controls of the same width.
 - **Development days only.** The kept-back days were to be opened only if a family was kept. None was.
 - **Checks in the notebook:** no blank values in the inputs; the inputs before 30 Jun 2022 do not change when later data is removed; the starting model's predictions equal Model S1's saved ones on every development day; one family trained again gives exactly its saved score.
+
+## 29. Step 15: the number of inputs a tree is offered (18 Dec)
+
+`notebooks/step15_inputs_offered_per_question.ipynb` (exploratory; plan frozen first in [decisions.md](decisions.md); numbers in [results.md](results.md)).
+
+- **The dial.** At each yes/no question a tree is offered a random few of the inputs and picks the best of those. The standard number is the whole-number part of the square root of the input count: 4 of Model S1's 20. This step also tries half of the inputs, and all of them.
+- **What is compared,** at each setting: Model S1; a copy with the nine event inputs; three copies with nine columns of slow random numbers.
+- **Nothing else changes:** the same trees, depth, seeds, retraining and development days as step 14.
+- **The rules** for "better" are the usual ones: a higher median and ahead on at least 4 of 5 seeds; the news copy must also be above all three random-column copies.
+- **Dilution test.** If extra columns hurt only by crowding out useful inputs, the gap to Model S1 should shrink as more inputs are offered.
+- **Checks in the notebook:** the standard setting reproduces step 14's scores exactly; one run trained again gives exactly its saved score.

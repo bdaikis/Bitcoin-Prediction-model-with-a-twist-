@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 18 Dec | Step 15 run (plan frozen first): each tree was offered more inputs at every question (half, then all). Model S1 did best with the standard few. The news copy stayed behind at every setting, and behind every random-column copy, so its gap is not a crowding-out effect. The kept-back days were not opened. | `notebooks/step15_inputs_offered_per_question.ipynb`, [results.md](results.md) |
 | 18 Dec | Plan for step 15 frozen before running: offer each tree more inputs at every question (the standard few, half, or all), for Model S1, its news copy and random-column copies, on the development days only. The user's question. | [decisions.md](decisions.md) |
 | 18 Dec | Two follow-up checks on step 14 logged as open suggestions, to do later: many more noise controls, and whether the news inputs' links to swings flip between periods. | [decisions.md](decisions.md) |
 | 18 Dec | Step 14 run (plan frozen first): Model A3's news and event inputs, and three new ones, were added to a copy of Model S1. No family passed the keep rule; the full copy scored below Model S1 on all 5 seeds, and a set of random columns scored higher than everything. No new model. The kept-back days were not opened. | `notebooks/step14_news_on_the_swing_question.ipynb`, [results.md](results.md) |

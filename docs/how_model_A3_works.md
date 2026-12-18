@@ -143,6 +143,9 @@ It is shown past days with their inputs and what happened next. Each tree looks 
 **"Does every tree look at all 17 inputs?"**
 No. Every tree is *allowed* to use any of them, but at each question it is offered only 4, picked at random, and must choose the best of those. A tree asks at most 5 questions in a row, so in practice each tree ends up using only some of the inputs. Different trees get different offers, which is what makes them disagree usefully.
 
+**"Can't you just show every tree every input?"**
+We tried it on Model S1 (step 15). It did not help: the score was 53.40% with the standard few inputs offered, 53.03% with half and 52.87% with all. When every tree sees everything, the trees tend to come out alike, and a vote among look-alikes corrects less.
+
 **"Why 500 trees and not one?"**
 One tree changes a lot if you change the data slightly. Averaging many different trees cancels much of that noise. We measured it: the spread between runs fell from $2.39 to $0.83 when we went from 100 to 500 trees.
 

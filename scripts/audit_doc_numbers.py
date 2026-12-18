@@ -81,6 +81,7 @@ HOMES = {
     "Step 12": ["results/step12_better_model/", "notebooks/step12_better_model_A4.ipynb"],
     "Two method checks": ["results/method_checks/", "results/step8b_round2/"],
     "Step 14": ["results/step14_news_on_swing/", "notebooks/step14_news_on_the_swing_question.ipynb"],
+    "Step 15": ["results/step15_inputs_offered/", "notebooks/step15_inputs_offered_per_question.ipynb"],
     "Step 13": ["results/step13_new_information/", "notebooks/step13_new_information_and_swing.ipynb",
                 "notebooks/00f_get_hourly_data.ipynb", "data/btc_hourly_binance_notes.txt"],
 }

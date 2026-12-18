@@ -17,6 +17,7 @@ A Universiti Malaya Year 1 Physics group project for SIX1022, advised by Dr. Rai
 - **Explored:** Dr. Raif's three follow-up suggestions (3 Dec). The fair choice is still Model A unchanged.
 - **The main goal from 16 Dec on:** build the most accurate and precise model that predicts Bitcoin's swing points. Bitcoin only. Paper trading is a demo of the model in real time, not a test.
   - **First attempt (step 12, Model A4):** a longer history and 14 intuitive new inputs did not give a better model. On the kept-back days it scores 33.9% balanced accuracy against Model A2's 33.7%; guessing gives 33.3%. The model family did beat guessing in 2016–2020.
+  - **Showing every tree every input (step 15):** it did not help. Model S1 did best with the standard setting, and the news copy stayed behind at every setting.
   - **News on the narrower question (step 14):** Model A3's news and event inputs were added to a copy of Model S1. None helped; random columns did as well or better. Model S1 is unchanged.
   - **Second attempt (step 13):** hourly prices, buying pressure and funding rates did not help predict *which way* a big move goes. For the narrower question "is a big move coming, either way?" a new model (S1) scored 54.2% against 50% for guessing on the kept-back days. That narrowly missed its target, and a one-line rule does almost as well.
 - **The question from 14 Dec on:** how do physics features affect a model that predicts Bitcoin swing points? Prediction quality first, trading profit second.
@@ -129,6 +130,8 @@ notebooks/
   step13_new_information_and_swing.ipynb
   step14_news_on_the_swing_question.ipynb
                              Step 14: the news and event inputs tried on Model S1's question (exploratory)
+  step15_inputs_offered_per_question.ipynb
+                             Step 15: offering each tree more inputs at every question (exploratory)
                              Exploratory: hourly, buying-pressure and funding inputs; the "swing or not?" question; a noise control (plan frozen first)
   paper_trading.ipynb        Live demo: logs Model A2's, Model S1's and the one-line rule's Bitcoin predictions and paper positions; re-run this one any day
   SIX-AI-PHYSICS-FINANCE-UM-Algo-Script.ipynb
@@ -159,6 +162,7 @@ results/
   step12_better_model/       Outputs of step 12, with Model A4's saved predictions (not official results)
   step13_new_information/    Outputs of step 13, with Model S1's saved predictions (not official results)
   step14_news_on_swing/      Outputs of step 14 (not official results)
+  step15_inputs_offered/     Outputs of step 15 (not official results)
   news_diagnosis/            Outputs of the news diagnosis scripts (not official results)
   doc_number_audit/          Outputs of the 17 Dec audit of the numbers in the docs (a check, not results)
   method_checks/             Outputs of two method checks re-run on 18 Dec: the luck check on made-up worlds, the scoring code on made-up predictions

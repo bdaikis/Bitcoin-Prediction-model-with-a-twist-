@@ -1,0 +1,11 @@
+STEP 15: how many inputs should a tree be offered at each question?
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit 7159582.
+Notebook:      notebooks/step15_inputs_offered_per_question.ipynb
+Data:          as step 14 (Bitcoin only)
+Question:      "swing or not?"; development days 2021-01-31 to 2024-07-29 (1276 days); the kept-back days were not opened
+Forest:        Model S1's: 500 trees, depth 5, balanced; seeds [42, 1, 2, 3, 4]; retrain every 91 days, gap 5; learns from 2020-02-01
+Changed:       only the number of inputs offered at each question: {'standard (square root)': 'sqrt', 'half': 'half', 'all': 'None'}
+Models:        ['Model S1', 'Model S1 + nine event inputs', 'Model S1 + nine random columns (draw 1)', 'Model S1 + nine random columns (draw 2)', 'Model S1 + nine random columns (draw 3)']
+Question 1:    settings better than the standard for Model S1: []
+Question 2:    settings where the news copy passes: []
+Versions:      pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

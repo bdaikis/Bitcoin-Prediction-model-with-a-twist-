@@ -450,6 +450,14 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The kept-back days are not opened in this step, whatever it shows.** If a setting passes question 1 or 2, it is logged as a lead, and opening the kept-back days for it is a separate decision.
 - **Honest limits, known in advance.** Two new settings are tried, so one may look better by luck. Step 14 showed that these 1,276 days cannot tell a 3-point gain from luck. Step 5 tried this dial once before, on another model and judged on trading profit, and more inputs did worse.
 
+**Step 15 done (18 Dec)** in `notebooks/step15_inputs_offered_per_question.ipynb` (numbers in [results.md](results.md)).
+
+- **Question 1: no.** Model S1 scored highest with the standard setting. Offering half or all of the inputs lowered it slightly.
+- **Question 2: no.** The news copy was behind Model S1 on all 5 seeds at every setting.
+- **Question 3: the gap is not dilution.** It did not shrink when more inputs were offered. Random columns cost only a few tenths of a point.
+- **A hint, added after seeing the result:** the news copy scored below every random-column copy at every setting. This bears on the first of the two checks logged under Open.
+- **Model S1 keeps its standard setting.** The kept-back days were not opened.
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
@@ -522,7 +530,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 ## Open (suggested, not yet adopted)
 
 - **Two follow-up checks on step 14 (logged 18 Dec at the user's request; to do later, not started).** Step 14 showed that the news and event inputs did not help Model S1. It did not show whether they *hurt* it, or only did what any extra columns do. Two small checks, on the development days only, would say which. Each needs its plan written down before it runs.
-  - **More noise controls.** Step 14 used three sets of random columns per width. Run many more (for example 30 per width) to see the full range of what random columns do to Model S1. Then check whether "all nine event inputs" (−1.44 points) and "mood and markets" (−1.66) fall below that range.
+  - **More noise controls.** *Step 15 (18 Dec) gave a first hint: the news copy scored below all three random-column copies at each of three settings. Three sets are still too few to be sure.* Step 14 used three sets of random columns per width. Run many more (for example 30 per width) to see the full range of what random columns do to Model S1. Then check whether "all nine event inputs" (−1.44 points) and "mood and markets" (−1.66) fall below that range.
   - **Do the links flip?** For each news and event input, compare how often a swing followed its low, middle and high third, in three periods. The news diagnosis did this for the direction question and found that 7 of 9 inputs flipped from one period to the next. It has not been done for the "swing or not?" question.
 
 - **Re-run two checks whose outputs were not saved (suggestion, 17 Dec).** *Done 18 Dec, at the user's request: both were written again as saved scripts, with settings committed before the full runs. Numbers in [results.md](results.md). The 6 Dec horizon run has not been redone.* The luck-check simulation (method.md, section 19) and step 11's check on made-up random predictions (section 24) are marked *to confirm* since the audit. Running them again from saved code would put their numbers back. The 6 Dec horizon run could be redone the same way, if its numbers are ever to be quoted.

@@ -820,6 +820,28 @@ From `notebooks/step14_news_on_the_swing_question.ipynb`, run on 18 Dec. Bitcoin
 
 **How to describe it:** the news and event inputs have now been tried on both questions, "which first?" (step 9) and "swing or not?" (here), with a control each time. They helped on neither. This is a result on the development days only.
 
+## Step 15: how many inputs should a tree be offered at each question? (exploratory)
+
+From `notebooks/step15_inputs_offered_per_question.ipynb`, run on 18 Dec. Bitcoin only, development days only (31 Jan 2021 – 29 Jul 2024, 1,276 days). The settings and the rules were pushed first ([decisions.md](decisions.md), commit `7159582`). The question was the user's: "can't each tree take in every input?"
+
+A tree is normally offered only a few inputs at each yes/no question (the square root of how many there are). Here that number was raised to half, and to all. Balanced accuracy for "swing or not?", median of 5 seeds; guessing = 50%.
+
+| Offered at each question | Model S1 (20 inputs) | Model S1 + nine event inputs (29) | Three copies with nine random columns | Average gap of those three to Model S1 |
+| --- | --- | --- | --- | --- |
+| Standard: 4 of 20, or 5 of 29 | 53.40% | 51.96% | 52.76%, 52.52%, 53.64% | −0.42 points |
+| Half: 10 of 20, or 14 of 29 | 53.03% | 50.71% | 52.18%, 52.32%, 53.12% | −0.49 |
+| All: 20 of 20, or 29 of 29 | 52.87% | 51.00% | 52.56%, 52.61%, 52.93% | −0.18 |
+
+- **Offering more inputs did not make Model S1 better.** Half: 0.37 points lower, ahead on 2 of 5 seeds. All: 0.52 lower, ahead on 0 of 5. The standard setting was the best of the three.
+- **The news copy did not catch up.** It was behind Model S1 by 1.44, 2.32 and 1.88 points, and behind on all 5 seeds at every setting.
+- **So the news copy's gap is not dilution.** If the news columns only crowded out the useful inputs, the gap would shrink as more inputs are offered. It did not.
+- **Dilution itself is small:** nine random columns cost a few tenths of a point on average, and least with every input offered.
+- **The news and event inputs cost more than random columns** *(added after seeing the result)*. At every setting the news copy's median was below all three random-column copies. A random-column copy was ahead in 42 of 45 seed-by-seed comparisons. The same three sets of random columns are used at every setting, so this is a strong hint, not proof.
+- **Check:** at the standard setting all 25 runs reproduce step 14's scores exactly.
+- **The kept-back days were not opened.** Model S1 keeps its standard setting.
+
+**How to describe it:** showing every tree every input does not help, and the news inputs do not fail because they are crowded out or crowd others out. They seem to mislead the forest a little more than random numbers do.
+
 ## Two method checks, re-run with saved code (18 Dec; checks, not results)
 
 Both were first run on 14 Dec, but their code and output were not saved, so the 17 Dec audit marked them *to confirm*. They were written again as scripts. The settings were committed before the full runs (commit `da4bdad`), and only a small trial on other random seeds was looked at first. Outputs: `results/method_checks/`.
@@ -867,23 +889,23 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,638 | 681 | 185 | 772 | 0 |
-| `docs/decisions.md` | 451 | 86 | 58 | 305 | 2 |
-| `docs/method.md` | 214 | 21 | 28 | 164 | 1 |
+| `docs/results.md` | 1,678 | 699 | 186 | 793 | 0 |
+| `docs/decisions.md` | 463 | 86 | 60 | 315 | 2 |
+| `docs/method.md` | 216 | 21 | 28 | 166 | 1 |
 | `docs/progress.md` | 91 | 21 | 22 | 48 | 0 |
 | `docs/failures.md` | 161 | 20 | 27 | 112 | 2 |
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
-| `docs/how_model_A3_works.md` | 100 | 9 | 36 | 55 | 0 |
+| `docs/how_model_A3_works.md` | 103 | 9 | 39 | 55 | 0 |
 | `docs/people.md` | 8 | 3 | 2 | 3 | 0 |
 | `README.md` | 35 | 5 | 5 | 25 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,240 | 1,005 | 443 | 1,786 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 8,724 | 877 | 5,991 | 0 | 1,856 |
-| *Control: made-up numbers, 1 or 2 digits* | 10,716 | 0 | 0 | 10,689 | 27 |
+| **All docs** | 3,297 | 1,023 | 449 | 1,819 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 8,868 | 899 | 6,079 | 0 | 1,890 |
+| *Control: made-up numbers, 1 or 2 digits* | 10,914 | 0 | 0 | 10,885 | 29 |
 
-Code-made numbers read: 89,802, in 13,612 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 92,415, in 14,083 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.

@@ -1,0 +1,4 @@
+inputs offered,news copy's median,lowest random-column copy's median,random copies whose median is above the news copy's,seed-by-seed: runs where the random copy is ahead
+standard (square root),51.95643731402016,52.522896257641726,3 of 3,12 of 15
+half,50.711770772518825,52.17903446076453,3 of 3,15 of 15
+all,50.99570751429327,52.556202243203145,3 of 3,15 of 15
