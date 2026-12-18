@@ -878,7 +878,7 @@ From `notebooks/step16_noise_range_for_model_S1.ipynb`, run on 18 Dec. Bitcoin o
 
 ## Step 17: Models A2 and A4's inputs, trained exactly like Model A (exploratory)
 
-`scripts/step17_same_setup_as_model_A.py`, outputs in `results/step17_same_setup_as_model_A/`. Plan frozen first in [decisions.md](decisions.md) (commit `7eb808a`). Every version uses Model A's data file, label, days, single training run and forest; only the inputs change. Scored on Model A's 751 test days (6 Aug 2024 – 26 Aug 2026); 5 seeds each. Model A4's two versions trained on 1,742 days, not 1,752: their 10 earliest training days have no 60-day volume history.
+`scripts/step17_same_setup_as_model_A.py`, outputs in `results/step17_same_setup_as_model_A/`. Plan frozen first in [decisions.md](decisions.md) (commit `7eb808a`; the Model A3 part, added after seeing the result, in commit `f273ff9`). Every version uses Model A's data file, label, days, single training run and forest; only the inputs change. Scored on Model A's 751 test days (6 Aug 2024 – 26 Aug 2026); 5 seeds each. Model A4's two versions trained on 1,742 days, not 1,752: their 10 earliest training days have no 60-day volume history.
 
 **Check passed:** with seed 42, the script reproduces the frozen Model A and Model B predictions on 751 of 751 test days.
 
@@ -889,6 +889,7 @@ From `notebooks/step16_noise_range_for_model_S1.ipynb`, run on 18 Dec. Bitcoin o
 | Model A2's inputs | 8 | 36.12% | 36.35% | 31.4% to 41.3% |
 | Model A4's inputs | 10 | 32.56% | 33.32% | 28.8% to 37.7% |
 | Model A4's inputs, no physics | 6 | 29.52% | 32.31% | 27.7% to 37.2% |
+| Model A3's inputs (AI/news; added after seeing the result) | 17 | 35.46% | 36.11% | 31.2% to 41.5% |
 
 Guessing scores 33.3%. No version's 95% range is wholly above it.
 
@@ -899,12 +900,14 @@ Guessing scores 33.3%. No version's 95% range is wholly above it.
 | Model A2's inputs minus Model B | +4.28 | +0.9 to +8.0 | 5 of 5 | ahead |
 | Model A4's inputs minus its no-physics version | +1.01 | −2.3 to +4.1 | 3 of 5 | cannot be told apart |
 | Model A minus Model B | +3.01 | +0.2 to +6.5 | 5 of 5 | ahead |
+| Model A3's inputs minus Model A2's inputs (added after seeing the result) | −0.24 | −4.3 to +4.2 | 1 of 5 | cannot be told apart |
 
-**Precision** (median of 5 seeds; base rate 13.98% for both rise and fall): Model A 15.38% rise, 14.87% fall; Model B 12.82%, 12.57%; Model A2's inputs 17.11%, 15.24%; Model A4's inputs 16.15%, 12.46%; Model A4's inputs without physics 15.08%, 11.11%. All in `precision.csv`.
+**Precision** (median of 5 seeds; base rate 13.98% for both rise and fall): Model A 15.38% rise, 14.87% fall; Model B 12.82%, 12.57%; Model A2's inputs 17.11%, 15.24%; Model A4's inputs 16.15%, 12.46%; Model A4's inputs without physics 15.08%, 11.11%; Model A3's inputs 15.20%, 15.14%. All in `precision.csv`.
 
 **How to read it:**
 
 - **Trained the same way, Model A2's inputs score highest** (36.35%), ahead of Model A on all 5 seeds. But the range of the difference includes zero, so it cannot be told apart from Model A.
+- **Model A3's AI/news inputs did not help either** (added after seeing the first result, so the AI/news model could join the presentation graph): 0.24 points below Model A2's inputs, ahead on 1 of 5 seeds, cannot be told apart.
 - **Model A4's volume inputs did not help here.** Model A4's inputs score below Model A on all 5 seeds, though this too cannot be told apart from luck.
 - **The physics inputs help on these days.** Model A beats Model B, and Model A2's inputs beat Model B; both ranges are wholly above zero. With 5 seeds the Model A against Model B gap (+3.01, +0.2 to +6.5) clears zero; the single frozen run (+2.64, −0.9 to +6.8) did not.
 - **So Models A2 and A4 looked worse than Model A mainly because of how they were trained and scored,** not because of their inputs. With Model A's method, Model A2's inputs do at least as well.
@@ -912,17 +915,17 @@ Guessing scores 33.3%. No version's 95% range is wholly above it.
 
 ## Graphs for presenting: each model against its baseline (18 Dec; drawn from saved results)
 
-Two graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentation_graphs.py` and written for a general audience. Nothing was retrained: the numbers come from saved result files and saved daily predictions. Every number drawn is listed in `numbers_behind_the_graphs.csv`, and the counts below are in `summary.txt`. On 18 Dec a first set of five graphs was merged into these two, to keep them short.
+Two graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentation_graphs.py` and written for a general audience. Since 18 Dec they draw step 17's results: every model trained and tested exactly like Model A, on the same 751 test days, with only the inputs different. Nothing was retrained for the graphs. Every number drawn is listed in `numbers_behind_the_graphs.csv`, and the counts below are in `summary.txt`. Earlier the same day the graphs used each model's own method and days; those numbers stay below as cross-checks.
 
-- **Baselines:** each baseline differs from its model in one thing only (decided 18 Dec, see [decisions.md](decisions.md)). For Models A, A2 and A4 it is the same model without the physics inputs (Model B for Model A, the control for Models A2 and A4). For Model A3, the AI/news model, it is Model A2.
+- **Baselines:** each baseline differs from its model in one thing only (decided 18 Dec, see [decisions.md](decisions.md)). Models A and A2: Model B (no physics). Model A4: its own inputs without physics. Model A3, the AI/news model: Model A2.
 - **"Unlikely to be luck"** in graph 1 means the 95% range of the difference is wholly above zero; "could be luck" means it includes zero.
 - **Each graph has a "Who's who" key** under it: one plain-language line per model (the text is in the script's `WHO` list).
 - **Model S1** is left out (asked for on 18 Dec). Its numbers stay in steps 13 to 16 above.
 
 | Graph | What it shows |
 | --- | --- |
-| `1_accuracy_vs_baseline.png` | Each model beside its baseline, with 95% ranges and the guessing line, and the difference in points. Physics raised the score in 3 of 3 models, and the range clears zero in 2 of 3. Model A3 scores 0.50 points below Model A2 (−4.4 to +3.6). No model's range is wholly above guessing (0 of 4) |
-| `2_precision_vs_chance.png` | For each kind of call, how often it was right minus how often that move happens anyway, for the model and its baseline. 4 of 8 kinds of call beat chance; the largest margin is 1.6 points |
+| `1_accuracy_vs_baseline.png` | Each model beside its baseline, with 95% ranges, the guessing line, and the difference in points. Physics raised the score in 3 of 3 models, and the range clears zero in 2 of 3 (Models A and A2). Model A3 scores 0.24 points below Model A2. No model's range is wholly above guessing (0 of 4) |
+| `2_precision_vs_chance.png` | For each kind of call, how often it was right minus how often that move happens anyway, for the model and its baseline. 7 of 8 kinds of call beat chance; the largest margin is 3.1 points |
 
 **Model A3 against Model A (cross-check, not drawn).** For a short time on 18 Dec, Model A was Model A3's baseline in these graphs. It was switched back to Model A2 the same day, because Model A differs from Model A3 in several ways at once. The comparison is kept here as a cross-check and is still printed in `summary.txt`. These are new numbers. They were worked out from Model A3's daily predictions saved by step 9 (5 runs) and Model A's frozen prediction file, on Model A's 751 test days (6 Aug 2024 to 26 Aug 2026), with the same 95% range method as the later steps. Each model is scored on its own question: Model A on the close in 5 days, Model A3 on which level is touched first. Both have three outcomes, so guessing scores 33.3% for both.
 
@@ -1005,10 +1008,10 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,863 | 774 | 206 | 883 | 0 |
-| `docs/decisions.md` | 493 | 92 | 63 | 336 | 2 |
+| `docs/results.md` | 1,873 | 780 | 207 | 886 | 0 |
+| `docs/decisions.md` | 497 | 92 | 63 | 340 | 2 |
 | `docs/method.md` | 232 | 23 | 29 | 179 | 1 |
-| `docs/progress.md` | 99 | 23 | 25 | 51 | 0 |
+| `docs/progress.md` | 102 | 23 | 27 | 52 | 0 |
 | `docs/failures.md` | 162 | 20 | 27 | 113 | 2 |
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
@@ -1017,11 +1020,11 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | `README.md` | 36 | 5 | 5 | 26 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,541 | 1,108 | 476 | 1,951 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 9,540 | 913 | 6,602 | 0 | 2,025 |
-| *Control: made-up numbers, 1 or 2 digits* | 11,706 | 0 | 0 | 11,665 | 41 |
+| **All docs** | 3,558 | 1,114 | 479 | 1,959 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 9,594 | 915 | 6,629 | 0 | 2,050 |
+| *Control: made-up numbers, 1 or 2 digits* | 11,754 | 0 | 0 | 11,713 | 41 |
 
-Code-made numbers read: 114,336, in 15,683 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 114,374, in 15,689 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.

@@ -9,3 +9,5 @@ Model A4's inputs,rise,16.15,13.98
 Model A4's inputs,fall,12.46,13.98
 "Model A4's inputs, no physics",rise,15.08,13.98
 "Model A4's inputs, no physics",fall,11.11,13.98
+Model A3's inputs (added after),rise,15.2,13.98
+Model A3's inputs (added after),fall,15.14,13.98

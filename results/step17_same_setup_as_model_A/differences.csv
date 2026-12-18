@@ -4,3 +4,4 @@ Model A4's inputs minus Model A,-1.76,-5.9,2.2,0 of 5,cannot be told apart
 Model A2's inputs minus Model B,4.28,0.9,8.0,5 of 5,ahead
 "Model A4's inputs minus Model A4's inputs, no physics",1.01,-2.3,4.1,3 of 5,cannot be told apart
 Model A minus Model B,3.01,0.2,6.5,5 of 5,ahead
+Model A3's inputs (added after) minus Model A2's inputs,-0.24,-4.3,4.2,1 of 5,cannot be told apart

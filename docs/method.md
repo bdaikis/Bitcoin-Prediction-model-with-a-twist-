@@ -545,5 +545,6 @@ From 17 Dec every number in a doc must come from code that was run ([decisions.m
 - **Why:** Models A2 and A4 were trained and scored differently from Model A (another label, retraining every 91 days, other test days), so their scores could not be compared fairly with Model A's.
 - **What is kept from Model A:** the data file `data/btc_daily.csv`, the label (the close 5 days later beyond ± 1.5 × ATR(14)), the 70 / 30 split by date (1,752 training days, 751 test days), one training run, and the forest (100 trees, depth 5, balanced).
 - **What changes:** only the inputs. Five versions: Model A, Model B, Model A2's inputs, Model A4's inputs, and Model A4's inputs without physics. Every input is worked out from the same file with the same formulas as before.
+- **Added after seeing the result:** Model A3's inputs (Model A2's inputs plus the nine event inputs of step 9), so the AI/news model can be compared the same way.
 - **Seeds:** 42, 1, 2, 3 and 4 for every version; scores are reported for seed 42 and as the average of the 5.
 - **Check in the script:** seed 42 reproduces the frozen Model A and Model B predictions on every test day.

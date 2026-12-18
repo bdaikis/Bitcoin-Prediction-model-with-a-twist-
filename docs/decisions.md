@@ -519,6 +519,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **Model A3's inputs:** Model A2's inputs plus the nine event inputs of step 9 (market mood, AI-scored news tone, world markets, Fed meeting days), built by the same code as in step 9, with the news one day late as before and blanks set to 0.
 - **Everything else is step 17's method.** Compared with Model A2's inputs, by the same rule: ahead or behind only if the 95% range leaves out zero.
 - **Labelled "added after seeing the result"** wherever it is reported. No model changes.
+- **Done (18 Dec):** Model A3's inputs scored 0.24 points below Model A2's inputs (−4.3 to +4.2), ahead on 1 of 5 seeds: cannot be told apart. Numbers in [results.md](results.md).
 
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 

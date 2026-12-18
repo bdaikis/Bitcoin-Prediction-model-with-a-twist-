@@ -1,6 +1,8 @@
 # Step 17 (exploratory, 18 Dec): Models A2 and A4's inputs, trained exactly like Model A.
 #
 # Plan frozen before running: docs/decisions.md, "Step 17" (commit 7eb808a).
+# Model A3's inputs were added after seeing the first result, so the AI/news model can sit in the same
+# graph (plan for that part written first, commit f273ff9). Its rows are marked "added after".
 # Everything is Model A's method: the same data file, label, days, one training run and forest.
 # Only the inputs change, so any difference in score comes from the inputs.
 #
@@ -63,6 +65,14 @@ df["Temperature"] = np.sqrt(gk_variance.rolling(14).mean())
 df["Rel_volume"] = np.log(df["Volume"] / df["Volume"].rolling(20).mean())
 df["Volume_trend"] = np.log(df["Volume"].rolling(5).mean() / df["Volume"].rolling(60).mean())
 
+# Model A3's nine event inputs (step 9's code: news one day late, blanks set to 0). Added after seeing the result.
+exec(open("scripts/news_diagnosis/model_tools.py").read().split("def walk_forward")[0])     # EVENT_INPUTS and event_inputs()
+events = event_inputs(df.index, pd.read_csv("data/fear_greed.csv", index_col="Date", parse_dates=True),
+                      pd.read_csv("data/macro_daily.csv", index_col="Date", parse_dates=True),
+                      pd.to_datetime(pd.read_csv("data/event_calendar.csv")["Date"]),
+                      pd.read_csv("data/news_sentiment_daily.csv", index_col="Date", parse_dates=True)).fillna(0.0)
+df = df.join(events)
+
 data = df.loc[days]
 split = int(len(data) * 0.7)                           # Model A's 70 / 30 split by date, never shuffled
 train, test = data.iloc[:split], data.iloc[split:]
@@ -76,6 +86,7 @@ VERSIONS = {
     "Model A2's inputs": TA + ["Velocity_log", "Acceleration_log", "Spring_Stretch", "Temperature"],
     "Model A4's inputs": TA + ["Velocity_log", "Acceleration_log", "Spring_Stretch", "Temperature", "Rel_volume", "Volume_trend"],
     "Model A4's inputs, no physics": TA + ["Rel_volume", "Volume_trend"],
+    "Model A3's inputs (added after)": TA + ["Velocity_log", "Acceleration_log", "Spring_Stretch", "Temperature"] + EVENT_INPUTS,
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -154,7 +165,8 @@ def verdict(low, high):
 
 rows = []
 for first, second in (("Model A2's inputs", "Model A"), ("Model A4's inputs", "Model A"),
-                      ("Model A2's inputs", "Model B"), ("Model A4's inputs", "Model A4's inputs, no physics"), ("Model A", "Model B")):
+                      ("Model A2's inputs", "Model B"), ("Model A4's inputs", "Model A4's inputs, no physics"), ("Model A", "Model B"),
+                      ("Model A3's inputs (added after)", "Model A2's inputs")):
     diff = per_seed[first].mean() - per_seed[second].mean()
     low, high = np.percentile(boots[first] - boots[second], [2.5, 97.5])
     ahead = int((per_seed[first] > per_seed[second]).sum())
