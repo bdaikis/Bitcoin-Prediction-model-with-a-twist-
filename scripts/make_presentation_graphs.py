@@ -54,6 +54,46 @@ def heading(fig, title, subtitle):
     fig.text(0.04, 0.895, subtitle, fontsize=10.5, color=SOFT, ha="left", va="top")
 
 
+# Plain-language description of every model named in the graphs, shown under each graph
+WHO = {
+    "Model A": "Dr. Raif's original model, presented on 8 Dec: RSI and MACD, plus 3 physics inputs (velocity, acceleration, spring stretch) in dollars. Trained once.",
+    "Model B": "Model A without its 3 physics inputs (RSI and MACD only). The project's original baseline.",
+    "Model A2": "The improved Model A: physics inputs without units, plus temperature (how much the price jiggles). Relearns every 91 days.",
+    "Model A3": "The AI/news model: Model A2 plus 9 inputs on market mood, AI-scored news tone, world markets and Fed meeting days.",
+    "Model A4": "Model A2 plus 2 trading-volume inputs, learning from 2015 instead of 2019.",
+    "no physics": "The same model with its physics inputs removed; everything else is identical. Used as the baseline.",
+    "+ 4 physics": "Two heat ratios (short- against longer-term temperature), squeeze (20-day range against ATR) and shock (biggest move in 5 days).",
+}
+KEY_LINE, KEY_GAP = 0.27, 0.42          # inches per key line, and the space kept for the footer below the key
+
+
+def add_key(fig, names):
+    # Makes the figure taller and writes one line per model under the plot ("who's who").
+    # Everything already drawn keeps its distance from the top, and the footer keeps its place at the bottom.
+    old_h = fig.get_size_inches()[1]
+    extra = KEY_GAP + KEY_LINE * (len(names) + 1)
+    new_h = old_h + extra
+    for ax in fig.axes:
+        box = ax.get_position()
+        ax.set_position([box.x0, (box.y0 * old_h + extra) / new_h, box.width, box.height * old_h / new_h])
+    for text in fig.texts:
+        x, y = text.get_position()
+        y_in = y * old_h
+        text.set_y(y_in / new_h if y_in < 0.3 else (y_in + extra) / new_h)          # the footer stays at the bottom
+    for legend in fig.legends:
+        anchor = legend.get_bbox_to_anchor()
+        x = anchor.x0 / (fig.dpi * fig.get_size_inches()[0])
+        y_in = anchor.y0 / fig.dpi
+        legend.set_bbox_to_anchor((x, (y_in + extra) / new_h), transform=fig.transFigure)
+    fig.set_size_inches(fig.get_size_inches()[0], new_h)
+    top = KEY_GAP + KEY_LINE * len(names)
+    fig.text(0.04, top / new_h, "Who's who", fontsize=10, fontweight="bold", color=INK, ha="left", va="bottom")
+    for i, name in enumerate(names):
+        y = (top - KEY_LINE * (i + 1)) / new_h
+        fig.text(0.04, y, name, fontsize=9.5, fontweight="bold", color=INK, ha="left", va="bottom")
+        fig.text(0.135, y, WHO[name], fontsize=9.5, color=SOFT, ha="left", va="bottom")
+
+
 def footer(fig, text):
     fig.text(0.04, 0.025, text, fontsize=8.5, color=SOFT, ha="left", va="bottom")
 
@@ -191,7 +231,8 @@ tidy(ax)
 handles = [plt.Line2D([], [], marker="o", color=BLUE, markersize=8, linewidth=2, label="the model"),
            plt.Line2D([], [], marker="o", color=ORANGE, markersize=8, linewidth=2, label="its baseline (named on the left)")]
 fig.legend(handles=handles, frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(0.035, 0.875), ncol=2, labelcolor=INK)
-footer(fig, "Model A3 is the AI/news model: Model A2 plus nine AI/news and event inputs. Model A asks a slightly different question (the close in 5 days). Exploratory.")
+footer(fig, "Model A asks a slightly different question from the others (where the price closes in 5 days, not which level is touched first). Exploratory, not official results.")
+add_key(fig, ["Model A", "Model B", "Model A2", "Model A3", "Model A4", "no physics"])
 fig.savefig(f"{OUT}/1_accuracy_vs_baseline.png", dpi=200)
 plt.close(fig)
 
@@ -220,6 +261,7 @@ ax.set_xlim(min(g[2][0] for g in gaps) - 1.2, max(g[2][1] for g in gaps) + 4.6)
 ax.set_xlabel("points of balanced accuracy gained by adding the physics inputs", color=SOFT, fontsize=10)
 tidy(ax)
 footer(fig, "Each pair is scored on its own held-out days. Models A2 and A4 share the same newest days, so their two results are not independent.")
+add_key(fig, ["Model A", "Model B", "Model A2", "Model A4", "no physics"])
 fig.savefig(f"{OUT}/2_what_physics_adds.png", dpi=200)
 plt.close(fig)
 
@@ -264,6 +306,7 @@ handles = [plt.Line2D([], [], marker="o", color=BLUE, markersize=8, linewidth=0,
            plt.Line2D([], [], color=GREY, linewidth=3, label="base rate: how often it happens anyway")]
 fig.legend(handles=handles, frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(0.035, 0.875), ncol=3, labelcolor=INK)
 footer(fig, "Models A2, A3 and A4: median of 5 runs on the 861 newest days; Model A3's baseline is Model A2. Models A and B: single runs on their 751 test days.")
+add_key(fig, ["Model A", "Model B", "Model A2", "Model A3", "Model A4", "no physics"])
 fig.savefig(f"{OUT}/3_precision_vs_base_rate.png", dpi=200)
 plt.close(fig)
 
@@ -273,7 +316,7 @@ plt.close(fig)
 SEEDS = [42, 1, 2, 3, 4]
 
 
-def extra_inputs_graph(file, title, subtitle, foot, rows, graph, source):
+def extra_inputs_graph(file, title, subtitle, foot, rows, graph, source, key):
     # rows: (label, the five runs' scores in the order of SEEDS, colour). The first row is the baseline.
     fig, ax = plt.subplots(figsize=(11, 4.3))
     fig.subplots_adjust(left=0.285, right=0.955, top=0.74, bottom=0.21)
@@ -297,6 +340,7 @@ def extra_inputs_graph(file, title, subtitle, foot, rows, graph, source):
     ax.set_xlabel("balanced accuracy, % (guessing scores 33.3%)", color=SOFT, fontsize=10)
     tidy(ax)
     footer(fig, foot)
+    add_key(fig, key)
     fig.savefig(f"{OUT}/{file}", dpi=200)
     plt.close(fig)
 
@@ -308,10 +352,10 @@ extra_inputs_graph(
     f"The AI/news model {news_verdict} Model A2",
     f"Balanced accuracy on the 861 newest days. Dots = runs; bar = the middle run. Difference of the averages: "
     f"{fmt(float(a3_minus_a2['point (mean of seeds)']), sign=True)} points ({fmt(float(a3_minus_a2['95% low']), sign=True)} to {fmt(float(a3_minus_a2['95% high']), sign=True)}).",
-    "Model A3 = Model A2 + market mood, AI-scored news tone, world markets and the Fed calendar; nothing else changes. Source: results/news_diagnosis/. Exploratory.",
+    "Nothing else changes between the two models. Source: results/news_diagnosis/. Exploratory.",
     [("Model A2\n(the baseline here)", a2_runs_new, BLUE),
      ("Model A3 = Model A2 + nine\nAI/news and event inputs", a3_runs_new, AQUA)],
-    "4 news model", "results/news_diagnosis/q1_per_seed.csv")
+    "4 news model", "results/news_diagnosis/q1_per_seed.csv", ["Model A2", "Model A3"])
 
 # Graph 5: the version with the most physics inputs
 start12, heat12 = search12.loc["0 start: Model A2's inputs, learning from 2015"], search12.loc["1 heat and squeeze"]
@@ -328,7 +372,7 @@ extra_inputs_graph(
     f"Test days {dev_days.group(1)} to {dev_days.group(2)}. They were looked at while building, so scores run higher than on new days. Source: results/ of step 12. Exploratory.",
     [(f"Model A2's inputs: {len(PHYSICS_A2)} physics inputs\n(the baseline here)", start_runs, BLUE),
      (f"+ {more_physics} more physics inputs: {most_physics} in all\n(heat ratios, squeeze and shock)", heat_runs, AQUA)],
-    "5 most physics", "results/step12_better_model/search_on_development_days.csv")
+    "5 most physics", "results/step12_better_model/search_on_development_days.csv", ["Model A2", "+ 4 physics"])
 
 pd.DataFrame(log).to_csv(f"{OUT}/numbers_behind_the_graphs.csv", index=False)
 summary = [

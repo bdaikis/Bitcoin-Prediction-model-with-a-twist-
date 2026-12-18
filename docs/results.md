@@ -882,6 +882,7 @@ Five graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentati
 
 - **Baselines:** for Models A, A2 and A4, the baseline is the same model without the physics inputs (Model B for Model A, the control for Models A2 and A4). For Model A3, the AI/news model, the baseline is Model A2: Model A3 is Model A2 plus nine AI/news and event inputs, so only one thing changes (decided 18 Dec, see [decisions.md](decisions.md)). In graph 5 the baseline is Model A2's inputs.
 - **Graph 2 is about physics only,** so Model A3 is not in it.
+- **Each graph has a "Who's who" key** under it: one plain-language line for every model it names (the text is in the script's `WHO` list).
 - **Model S1** is left out (asked for on 18 Dec). Its numbers stay in steps 13 to 16 above.
 
 | Graph | What it shows |
@@ -979,7 +980,7 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | *Control: made-up numbers, 3 digits or more* | 9,144 | 905 | 6,353 | 0 | 1,886 |
 | *Control: made-up numbers, 1 or 2 digits* | 11,388 | 0 | 0 | 11,352 | 36 |
 
-Code-made numbers read: 113,903, in 15,562 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 113,929, in 15,578 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.
