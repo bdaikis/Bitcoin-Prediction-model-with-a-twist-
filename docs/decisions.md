@@ -505,11 +505,14 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **No paper position:** like Model S1, the rule says nothing about direction.
 - **This does not change the main model.** Model A2 stays the demo's main model. R1 is not a candidate for "best model" on the strength of the demo; the demo is not used to choose models.
 
-### Model A is the baseline for Model A3 in the presentation graphs (decided 18 Dec)
+### Each graph's baseline changes only one thing (decided 18 Dec)
 
-- **What:** in the presentation graphs, Model A3 (the AI/news model) is compared with Model A, not with a copy of itself without physics. The other models keep the same model without the physics inputs as their baseline.
-- **Why:** chosen in the 18 Dec working session (who in the group made the call: *to confirm*). No copy of Model A3 without physics was ever run, and Model A was the 8 Dec model the group presented.
-- **How it is compared:** on Model A's 751 test days, which Model A3 also predicted. Each model is scored on its own question; a cross-check scores both on each question. Numbers are in [results.md](results.md).
+- **What:** in the presentation graphs, each model is compared with a baseline that differs from it in one thing only.
+  - Models A, A2 and A4: the same model without the physics inputs (Model B for Model A, the controls for A2 and A4).
+  - Model A3, the AI/news model: Model A2. Model A3 is Model A2 plus the nine AI/news and event inputs, and nothing else changes.
+  - The version with the most physics inputs: Model A2's inputs.
+- **Why:** if a model and its baseline differ in several ways, a gap between them cannot be pinned on any one change. Model A differs from Model A3 in five ways: the label, the history learned from, how often it retrains, the physics inputs, and the news inputs.
+- **History:** earlier on 18 Dec, Model A was made Model A3's baseline. It was switched back to Model A2 the same day, on the reason above. The Model A comparison is kept in [results.md](results.md) as a cross-check.
 
 ### Every number comes from code that was run (decided 17 Dec)
 

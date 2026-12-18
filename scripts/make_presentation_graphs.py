@@ -6,13 +6,14 @@
 #   1. accuracy_vs_baseline.png     each model and its baseline, against guessing
 #   2. what_physics_adds.png        model minus baseline, with the range luck allows
 #   3. precision_vs_base_rate.png   when a model calls a big move, how often is it right?
-#   4. news_model_vs_model_A.png    Model A3 (Model A2 + the AI/news and event inputs) against Model A
+#   4. news_model_vs_model_A2.png   Model A3 (Model A2 + the AI/news and event inputs) against Model A2
 #   5. most_physics_inputs_vs_model_A2.png   the version with the most physics inputs (8) against the one with 4
 #
 # "Baseline" means: for Models A, A2 and A4, the same model with the physics inputs removed (Model B for
 # Model A, and the "control" for Models A2 and A4). For Model A3, the AI/news model, the baseline is
-# Model A (the group's choice, 18 Dec), compared on the 751 days both have predictions. Graph 2 is about
-# physics only, so Model A3 is not in it. In graph 5 the baseline is Model A2's inputs.
+# Model A2: Model A3 is Model A2 plus the nine AI/news and event inputs, so only one thing changes
+# (decided 18 Dec). Graph 2 is about physics only, so Model A3 is not in it. In graph 5 the baseline
+# is Model A2's inputs. A comparison of Model A3 with Model A is kept in summary.txt as a cross-check.
 # Model S1 is left out of these graphs (asked for on 18 Dec); its numbers stay in docs/results.md, steps 13 to 16.
 #
 # Run from the repo's top folder:   python scripts/make_presentation_graphs.py
@@ -132,7 +133,17 @@ a3_boot = np.mean([[balanced_accuracy(a3_pred[seed][i], touch[i]) for i in idx] 
 a3_range = np.percentile(a3_boot, [2.5, 97.5])
 a3_gap, a3_gap_range = a3_score - score_a, np.percentile(a3_boot - boot["A"], [2.5, 97.5])
 a3_ahead = int(sum(run > score_a for run in a3_runs))
-# Cross-check: both models scored against the same question (each label in turn)
+# Model A3 and Model A2 on the 861 newest days (30 Jul 2024 to 12 Dec 2026): scored by the news diagnosis
+q1 = pd.read_csv(f"{R}/news_diagnosis/q1_per_seed.csv")
+q1 = q1[q1["block"] == "fair days"].set_index(["model", "seed"])
+q1_ranges = pd.read_csv(f"{R}/news_diagnosis/q1_bootstrap.csv")
+q1_ranges.columns = ["block", "model", "what"] + list(q1_ranges.columns[3:])
+q1_ranges = q1_ranges[q1_ranges["block"] == "fair days"].set_index(["model", "what"])
+a3_new, a2_new, a3_minus_a2 = q1_ranges.loc[("A3", "vs guessing 33.3%")], q1_ranges.loc[("A2", "vs guessing 33.3%")], q1_ranges.loc[("A3", "minus A2")]
+a3_runs_new = [q1.loc[("A3", seed), "balanced accuracy %"] for seed in SEEDS]
+a2_runs_new = [q1.loc[("A2", seed), "balanced accuracy %"] for seed in SEEDS]
+a3_ahead_a2 = int((np.array(a3_runs_new) > np.array(a2_runs_new)).sum())
+# Cross-check: Model A3 and Model A scored against the same question (each label in turn)
 same_question = {"which level is touched first": (balanced_accuracy(pred_a["predicted"].values, touch), float(np.mean([balanced_accuracy(a3_pred[s], touch) for s in SEEDS]))),
                  "where is the close in 5 days": (score_a, float(np.mean([balanced_accuracy(a3_pred[s], true) for s in SEEDS])))}
 # The search of step 12: Model A2's inputs, and the same with four more physics inputs ("heat and squeeze")
@@ -143,7 +154,8 @@ PHYSICS_A2 = ["Velocity_log", "Acceleration_log", "Spring_Stretch", "Temperature
 pairs = [   # name, days, guessing, model (score, low, high), baseline (score, low, high), source
     ("Model A  vs  Model B (no physics)", "751 test days", 100 / 3, (score_a, *range_a), (score_b, *range_b), "worked out here from results/predictions_A.csv and predictions_B.csv"),
     ("Model A2  vs  no physics", "861 newest days", 100 / 3, (float(s11.iloc[0, 0]), *low_high(s11.iloc[0, 1])), (float(s11.iloc[1, 0]), *low_high(s11.iloc[1, 1])), "results/step11_prediction_quality/against_guessing.csv"),
-    ("Model A3  vs  Model A", "751 shared days", 100 / 3, (a3_score, *a3_range), (score_a, *range_a), "worked out here from results/step9_events_and_ai/model_signals.csv and predictions_A.csv"),
+    ("Model A3  vs  Model A2", "861 newest days", 100 / 3, (float(a3_new["point (mean of seeds)"]), float(a3_new["95% low"]), float(a3_new["95% high"])),
+     (float(a2_new["point (mean of seeds)"]), float(a2_new["95% low"]), float(a2_new["95% high"])), "results/news_diagnosis/q1_bootstrap.csv"),
     ("Model A4  vs  no physics", "861 newest days", 100 / 3, (float(s12.iloc[0, 0]), *low_high(s12.iloc[0, 1])), (float(s12.iloc[1, 0]), *low_high(s12.iloc[1, 1])), "results/step12_better_model/kept_back_against_guessing.csv"),
 ]
 for name, days, guess, model, base, source in pairs:
@@ -179,7 +191,7 @@ tidy(ax)
 handles = [plt.Line2D([], [], marker="o", color=BLUE, markersize=8, linewidth=2, label="the model"),
            plt.Line2D([], [], marker="o", color=ORANGE, markersize=8, linewidth=2, label="its baseline (named on the left)")]
 fig.legend(handles=handles, frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(0.035, 0.875), ncol=2, labelcolor=INK)
-footer(fig, "Model A3 is the AI/news model; Model A asks a slightly different question (the close in 5 days, not the first level touched). Exploratory, not official results.")
+footer(fig, "Model A3 is the AI/news model: Model A2 plus nine AI/news and event inputs. Model A asks a slightly different question (the close in 5 days). Exploratory.")
 fig.savefig(f"{OUT}/1_accuracy_vs_baseline.png", dpi=200)
 plt.close(fig)
 
@@ -220,8 +232,8 @@ calls = [   # label, model precision, baseline precision, base rate, source
     ("Model A says “strong sell”", precision(pred_a["predicted"].values, -1), precision(pred_b["predicted"].values, -1), base_ab[-1], "frozen prediction files"),
     ("Model A2 says “big rise”", m11.loc["A2", "big rise: precision %"], m11.loc["control", "big rise: precision %"], b11["big rise %"], "results/step11_prediction_quality/"),
     ("Model A2 says “big fall”", m11.loc["A2", "big fall: precision %"], m11.loc["control", "big fall: precision %"], b11["big fall %"], "results/step11_prediction_quality/"),
-    ("Model A3 says “big rise”", float(np.median([precision(a3_pred[s], 1, touch) for s in SEEDS])), None, 100 * (touch == 1).mean(), "step 9's saved predictions, on Model A's 751 days"),
-    ("Model A3 says “big fall”", float(np.median([precision(a3_pred[s], -1, touch) for s in SEEDS])), None, 100 * (touch == -1).mean(), "step 9's saved predictions, on Model A's 751 days"),
+    ("Model A3 says “big rise”", q1.loc["A3", "big rise: precision %"].median(), q1.loc["A2", "big rise: precision %"].median(), b11["big rise %"], "results/news_diagnosis/q1_per_seed.csv"),
+    ("Model A3 says “big fall”", q1.loc["A3", "big fall: precision %"].median(), q1.loc["A2", "big fall: precision %"].median(), b11["big fall %"], "results/news_diagnosis/q1_per_seed.csv"),
     ("Model A4 says “big rise”", m12.loc["big rise: precision %", "Model A4"], m12.loc["big rise: precision %", "Control (no physics)"], b11["big rise %"], "results/step12_better_model/scores_median.csv"),
     ("Model A4 says “big fall”", m12.loc["big fall: precision %", "Model A4"], m12.loc["big fall: precision %", "Control (no physics)"], b11["big fall %"], "results/step12_better_model/scores_median.csv"),
 ]
@@ -233,7 +245,7 @@ heading(fig, f"Precision: {above} of {len(calls)} kinds of call beat the base ra
         "When the model says a big move is coming, how often is it right? The base rate is how often that move happens anyway.")
 for y, (label, model, base, base_rate, source) in enumerate(calls):
     ax.plot([base_rate] * 2, [y - 0.3, y + 0.3], color=GREY, linewidth=3, solid_capstyle="round")
-    if base is not None:                                        # Model A3's baseline, Model A, is in the first two rows
+    if base is not None:
         ax.plot([min(model, base), max(model, base)], [y, y], color=GRID, linewidth=2, zorder=1)
         ax.plot(base, y, "o", color=ORANGE, markersize=9, markeredgecolor="white", markeredgewidth=1.5, zorder=3)
     ax.plot(model, y, "o", color=BLUE, markersize=10, markeredgecolor="white", markeredgewidth=1.5, zorder=4)
@@ -248,10 +260,10 @@ ax.set_xlim(min(shown) - 2, max(shown) + 9)
 ax.set_xlabel("how often the call was right, %", color=SOFT, fontsize=10)
 tidy(ax)
 handles = [plt.Line2D([], [], marker="o", color=BLUE, markersize=8, linewidth=0, label="the model"),
-           plt.Line2D([], [], marker="o", color=ORANGE, markersize=8, linewidth=0, label="baseline: the same model without physics"),
+           plt.Line2D([], [], marker="o", color=ORANGE, markersize=8, linewidth=0, label="its baseline (as in graph 1)"),
            plt.Line2D([], [], color=GREY, linewidth=3, label="base rate: how often it happens anyway")]
 fig.legend(handles=handles, frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(0.035, 0.875), ncol=3, labelcolor=INK)
-footer(fig, "Models A, B and A3: Model A's 751 test days (A3: median of 5 runs; its baseline, Model A, is the first two rows). Models A2 and A4: median of 5 runs on 861 newest days.")
+footer(fig, "Models A2, A3 and A4: median of 5 runs on the 861 newest days; Model A3's baseline is Model A2. Models A and B: single runs on their 751 test days.")
 fig.savefig(f"{OUT}/3_precision_vs_base_rate.png", dpi=200)
 plt.close(fig)
 
@@ -289,17 +301,17 @@ def extra_inputs_graph(file, title, subtitle, foot, rows, graph, source):
     plt.close(fig)
 
 
-# Graph 4: the AI/news model against Model A
-news_verdict = "did not beat" if np.median(a3_runs) <= score_a or a3_ahead < 4 else "beat"
+# Graph 4: the AI/news model against Model A2
+news_verdict = "did not beat" if np.median(a3_runs_new) <= np.median(a2_runs_new) or a3_ahead_a2 < 4 else "beat"
 extra_inputs_graph(
-    "4_news_model_vs_model_A.png",
-    f"The AI/news model {news_verdict} Model A",
-    f"Balanced accuracy on the 751 days both models predicted. Dots = runs; bar = the middle run. Difference of the averages: "
-    f"{fmt(a3_gap, sign=True)} points ({fmt(a3_gap_range[0], sign=True)} to {fmt(a3_gap_range[1], sign=True)}).",
-    "Model A3 = Model A2 + market mood, AI-scored news tone, world markets and the Fed calendar. Each model is scored on its own question. Exploratory.",
-    [("Model A\n(the baseline here, 1 run)", [score_a], BLUE),
-     ("Model A3 = Model A2 + nine\nAI/news and event inputs", a3_runs, AQUA)],
-    "4 news model", "results/step9_events_and_ai/model_signals.csv and results/predictions_A.csv")
+    "4_news_model_vs_model_A2.png",
+    f"The AI/news model {news_verdict} Model A2",
+    f"Balanced accuracy on the 861 newest days. Dots = runs; bar = the middle run. Difference of the averages: "
+    f"{fmt(float(a3_minus_a2['point (mean of seeds)']), sign=True)} points ({fmt(float(a3_minus_a2['95% low']), sign=True)} to {fmt(float(a3_minus_a2['95% high']), sign=True)}).",
+    "Model A3 = Model A2 + market mood, AI-scored news tone, world markets and the Fed calendar; nothing else changes. Source: results/news_diagnosis/. Exploratory.",
+    [("Model A2\n(the baseline here)", a2_runs_new, BLUE),
+     ("Model A3 = Model A2 + nine\nAI/news and event inputs", a3_runs_new, AQUA)],
+    "4 news model", "results/news_diagnosis/q1_per_seed.csv")
 
 # Graph 5: the version with the most physics inputs
 start12, heat12 = search12.loc["0 start: Model A2's inputs, learning from 2015"], search12.loc["1 heat and squeeze"]
@@ -326,7 +338,10 @@ summary = [
     f"physics gaps whose 95% range clears zero: {clear} of {len(gaps)}",
     f"kinds of call with precision above the base rate: {above} of {len(calls)}; the largest margin is {fmt(margin)} points",
     f"models whose 95% range is wholly above guessing: {above_guess} of {len(pairs)}",
-    f"Model A3 on Model A's 751 test days: balanced accuracy {fmt(a3_score, 2)}% (average of 5 runs; {fmt(a3_range[0])}% to {fmt(a3_range[1])}%) against Model A's {fmt(score_a, 2)}%; "
+    f"Model A3 against its baseline, Model A2, on the 861 newest days: {fmt(float(a3_new['point (mean of seeds)']), 2)}% and {fmt(float(a2_new['point (mean of seeds)']), 2)}% (averages of 5 runs); "
+    f"medians {fmt(np.median(a3_runs_new))}% and {fmt(np.median(a2_runs_new))}%; difference {fmt(float(a3_minus_a2['point (mean of seeds)']), 2, sign=True)} points "
+    f"({fmt(float(a3_minus_a2['95% low']), sign=True)} to {fmt(float(a3_minus_a2['95% high']), sign=True)}); Model A3 ahead on {a3_ahead_a2} of {len(SEEDS)} runs",
+    f"cross-check, Model A3 on Model A's 751 test days: balanced accuracy {fmt(a3_score, 2)}% (average of 5 runs; {fmt(a3_range[0])}% to {fmt(a3_range[1])}%) against Model A's {fmt(score_a, 2)}%; "
     f"difference {fmt(a3_gap, 2, sign=True)} points ({fmt(a3_gap_range[0], sign=True)} to {fmt(a3_gap_range[1], sign=True)}); Model A3 ahead on {a3_ahead} of {len(SEEDS)} runs",
     "cross-check, both models on the same question (Model A, then Model A3 average of 5 runs): "
     + "; ".join(f"{q}: {fmt(a, 2)}% and {fmt(b, 2)}%" for q, (a, b) in same_question.items()),

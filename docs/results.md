@@ -880,19 +880,19 @@ From `notebooks/step16_noise_range_for_model_S1.ipynb`, run on 18 Dec. Bitcoin o
 
 Five graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentation_graphs.py`. Nothing was retrained: the numbers come from saved result files and saved daily predictions. Every number drawn is listed in `numbers_behind_the_graphs.csv`, and the counts below are in `summary.txt`.
 
-- **Baselines:** for Models A, A2 and A4, the baseline is the same model without the physics inputs (Model B for Model A, the control for Models A2 and A4). For Model A3, the AI/news model, the baseline is Model A (decided 18 Dec, see [decisions.md](decisions.md)). In graph 5 the baseline is Model A2's inputs.
+- **Baselines:** for Models A, A2 and A4, the baseline is the same model without the physics inputs (Model B for Model A, the control for Models A2 and A4). For Model A3, the AI/news model, the baseline is Model A2: Model A3 is Model A2 plus nine AI/news and event inputs, so only one thing changes (decided 18 Dec, see [decisions.md](decisions.md)). In graph 5 the baseline is Model A2's inputs.
 - **Graph 2 is about physics only,** so Model A3 is not in it.
 - **Model S1** is left out (asked for on 18 Dec). Its numbers stay in steps 13 to 16 above.
 
 | Graph | What it shows |
 | --- | --- |
-| `1_accuracy_vs_baseline.png` | Balanced accuracy of Models A, A2, A3 and A4, each beside its baseline, with 95% ranges and the guessing line. 3 of 4 score above their baseline; no model's range is wholly above guessing (0 of 4) |
+| `1_accuracy_vs_baseline.png` | Balanced accuracy of Models A, A2, A3 and A4, each beside its baseline, with 95% ranges and the guessing line. 3 of 4 score above their baseline (Model A3 does not); no model's range is wholly above guessing (0 of 4) |
 | `2_what_physics_adds.png` | Model minus baseline, in points, with the 95% range. The range clears zero in 2 of 3 models |
-| `3_precision_vs_base_rate.png` | How often each kind of call was right, beside the base rate. 5 of 8 kinds of call are above the base rate; the largest margin is 1.6 points |
-| `4_news_model_vs_model_A.png` | Model A3 against Model A on the 751 days both predicted (see below) |
+| `3_precision_vs_base_rate.png` | How often each kind of call was right, beside its baseline and the base rate. 4 of 8 kinds of call are above the base rate; the largest margin is 1.6 points |
+| `4_news_model_vs_model_A2.png` | Model A3 against Model A2 on the 861 newest days, run by run: medians 33.1% against 33.7%; Model A3 is ahead on 0 of 5 runs. Difference of the averages −0.50 points (−4.4 to +3.6), from the news diagnosis |
 | `5_most_physics_inputs_vs_model_A2.png` | The version with the most physics inputs against Model A2's inputs, run by run (see below) |
 
-**Model A3 against Model A (cross-check, not official).** These are new numbers. They were worked out from Model A3's daily predictions saved by step 9 (5 runs) and Model A's frozen prediction file, on Model A's 751 test days (6 Aug 2024 to 26 Aug 2026), with the same 95% range method as the later steps. Each model is scored on its own question: Model A on the close in 5 days, Model A3 on which level is touched first. Both have three outcomes, so guessing scores 33.3% for both.
+**Model A3 against Model A (cross-check, not official).** For a short time on 18 Dec, Model A was Model A3's baseline in these graphs. It was switched back to Model A2 the same day, because Model A differs from Model A3 in several ways at once. The comparison is kept here as a cross-check and is still printed in `summary.txt`. These are new numbers. They were worked out from Model A3's daily predictions saved by step 9 (5 runs) and Model A's frozen prediction file, on Model A's 751 test days (6 Aug 2024 to 26 Aug 2026), with the same 95% range method as the later steps. Each model is scored on its own question: Model A on the close in 5 days, Model A3 on which level is touched first. Both have three outcomes, so guessing scores 33.3% for both.
 
 | | Model A (baseline) | Model A3 (AI/news) | Model A3 minus Model A |
 | --- | --- | --- | --- |
@@ -914,7 +914,7 @@ Five graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentati
 
 **How to read it:** Model A scores above Model B, but the range of the difference includes zero, and both models' ranges include guessing. So on the 8 Dec models alone, the physics inputs cannot be told apart from luck.
 
-**Say this when showing the graphs:** Models A2 and A4 are scored on the same 861 newest days, and Model A3 on Model A's 751 days, which lie inside them. Those days have been used more than once, so the results are not independent.
+**Say this when showing the graphs:** Models A2, A3 and A4 are scored on the same 861 newest days, and those days have been used more than once, so their results are not independent.
 
 ## Two method checks, re-run with saved code (18 Dec; checks, not results)
 
@@ -963,8 +963,8 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,773 | 727 | 200 | 846 | 0 |
-| `docs/decisions.md` | 476 | 88 | 60 | 326 | 2 |
+| `docs/results.md` | 1,777 | 730 | 198 | 849 | 0 |
+| `docs/decisions.md` | 475 | 88 | 59 | 326 | 2 |
 | `docs/method.md` | 221 | 21 | 28 | 171 | 1 |
 | `docs/progress.md` | 95 | 21 | 24 | 50 | 0 |
 | `docs/failures.md` | 162 | 20 | 27 | 113 | 2 |
@@ -975,11 +975,11 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | `README.md` | 36 | 5 | 5 | 26 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,419 | 1,053 | 465 | 1,895 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 9,144 | 904 | 6,349 | 0 | 1,891 |
-| *Control: made-up numbers, 1 or 2 digits* | 11,370 | 0 | 0 | 11,334 | 36 |
+| **All docs** | 3,422 | 1,056 | 462 | 1,898 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 9,144 | 905 | 6,353 | 0 | 1,886 |
+| *Control: made-up numbers, 1 or 2 digits* | 11,388 | 0 | 0 | 11,352 | 36 |
 
-Code-made numbers read: 113,891, in 15,559 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 113,903, in 15,562 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.
