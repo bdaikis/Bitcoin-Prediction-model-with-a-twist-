@@ -126,6 +126,7 @@ The nine news and market inputs together took 42% of the importance. So the fore
 - **The prediction score did not change.** The gap is −0.5 points, with a 95% range of −4.4 to +3.6. Both models are at guessing level.
 - **The trading result fell, but not because of news.** Replacing the nine inputs with nine columns of slowly changing random numbers left $1.72 to $2.43, much the same.
 - **So Model A3 was dropped.** Model A2 is the model in the live demo.
+- **Against 30 sets of random columns (step 16),** the AI news tone landed in the middle: 14 sets scored below it and 16 above. So it did what random numbers do.
 - **The same inputs were tried on Model S1's question** ("is a big move coming?") on 18 Dec, step 14. They did not help there either: the copy with all nine scored 51.96% on the development days against 53.40% for Model S1 alone.
 - **Why daily news does not help:** the tone of the headlines follows the price. It describes what just happened. The full story is in [why_news_did_not_help.md](why_news_did_not_help.md).
 

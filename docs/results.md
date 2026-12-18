@@ -836,11 +836,45 @@ A tree is normally offered only a few inputs at each yes/no question (the square
 - **The news copy did not catch up.** It was behind Model S1 by 1.44, 2.32 and 1.88 points, and behind on all 5 seeds at every setting.
 - **So the news copy's gap is not dilution.** If the news columns only crowded out the useful inputs, the gap would shrink as more inputs are offered. It did not.
 - **Dilution itself is small:** nine random columns cost a few tenths of a point on average, and least with every input offered.
-- **The news and event inputs cost more than random columns** *(added after seeing the result)*. At every setting the news copy's median was below all three random-column copies. A random-column copy was ahead in 42 of 45 seed-by-seed comparisons. The same three sets of random columns are used at every setting, so this is a strong hint, not proof.
+- **The news and event inputs cost more than random columns** *(added after seeing the result)*. At every setting the news copy's median was below all three random-column copies. A random-column copy was ahead in 42 of 45 seed-by-seed comparisons. The same three sets of random columns are used at every setting, so this is a hint, not proof. **Step 16 then tested it with 30 sets, and it did not hold for the news inputs as a whole** (see below).
 - **Check:** at the standard setting all 25 runs reproduce step 14's scores exactly.
 - **The kept-back days were not opened.** Model S1 keeps its standard setting.
 
-**How to describe it:** showing every tree every input does not help, and the news inputs do not fail because they are crowded out or crowd others out. They seem to mislead the forest a little more than random numbers do.
+**How to describe it:** showing every tree every input does not help, and the news inputs do not fail because they are crowded out or crowd others out. Whether they do more harm than random numbers was left open here; step 16 found that, as a whole, they do not clearly do so.
+
+## Step 16: how far do random columns move Model S1? (exploratory)
+
+From `notebooks/step16_noise_range_for_model_S1.ipynb`, run on 18 Dec. Bitcoin only, development days only (31 Jan 2021 – 29 Jul 2024, 1,276 days). The kinds of random column, the number of sets and the rule were pushed first ([decisions.md](decisions.md), commit `456fc5c`). 750 runs: 30 sets of random columns of each kind and width, added to Model S1, 5 seeds each.
+
+**What random columns do to Model S1** (each set's median of 5 seeds, minus Model S1's 53.40%):
+
+| Kind of random column | Columns | Lowest | Middle | Highest | Average | Sets above Model S1 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Slow (as in steps 13 to 15) | 2 | −1.61 | −0.37 | +1.00 | −0.38 | 7 of 30 |
+| Slow | 6 | −2.21 | −0.21 | +3.25 | −0.11 | 13 of 30 |
+| Slow | 9 | −1.71 | −0.64 | +0.73 | −0.55 | 6 of 30 |
+| Very slow (like the news tone) | 6 | −2.02 | −0.35 | +1.69 | −0.22 | 11 of 30 |
+| Very slow | 9 | −2.67 | −0.54 | +1.08 | −0.53 | 11 of 30 |
+
+**Where each step 14 family falls among them.** The rule: "worse than random columns" if at most 1 of the 30 sets scores below it; for 6 or 9 inputs, against both kinds.
+
+| Family added to Model S1 | Against Model S1 | Sets below it, slow kind | Sets below it, very slow kind | Verdict |
+| --- | --- | --- | --- | --- |
+| All nine of Model A3's event inputs | −1.44 | 1 of 30 | 5 of 30 | no different from random columns |
+| News tone (FinBERT), 2 inputs | −0.40 | 14 of 30 | not run at this width | no different |
+| News attention, 2 inputs | −0.81 | 8 of 30 | not run | no different |
+| Mood and markets, 6 inputs | −1.66 | 1 of 30 | 1 of 30 | **worse than random columns** |
+| Fed calendar, 2 inputs | 0.00 | 23 of 30 | not run | no different |
+
+- **The AI news tone behaves like random numbers:** 14 random sets scored below it and 16 above.
+- **The copy with all nine inputs is at the low end, not clearly beyond it.** Against very slow random columns, 5 of 30 sets scored lower still.
+- **"Mood and markets" is the one family that came out worse,** against both kinds. Five families were compared, so one in a tail is not surprising: a lead, not a proven harm.
+- **Random columns cost a little on average** (0.1 to 0.6 points) and scatter widely, from 2.67 points below Model S1 to 3.25 above.
+- **This corrects step 15's hint.** Three sets of random columns were too few: the news inputs as a whole are not shown to do more harm than random numbers.
+- **Checks:** sets 1 to 3 of the slow kind reproduce step 14's nine noise controls exactly (45 runs); one set trained again gives exactly its saved score.
+- **No model changes, and the kept-back days were not opened.**
+
+**How to describe it:** on these days, adding the AI news tone to Model S1 did what adding random numbers does. Adding all nine news and event inputs lowered it by about as much as the unluckier sets of random numbers do.
 
 ## Two method checks, re-run with saved code (18 Dec; checks, not results)
 
@@ -889,23 +923,23 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,678 | 699 | 186 | 793 | 0 |
-| `docs/decisions.md` | 463 | 86 | 60 | 315 | 2 |
-| `docs/method.md` | 216 | 21 | 28 | 166 | 1 |
-| `docs/progress.md` | 91 | 21 | 22 | 48 | 0 |
-| `docs/failures.md` | 161 | 20 | 27 | 112 | 2 |
+| `docs/results.md` | 1,734 | 710 | 191 | 833 | 0 |
+| `docs/decisions.md` | 475 | 88 | 59 | 326 | 2 |
+| `docs/method.md` | 221 | 21 | 28 | 171 | 1 |
+| `docs/progress.md` | 94 | 21 | 23 | 50 | 0 |
+| `docs/failures.md` | 162 | 20 | 27 | 113 | 2 |
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
-| `docs/how_model_A3_works.md` | 103 | 9 | 39 | 55 | 0 |
+| `docs/how_model_A3_works.md` | 106 | 9 | 39 | 58 | 0 |
 | `docs/people.md` | 8 | 3 | 2 | 3 | 0 |
-| `README.md` | 35 | 5 | 5 | 25 | 0 |
+| `README.md` | 36 | 5 | 5 | 26 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,297 | 1,023 | 449 | 1,819 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 8,868 | 899 | 6,079 | 0 | 1,890 |
-| *Control: made-up numbers, 1 or 2 digits* | 10,914 | 0 | 0 | 10,885 | 29 |
+| **All docs** | 3,378 | 1,036 | 454 | 1,882 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 8,976 | 902 | 6,207 | 0 | 1,867 |
+| *Control: made-up numbers, 1 or 2 digits* | 11,292 | 0 | 0 | 11,257 | 35 |
 
-Code-made numbers read: 92,415, in 14,083 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 113,273, in 15,352 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.

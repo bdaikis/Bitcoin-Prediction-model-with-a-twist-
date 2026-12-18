@@ -526,3 +526,14 @@ From 17 Dec every number in a doc must come from code that was run ([decisions.m
 - **The rules** for "better" are the usual ones: a higher median and ahead on at least 4 of 5 seeds; the news copy must also be above all three random-column copies.
 - **Dilution test.** If extra columns hurt only by crowding out useful inputs, the gap to Model S1 should shrink as more inputs are offered.
 - **Checks in the notebook:** the standard setting reproduces step 14's scores exactly; one run trained again gives exactly its saved score.
+
+## 30. Step 16: the range of the noise control (18 Dec)
+
+`notebooks/step16_noise_range_for_model_S1.ipynb` (exploratory; plan frozen first in [decisions.md](decisions.md); numbers in [results.md](results.md)).
+
+- **Why:** steps 13 to 15 used three sets of random columns as the noise control. Three cannot show how widely random columns scatter.
+- **What is run:** Model S1 plus random columns, 30 sets of each kind and width, 5 seeds each, on the development days.
+- **Two kinds of random column.** *Slow:* each day is 0.9 × the day before plus a fresh random step (the kind used before). *Very slow:* 0.96 × the day before, which changes about as slowly as the news tone, the fear index and the market inputs do.
+- **The rule:** a family from step 14 is "worse than random columns" if at most 1 of the 30 sets scores below it, and "better" if at most 1 scores above it. Families with 6 or 9 inputs must get the same verdict against both kinds.
+- **Checks in the notebook:** sets 1 to 3 of the slow kind reproduce step 14's noise controls exactly; one set trained again gives exactly its saved score.
+- **Note for later steps:** a noise control should have enough sets to show its own spread, and should be about as slow as the inputs it stands in for.

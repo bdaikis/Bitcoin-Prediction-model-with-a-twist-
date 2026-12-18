@@ -1,0 +1,8 @@
+family,kind of random column,inputs,its median,against Model S1,sets scoring below it,sets scoring above it,against this kind,VERDICT
+all nine of Model A3's event inputs,"slow (0.9, as in steps 13 to 15)",9,51.9564,-1.4406,1 of 30,29 of 30,worse,no different from random columns
+all nine of Model A3's event inputs,"very slow (0.96, like the news tone)",9,51.9564,-1.4406,5 of 30,25 of 30,no different,no different from random columns
+news tone (FinBERT),"slow (0.9, as in steps 13 to 15)",2,52.9995,-0.3976,14 of 30,16 of 30,no different,no different from random columns
+news attention,"slow (0.9, as in steps 13 to 15)",2,52.5828,-0.8143,8 of 30,22 of 30,no different,no different from random columns
+mood and markets,"slow (0.9, as in steps 13 to 15)",6,51.7324,-1.6647,1 of 30,29 of 30,worse,worse than random columns
+mood and markets,"very slow (0.96, like the news tone)",6,51.7324,-1.6647,1 of 30,29 of 30,worse,worse than random columns
+Fed calendar,"slow (0.9, as in steps 13 to 15)",2,53.3971,0.0,23 of 30,7 of 30,no different,no different from random columns

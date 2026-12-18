@@ -1,0 +1,10 @@
+STEP 16: how far do random columns move Model S1?
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit 456fc5c.
+Notebook:      notebooks/step16_noise_range_for_model_S1.ipynb
+Data:          as step 14 (Bitcoin only)
+Question:      "swing or not?"; development days 2021-01-31 to 2024-07-29 (1276 days); the kept-back days were not opened
+Forest:        Model S1's standard forest; seeds [42, 1, 2, 3, 4]; learns from 2020-02-01
+Random columns: {'slow (0.9, as in steps 13 to 15)': {'keep': 0.9, 'seed_base': 1000, 'widths': [2, 6, 9]}, 'very slow (0.96, like the news tone)': {'keep': 0.96, 'seed_base': 2000, 'widths': [6, 9]}}; 30 sets of each kind and width
+Rule:          a family is "worse" if at most 1 of the 30 sets scores below it, "better" if at most 1 scores above it; both kinds must agree
+Verdicts:      {"all nine of Model A3's event inputs": 'no different from random columns', 'news tone (FinBERT)': 'no different from random columns', 'news attention': 'no different from random columns', 'mood and markets': 'worse than random columns', 'Fed calendar': 'no different from random columns'}
+Versions:      pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 18 Dec | Step 16 run (plan frozen first): 30 sets of random columns of each kind and width were added to Model S1, 750 runs in all. The AI news tone landed in the middle of the random sets, and the copy with all nine news inputs at their low end but not beyond. Only "mood and markets" came out worse than random columns. Step 15's hint that news does more harm than random numbers is withdrawn. | `notebooks/step16_noise_range_for_model_S1.ipynb`, [results.md](results.md) |
 | 18 Dec | A second, focused slide deck made for presenting the findings to a general audience: the two versions of Model S1, without and with the AI news inputs, told mostly in charts. The first deck (the full story) is unchanged. | [Model S1 deck](https://claude.ai/artifact/Con9tnuqvDXdNM14JrPtWp) (private until shared) |
 | 18 Dec | Plan for step 16 frozen before running: 30 sets of random columns of each kind and width are added to Model S1, to see where the news and event families fall among them. Development days only. | [decisions.md](decisions.md) |
 | 18 Dec | Step 15 run (plan frozen first): each tree was offered more inputs at every question (half, then all). Model S1 did best with the standard few. The news copy stayed behind at every setting, and behind every random-column copy, so its gap is not a crowding-out effect. The kept-back days were not opened. | `notebooks/step15_inputs_offered_per_question.ipynb`, [results.md](results.md) |

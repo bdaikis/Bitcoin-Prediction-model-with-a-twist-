@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 18 Dec | A hint from three sets of random columns did not survive thirty | Method | Tested the same day (step 16); the hint is withdrawn for the news inputs as a whole and the docs say so |
 | 18 Dec | News and event inputs did not help the "swing or not?" question either; random columns scored higher | Method | Reported as a negative result; Model S1 unchanged; the kept-back days were not opened |
 | 18 Dec | A check that was never saved could not be reproduced: "2% false alarms" became 8 and 7 of 120 when run again | Method | The saved re-run replaces the old sentence; the difference is stated, not explained away |
 | 17 Dec | An audit of the docs found rounding slips, sentences wider than their tables, and a few numbers with no code behind them | Documentation | Corrected; two checks marked *to confirm*, then re-run from saved code on 18 Dec; every number now has to come from code |
@@ -47,6 +48,14 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 18 Dec: a hint from three sets of random columns did not survive thirty
+
+- **What happened:** in steps 14 and 15 the copy of Model S1 with the news inputs scored below all three copies fed random columns, at every setting tried. That looked like evidence that the news inputs do more harm than random numbers, and it was written up as a "strong hint".
+- **What step 16 found:** with 30 sets of random columns, and a second, slower kind that is a fairer match for news inputs, the copy with all nine inputs sat at the low end of the random sets but not beyond them. The AI news tone sat in the middle. Only one family of six inputs came out worse.
+- **Why the hint misled:** three sets say little about the range of thirty, and the same three were reused at every setting, so "below all three, three times" was one observation counted three times.
+- **What we did:** ran the proper check the same day, withdrew the hint for the news inputs as a whole, and corrected the step 15 text.
+- **Lesson:** a control needs enough repeats to show its own spread. And the same control reused is not new evidence.
 
 ### 18 Dec: news and event inputs did not help the "swing or not?" question either
 
