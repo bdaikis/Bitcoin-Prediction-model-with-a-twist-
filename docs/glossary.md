@@ -1,6 +1,6 @@
 # Glossary
 
-Plain-language meanings of the terms used in this project, in alphabetical order. *Last updated: 17 Dec 2026.* Add a term whenever someone in the group has to ask what one means.
+Plain-language meanings of the terms used in this project, in alphabetical order. *Last updated: 18 Dec 2026.* Add a term whenever someone in the group has to ask what one means.
 
 | Term | What it means | Where it matters here |
 | --- | --- | --- |
@@ -24,7 +24,9 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Development days / kept-back days** | Development days are used to choose what goes into a model. Kept-back days are left alone until the model is finished, then used once to score it. | Step 12: development Apr 2016 – Jul 2024; kept back 30 Jul 2024 – 12 Dec 2026. |
 | **Dimensional analysis** | Checking the units of a quantity. Here: double every price and see if the column changes. If it does, it has units. | Used to sort the pandas-ta indicators. |
 | **Dimensionless** | Having no units: a ratio or a percentage. It means the same at any price level. | RSI and Spring_Stretch are dimensionless; Velocity, Acceleration and MACD are in dollars and drift. |
+| **Double rounding** | Rounding a number that was already rounded. −86.499 rounds to −86, but printed first as −86.50 and rounded again it becomes −87. Always round from the longest value. | The 17 Dec audit found this in several places ([failures.md](failures.md)). |
 | **Exploratory** | Results from trying ideas, not from the agreed plan. Useful as leads, not as findings. | The experiments notebook. |
+| **False alarm (false positive)** | A test saying "something is there" when nothing is. A test with a 5% threshold should do this about 5 times in 100. | The luck check gave 8 and 7 false alarms in 120 made-up worlds; 6 would be 5% ([results.md](results.md)). |
 | **Fat tails** | Big moves happen more often than a bell curve (Gaussian) predicts. | 5-day moves bigger than 3 × ATR happen on 10.9% of days, against 4.9% for a bell curve. |
 | **Fear & Greed Index** | A daily 0–100 score of the crypto market's mood, built from price swings, trading volume, social media and searches. 0 is extreme fear, 100 is extreme greed. | Two of the nine event inputs in step 9 (its level and its 7-day change). |
 | **Feature (input)** | A number the model looks at to make its prediction. | A has 7, B has 4 (see [method.md](method.md)). |
@@ -50,7 +52,6 @@ Plain-language meanings of the terms used in this project, in alphabetical order
 | **Monte Carlo** | Answering a question by running many random simulations. | The random-trader test is a Monte Carlo. |
 | **Noise control** | The same test with the new inputs replaced by random numbers. If random numbers do as much as the real inputs, the test can't tell them apart. | The news diagnosis: slow random columns cost Model A2 as much money as the real news inputs. |
 | **One-line rule (R1)** | A "swing or not?" call from one line of arithmetic: say "swing" when this week's temperature is above this fortnight's. Nothing is trained. | The yardstick for Model S1: 53.3% against Model S1's 54.2% on the kept-back days (step 13). Logged daily in the demo since 17 Dec. |
-| **Double rounding** | Rounding a number that was already rounded. −86.499 rounds to −86, but printed first as −86.50 and rounded again it becomes −87. Always round from the longest value. | The 17 Dec audit found this in several places ([failures.md](failures.md)). |
 | **Out-of-sample** | Data the model never saw during training. | The test period. |
 | **Overfitting** | When a model (or a series of choices) fits the quirks of the data it was tuned on, so it looks better there than it will on new data. | Model A2's gains on 2020–2024 vanished in the final check (13 Dec). |
 | **pandas-ta** | A Python library of technical-analysis indicators. | Calculates RSI, MACD, SMA and ATR; needs numpy below 2.3. |

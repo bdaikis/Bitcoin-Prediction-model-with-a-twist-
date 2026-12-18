@@ -463,7 +463,7 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 
 ## Open (suggested, not yet adopted)
 
-- **Re-run two checks whose outputs were not saved (suggestion, 17 Dec).** The luck-check simulation (method.md, section 19) and step 11's check on made-up random predictions (section 24) are marked *to confirm* since the audit. Running them again from saved code would put their numbers back. The 6 Dec horizon run could be redone the same way, if its numbers are ever to be quoted.
+- **Re-run two checks whose outputs were not saved (suggestion, 17 Dec).** *Done 18 Dec, at the user's request: both were written again as saved scripts, with settings committed before the full runs. Numbers in [results.md](results.md). The 6 Dec horizon run has not been redone.* The luck-check simulation (method.md, section 19) and step 11's check on made-up random predictions (section 24) are marked *to confirm* since the audit. Running them again from saved code would put their numbers back. The 6 Dec horizon run could be redone the same way, if its numbers are ever to be quoted.
 
 - **After step 12: where a better model could come from (suggestions, 16 Dec).** *The first two are being tried in step 13 (see Decided); "let the model forget" is still open.* Re-mixing daily prices and volume has now been tried about 40 ways without beating guessing on recent days. Three directions that bring something new:
   - **New information, not new arithmetic.** Inputs that are not made from daily price and volume: what futures traders are paying to hold positions (the funding rate, already in `data/funding_daily.csv` from 2020), or prices by the hour instead of by the day.

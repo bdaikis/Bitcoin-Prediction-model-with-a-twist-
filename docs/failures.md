@@ -1,6 +1,6 @@
 # Failures, bugs and lessons
 
-What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 17 Dec 2026.*
+What went wrong, how it was found, what was done, and what to learn from it. Read this before building the next model, so the group doesn't repeat these. *Last updated: 18 Dec 2026.*
 
 Finding problems is part of doing science; several of these make good Q&A answers. **Add an entry** whenever you hit a problem, even a small one: the date, what happened, the fix, and the lesson.
 
@@ -8,7 +8,8 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
-| 17 Dec | An audit of the docs found rounding slips, sentences wider than their tables, and a few numbers with no code behind them | Documentation | Corrected; two checks marked *to confirm*; every number now has to come from code |
+| 18 Dec | A check that was never saved could not be reproduced: "2% false alarms" became 8 and 7 of 120 when run again | Method | The saved re-run replaces the old sentence; the difference is stated, not explained away |
+| 17 Dec | An audit of the docs found rounding slips, sentences wider than their tables, and a few numbers with no code behind them | Documentation | Corrected; two checks marked *to confirm*, then re-run from saved code on 18 Dec; every number now has to come from code |
 | 16 Dec | Model S1 can't predict in real time: its funding-rate input is published monthly | Data | The demo logs its calls about a month late; stated plainly |
 | 16 Dec | The last day of the funding file (30 Nov 2026) holds 2 of its 3 payments | Data | No scored result is affected; the frozen value is kept |
 | 16 Dec | Without a noise control, three useless input families would have been kept | Method | Avoided: the noise control was in the keep rule from the start of step 13 |
@@ -45,6 +46,13 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 18 Dec: a check that was never saved could not be reproduced
+
+- **What happened:** on 14 Dec the luck check was tested on simulated data, and method.md recorded "a false alarm in 2% of 120 simulated worlds". The code and output were not saved. When the test was written again and run on 18 Dec, it gave 8 false alarms in 120 worlds for money and 7 for the Sharpe ratio.
+- **Are the two in conflict?** Nobody can tell. The first run's way of building its simulated worlds is lost, so the two numbers may answer slightly different questions. The new numbers fit a sound check (6 of 120 expected), and they also fit one that alarms a little too often.
+- **What we did:** the saved re-run replaces the old sentence. The docs say plainly that it is not the same number, and why it cannot be compared.
+- **Lesson:** an unsaved result is a memory, not a result. The less flattering number with code behind it beats the nicer one without.
 
 ### 16 Dec: Model S1 can't predict in real time: its funding-rate input is published monthly
 

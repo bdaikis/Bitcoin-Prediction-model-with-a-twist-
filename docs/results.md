@@ -1,6 +1,6 @@
 # Results
 
-The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 17 Dec 2026.*
+The testing teams' official results aren't kept in this repo. This page collects every number that is here and says how much weight each one can carry. *Last updated: 18 Dec 2026.*
 
 ## How much to trust each number
 
@@ -796,6 +796,43 @@ From `notebooks/00f_get_hourly_data.ipynb` and `notebooks/step13_new_information
 
 Full tables: `results/step13_new_information/`.
 
+## Two method checks, re-run with saved code (18 Dec; checks, not results)
+
+Both were first run on 14 Dec, but their code and output were not saved, so the 17 Dec audit marked them *to confirm*. They were written again as scripts. The settings were committed before the full runs (commit `da4bdad`), and only a small trial on other random seeds was looked at first. Outputs: `results/method_checks/`.
+
+### Does the luck check work? (`scripts/check_luck_check_on_simulated_data.py`)
+
+The luck check was run on made-up worlds where the truth is known. Each world has 2,234 days. The baseline is the real 50-day trend rule's daily returns, resampled in blocks. Seven candidates each move with the baseline (correlation 0.9) and have the same true average and the same true size of swings. In two of the three scenarios, one candidate is given a real extra return. An **alarm** means the check said "probably not luck" (p below 0.05).
+
+| One candidate's true extra return | The same as a Sharpe-ratio lead of | Worlds | Alarms, money check | Alarms, Sharpe check |
+| --- | --- | --- | --- | --- |
+| None (every alarm is a false alarm) | 0.00 | 120 | 8 (6.7%) | 7 (5.8%) |
+| +10 points a year (a small edge) | 0.25 | 120 | 21 (17.5%) | 20 (16.7%) |
+| +50 points a year (a large edge) | 1.25 | 120 | 120 (100.0%) | 120 (100.0%) |
+
+- **False alarms: about as often as they should be.** A sound check alarms in 5% of worlds with no real edge, which would be 6 of 120. It gave 8 and 7. With only 120 worlds, the true rate could be anywhere from 2.9% to 12.7% (money) or 2.4% to 11.6% (Sharpe ratio). If the true rate were exactly 5%, 8 or more alarms would still turn up in 25% of such experiments. So this run cannot tell the check from a sound one, and it cannot rule out that it alarms a little too often. *(This follow-up was added after seeing the result: `scripts/check_luck_check_follow_up.py`.)*
+- **A large edge is always found:** 120 of 120.
+- **A small edge is mostly missed:** 99 of 120 worlds (money) and 100 of 120 (Sharpe ratio). A Sharpe lead of 0.25 is bigger than the 0.17 that P5 showed against the trend rule on Bitcoin's full history. So a "no alarm" from the luck check does not prove there is no edge. It says any edge is too small to see in this much data.
+- **What this means for the project.** Its conclusions rest on luck checks that did **not** alarm (nothing beat the trend rule). A check that may alarm slightly too often makes a missing alarm more telling, not less.
+- **Not the same numbers as on 14 Dec.** The earlier sentence said "a false alarm in 2% of 120 simulated worlds". That run's code was not saved, so the two cannot be compared. The numbers above replace it.
+- **Limits:** one way of building made-up worlds, one correlation (0.9), 120 worlds per row.
+
+### Does step 11's scoring code give guessing the right score? (`scripts/check_scoring_on_random_predictions.py`)
+
+Guessing should score 33.33% balanced accuracy however it guesses. The notebook's own scoring function was given 1,000 sets of made-up predictions of each kind, on the real test days.
+
+| Made-up predictions | Fair days (861) | Design years (1,380) | Whole period (2,241) |
+| --- | --- | --- | --- |
+| Any answer, 1 in 3 each | 33.33% | 33.31% | 33.32% |
+| Answers drawn at the real base rates | 33.32% | 33.30% | 33.35% |
+| Model A2's own answers, shuffled in time | 33.43% | 33.35% | 33.32% |
+| Always "neither" | 33.33% | 33.33% | 33.33% |
+
+- **Passed.** The furthest average is 0.10 points from 33.33%, or 1.7 standard errors. The pass mark, fixed beforehand, was 3.
+- **How far a single set of guesses can stray** (the middle 95% of the shuffled-model sets): 29.9% to 36.8% on the fair days, 30.6% to 36.3% in the design years, 31.1% to 35.6% over the whole period.
+- **Model A2's real scores sit inside those ranges** (seed 42: 33.72%, 34.69% and 34.89%). That agrees with step 11: its balanced accuracy cannot be told apart from guessing. *(Noticed after the run; it is a by-product, not the purpose of the check.)*
+- **Plain accuracy is no use here:** always saying "neither" scores 63.9% plain accuracy on the fair days, and 33.33% balanced accuracy.
+
 ## Audit of the numbers in these docs (17 Dec; a check, not a result)
 
 <!-- audit: skip -->
@@ -806,22 +843,22 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,537 | 625 | 170 | 742 | 0 |
+| `docs/results.md` | 1,613 | 665 | 181 | 767 | 0 |
 | `docs/decisions.md` | 440 | 85 | 56 | 297 | 2 |
-| `docs/method.md` | 196 | 13 | 27 | 155 | 1 |
-| `docs/progress.md` | 87 | 21 | 21 | 45 | 0 |
-| `docs/failures.md` | 153 | 20 | 21 | 110 | 2 |
-| `docs/glossary.md` | 76 | 11 | 12 | 53 | 0 |
+| `docs/method.md` | 211 | 21 | 28 | 161 | 1 |
+| `docs/progress.md` | 89 | 21 | 22 | 46 | 0 |
+| `docs/failures.md` | 159 | 20 | 25 | 112 | 2 |
+| `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
 | `docs/people.md` | 8 | 3 | 2 | 3 | 0 |
 | `README.md` | 35 | 5 | 5 | 25 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 2,994 | 929 | 382 | 1,677 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 7,902 | 801 | 5,467 | 0 | 1,634 |
-| *Control: made-up numbers, 1 or 2 digits* | 10,062 | 0 | 0 | 10,042 | 20 |
+| **All docs** | 3,097 | 979 | 399 | 1,713 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 8,304 | 856 | 5,751 | 0 | 1,697 |
+| *Control: made-up numbers, 1 or 2 digits* | 10,278 | 0 | 0 | 10,258 | 20 |
 
-Code-made numbers read: 81,990, in 12,685 rows, columns and printed lines. 46 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv`.
+Code-made numbers read: 88,580, in 13,257 rows, columns and printed lines. 46 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec, after the method checks were added).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.
@@ -841,7 +878,7 @@ Code-made numbers read: 81,990, in 12,685 rows, columns and printed lines. 46 da
 | An average under a "median" heading | Model A4's and Model S1's follow-up tables (now labelled) |
 | No code behind it; recomputed and confirmed | Step 8b's correlations (0.94 and 0.97) and its "16 years" and "110 years". Z1's $3.89 and $1.38 in decisions.md. The plain-loop second calculation of step 9b |
 | No code behind it; recomputed and corrected | "RSI, MACD and ATR up to about 14–25% off" → RSI 14%, MACD 15%, MACD signal line 25%, MACD histogram 31%, ATR under 1% |
-| No code behind it; cannot be reproduced | The luck-check simulation and the random-prediction check in [method.md](method.md): now marked *to confirm* |
+| No code behind it; cannot be reproduced | The luck-check simulation and the random-prediction check in [method.md](method.md): marked *to confirm* on 17 Dec, then run again from saved code on 18 Dec (section above) |
 
 **Every balanced-accuracy, precision, recall and dollar figure in the results tables matched its saved file.** The wrong table cells were all rounding slips.
 

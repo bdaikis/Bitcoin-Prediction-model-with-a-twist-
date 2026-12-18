@@ -1,6 +1,6 @@
 # Progress
 
-The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 17 Dec 2026.*
+The group presentation was given on 8 Dec 2026, and Dr. Raif said it was good. The models are done. *Last updated: 18 Dec 2026.*
 
 This page has three parts: what's due and its status, what's coming up, and a dated log of what has happened (newest first). Who did what is in [people.md](people.md). Why things were decided is in [decisions.md](decisions.md).
 
@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 18 Dec | The two checks marked *to confirm* by the audit were run again from saved code, with settings committed before the full runs. The scoring code gives made-up predictions 33.3%, as it should. The luck check always found a large made-up edge, mostly missed a small one, and raised false alarms about as often as a sound check should (not the "2%" written on 14 Dec, which could not be reproduced). | [results.md](results.md), `scripts/`, `results/method_checks/` |
 | 17 Dec | Audit of every number in the docs, at the user's request. A matching script (with a made-up-number control) and eleven independent AI readers compared the docs with the saved outputs, and every flag was re-checked by code. Rounding slips, sentences wider than their tables and a few numbers with no code behind them were corrected, in the docs and in the notebooks' explanatory text. No code cell, saved output or result file changed. Two checks are now marked *to confirm*. | [results.md](results.md), [failures.md](failures.md), `scripts/`, `results/doc_number_audit/` |
 | 17 Dec | New working rule: every number must come from code that was run or from a model's saved output; the AI assistant never works one out itself. | [decisions.md](decisions.md), `CLAUDE.md` |
 | 17 Dec | The one-line rule (named R1: "swing" when this week was hotter than this fortnight) added to the paper-trading demo, so there is a "swing or not?" call every day while Model S1 runs a month late. First call logged, for the close of 15 Dec: "no swing" (ratio 0.47). It is a yardstick, not a model. | `notebooks/paper_trading.ipynb`, `paper_trading/`, [decisions.md](decisions.md) |

@@ -1,6 +1,6 @@
 # How the models work
 
-Models A and B are Random Forest classifiers. Each looks at today's indicators and predicts whether Bitcoin will make a big move up, a big move down, or neither over the next 5 days. Model A also gets three physics inputs; Model B doesn't. Comparing them shows whether the physics helps. *Last updated: 17 Dec 2026.*
+Models A and B are Random Forest classifiers. Each looks at today's indicators and predicts whether Bitcoin will make a big move up, a big move down, or neither over the next 5 days. Model A also gets three physics inputs; Model B doesn't. Comparing them shows whether the physics helps. *Last updated: 18 Dec 2026.*
 
 The code is in `notebooks/model_A_vs_B.ipynb`. The exact settings of the official run are in `results/run_notes.txt`. Terms are defined in [glossary.md](glossary.md).
 
@@ -315,7 +315,7 @@ Its control drops every physics input.
 - **p-value:** the share of resamples in which that lucky lead is at least as big as the real one.
 - **Two versions:** money growth, and the Sharpe ratio.
 - **It counts every candidate tried.**
-- **Checked on simulated data** where the truth is known: the check behaved as it should (few false alarms, and a clearly better candidate was found). *To confirm:* the code and output of this simulation were not saved, so its numbers are left out until it is run again. It can only detect large edges: a small one looks the same as luck.
+- **Checked on simulated data** where the truth is known: re-run on 18 Dec with saved code (`scripts/check_luck_check_on_simulated_data.py`; numbers in [results.md](results.md)). With no truly better candidate it raised a false alarm (p below 0.05) in 8 of 120 made-up worlds for money and 7 of 120 for the Sharpe ratio; 6 of 120 would be the 5% a sound check gives, and 120 worlds cannot tell these apart. With one clearly better candidate (+50 points a year) it found it in 120 of 120. With a small edge (+10 points a year, a Sharpe lead of 0.25) it missed it in 99 of 120. So it can only detect large edges: a small one looks the same as luck.
 
 **Checks in the notebooks:**
 
@@ -435,7 +435,7 @@ Only the days after are a fair test. The timing control (section 21) is run insi
 - **Why not plain accuracy:** about 6 days in 10 are "neither", so always saying "neither" scores about 60% and has learned nothing.
 - **The verdict rule (fixed before running),** on the fair days: higher median balanced accuracy, ahead on at least 4 of 5 seeds, and a 95% range for the difference that lies above zero.
 - **The 95% range:** resample the days 5,000 times in blocks (average 20 days, because neighbouring days share most of their 5-day label), work out the score each time, and take the middle 95%. The seeds only show the forest's randomness; this shows how much the score depends on which days happened.
-- **Checks in the notebook:** the predictions are the same ones step 9 saved; the scoring function matches a 6-day example worked by hand. A check on made-up random predictions was also run, but its output was not saved (*to confirm*).
+- **Checks in the notebook:** the predictions are the same ones step 9 saved; the scoring function matches a 6-day example worked by hand. On made-up random predictions the same code gives 33.3% on average, as it should (four kinds of guessing, 1,000 sets each; re-run on 18 Dec with saved code, `scripts/check_scoring_on_random_predictions.py`).
 
 ## 25. Step 12: searching for a better model (Model A4)
 

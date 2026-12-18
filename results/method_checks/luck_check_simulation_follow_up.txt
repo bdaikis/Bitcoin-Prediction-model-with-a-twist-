@@ -1,0 +1,12 @@
+Follow-up to the luck-check simulation (added after seeing its result)
+
+1. Worlds with NO truly better candidate: are the false alarms compatible with a true rate of 5%?
+   p (money)        : 8 false alarms in 120 worlds = 6.7%. 95% range for the true rate: 2.9% to 12.7%. If the true rate were 5%, 8 or more alarms would turn up in 25% of such experiments (expected count: 6).
+   p (Sharpe ratio) : 7 false alarms in 120 worlds = 5.8%. 95% range for the true rate: 2.4% to 11.6%. If the true rate were 5%, 7 or more alarms would turn up in 39% of such experiments (expected count: 6).
+   worlds where both checks raised a false alarm: 7
+
+2. Worlds WITH a truly better candidate: how many were caught, and how many missed?
+   extra return +10 points a year, p (money)        : caught 21 of 120, missed 99 (82.5% missed)
+   extra return +10 points a year, p (Sharpe ratio) : caught 20 of 120, missed 100 (83.3% missed)
+   extra return +50 points a year, p (money)        : caught 120 of 120, missed 0 (0.0% missed)
+   extra return +50 points a year, p (Sharpe ratio) : caught 120 of 120, missed 0 (0.0% missed)
