@@ -140,6 +140,9 @@ FinBERT reads headlines and gives each a score. That score becomes one of 17 inp
 **"How does it learn?"**
 It is shown past days with their inputs and what happened next. Each tree looks for yes/no questions that separate the days before a big rise, the days before a big fall, and the rest. Nobody tells it the rules.
 
+**"Does every tree look at all 17 inputs?"**
+No. Every tree is *allowed* to use any of them, but at each question it is offered only 4, picked at random, and must choose the best of those. A tree asks at most 5 questions in a row, so in practice each tree ends up using only some of the inputs. Different trees get different offers, which is what makes them disagree usefully.
+
 **"Why 500 trees and not one?"**
 One tree changes a lot if you change the data slightly. Averaging many different trees cancels much of that noise. We measured it: the spread between runs fell from $2.39 to $0.83 when we went from 100 to 500 trees.
 

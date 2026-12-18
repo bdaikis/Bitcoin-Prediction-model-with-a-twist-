@@ -868,20 +868,20 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
 | `docs/results.md` | 1,638 | 681 | 185 | 772 | 0 |
-| `docs/decisions.md` | 448 | 86 | 56 | 304 | 2 |
+| `docs/decisions.md` | 451 | 86 | 58 | 305 | 2 |
 | `docs/method.md` | 214 | 21 | 28 | 164 | 1 |
 | `docs/progress.md` | 91 | 21 | 22 | 48 | 0 |
 | `docs/failures.md` | 161 | 20 | 27 | 112 | 2 |
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
-| `docs/how_model_A3_works.md` | 99 | 9 | 36 | 54 | 0 |
+| `docs/how_model_A3_works.md` | 100 | 9 | 36 | 55 | 0 |
 | `docs/people.md` | 8 | 3 | 2 | 3 | 0 |
 | `README.md` | 35 | 5 | 5 | 25 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,236 | 1,005 | 441 | 1,784 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 8,712 | 877 | 5,989 | 0 | 1,846 |
-| *Control: made-up numbers, 1 or 2 digits* | 10,704 | 0 | 0 | 10,677 | 27 |
+| **All docs** | 3,240 | 1,005 | 443 | 1,786 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 8,724 | 877 | 5,991 | 0 | 1,856 |
+| *Control: made-up numbers, 1 or 2 digits* | 10,716 | 0 | 0 | 10,689 | 27 |
 
 Code-made numbers read: 89,802, in 13,612 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 

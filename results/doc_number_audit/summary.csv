@@ -1,16 +1,16 @@
 doc,numbers checked,confirmed,"found, no neighbours",too short to check,same-line arithmetic,NOT FOUND
 docs/results.md,1638,681,185,772,0,0
-docs/decisions.md,448,86,56,304,0,2
+docs/decisions.md,451,86,58,305,0,2
 docs/method.md,214,21,28,164,0,1
 docs/progress.md,91,21,22,48,0,0
 docs/failures.md,161,20,27,112,0,2
 docs/glossary.md,80,13,12,55,0,0
 docs/why_news_did_not_help.md,445,143,64,237,0,1
-docs/how_model_A3_works.md,99,9,36,54,0,0
+docs/how_model_A3_works.md,100,9,36,55,0,0
 docs/people.md,8,3,2,3,0,0
 README.md,35,5,5,25,0,0
 CLAUDE.md,1,0,0,1,0,0
 paper_trading/README.md,16,3,4,9,0,0
-ALL,3236,1005,441,1784,0,6
-"CONTROL: made-up numbers, 3 digits or more",8712,877,5989,0,0,1846
-"CONTROL: made-up numbers, 1 or 2 digits",10704,0,0,10677,0,27
+ALL,3240,1005,443,1786,0,6
+"CONTROL: made-up numbers, 3 digits or more",8724,877,5991,0,0,1856
+"CONTROL: made-up numbers, 1 or 2 digits",10716,0,0,10689,0,27
