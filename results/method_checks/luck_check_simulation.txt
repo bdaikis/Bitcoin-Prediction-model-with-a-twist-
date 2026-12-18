@@ -1,0 +1,20 @@
+The luck check, tested on made-up worlds
+Baseline: the 50-day trend rule's saved daily returns, 2234 days (2020-10-19 to 2026-11-30); its swings: 40.0% a year
+Each scenario: 120 worlds, 7 candidates, correlation with the baseline 0.9; luck check as in the notebook (5000 resamples, blocks of 20 days); alarm when p < 0.05
+
+Result (an alarm = the luck check says 'probably not luck'):
+
+candidate 1's true extra return                none +10 points a year +50 points a year
+the same as a Sharpe-ratio lead of             0.00              0.25              1.25
+worlds                                          120               120               120
+alarms, money check                               8                21               120
+alarms, Sharpe check                              7                20               120
+alarms, money check, % of worlds                6.7              17.5             100.0
+alarms, Sharpe check, % of worlds               5.8              16.7             100.0
+median p, money check                         0.464             0.302               0.0
+median p, Sharpe check                        0.473             0.299               0.0
+worlds where candidate 1 made the most money     12                61               120
+
+How to read it: in the 'none' column every alarm is a FALSE alarm. A good check gives few (about 5% or fewer).
+In the other columns an alarm is a correct catch. Few catches means the check cannot see an edge of that size.
+Check on the worlds themselves: average correlation of a candidate with the baseline = 0.899 (meant to be 0.9)
