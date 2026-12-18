@@ -1,0 +1,16 @@
+days,made-up predictions,number of days,sets,balanced accuracy %: average,standard error of that average,"average minus 33.33, in standard errors",middle 95% of sets: from,to,lowest,highest,plain accuracy %: average
+fair days,1. any answer (1 in 3 each),861,1000,33.33,0.06,-0.1,29.5,37.2,26.7,38.8,33.4
+fair days,2. base rates,861,1000,33.32,0.051,-0.3,30.2,36.5,27.7,38.4,47.4
+fair days,"3. shuffled model (Model A2, seed 42)",861,1000,33.43,0.056,1.7,29.9,36.8,27.7,39.2,31.1
+fair days,4. always neither,861,1,33.33,0.0,0.0,33.3,33.3,33.3,33.3,63.9
+fair days,for comparison: Model A2's real answers (seed 42),861,1,33.72,,,,,,,31.9
+design years,1. any answer (1 in 3 each),1380,1000,33.31,0.047,-0.5,30.6,36.3,28.8,37.9,33.3
+design years,2. base rates,1380,1000,33.3,0.039,-0.9,31.0,35.8,29.1,37.3,43.3
+design years,"3. shuffled model (Model A2, seed 42)",1380,1000,33.35,0.047,0.3,30.6,36.3,29.4,38.2,31.1
+design years,4. always neither,1380,1,33.33,0.0,0.0,33.3,33.3,33.3,33.3,58.9
+design years,for comparison: Model A2's real answers (seed 42),1380,1,34.69,,,,,,,33.0
+whole,1. any answer (1 in 3 each),2241,1000,33.32,0.036,-0.3,31.1,35.6,30.0,37.0,33.3
+whole,2. base rates,2241,1000,33.35,0.032,0.4,31.3,35.3,30.0,36.2,44.7
+whole,"3. shuffled model (Model A2, seed 42)",2241,1000,33.32,0.036,-0.4,31.1,35.6,30.2,37.7,30.7
+whole,4. always neither,2241,1,33.33,0.0,0.0,33.3,33.3,33.3,33.3,60.8
+whole,for comparison: Model A2's real answers (seed 42),2241,1,34.89,,,,,,,32.6
