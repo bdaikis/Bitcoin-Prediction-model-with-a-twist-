@@ -1,0 +1,9 @@
+A2 has all days: True | A4 has all days: True
+
+which level is touched first (A2/A4's question): Model A 34.13%
+  Model A2: average of 5 runs 33.52%, runs ahead of Model A 0 of 5, difference -0.61 points (95% range -6.2 to +4.8)
+  Model A4: average of 5 runs 32.77%, runs ahead of Model A 0 of 5, difference -1.36 points (95% range -6.5 to +3.7)
+
+where is the close in 5 days (Model A's question): Model A 34.27%
+  Model A2: average of 5 runs 33.47%, runs ahead of Model A 0 of 5, difference -0.81 points (95% range -7.3 to +5.4)
+  Model A4: average of 5 runs 33.28%, runs ahead of Model A 2 of 5, difference -0.99 points (95% range -6.8 to +4.8)

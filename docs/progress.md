@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 18 Dec | Cross-check: Models A2 and A4 scored against Model A on the same 751 days and the same question, from saved predictions. They score slightly below Model A, but every difference could be luck. | `scripts/compare_with_model_A.py`, [results.md](results.md) |
 | 18 Dec | The five presentation graphs merged into two, written for a general audience: (1) each model against its baseline, with the difference and whether it could be luck; (2) whether each kind of big-move call beats chance. The graph with the most physics inputs and the separate AI/news graph were dropped; their numbers stay in results.md. No numbers changed. | `scripts/make_presentation_graphs.py`, `results/presentation_graphs/`, [results.md](results.md) |
 | 18 Dec | A "Who's who" key added under each presentation graph, so an audience can tell Models A, B, A2, A3 and A4 apart: one plain-language line per model named in that graph. No numbers changed. | `scripts/make_presentation_graphs.py`, `results/presentation_graphs/` |
 | 18 Dec | Model A3's baseline in the presentation graphs switched back to Model A2, so each graph's baseline changes only one thing. Graph 4 again compares Model A3 with Model A2; the comparison with Model A is kept as a cross-check. | `scripts/make_presentation_graphs.py`, `results/presentation_graphs/`, [results.md](results.md), [decisions.md](decisions.md) |

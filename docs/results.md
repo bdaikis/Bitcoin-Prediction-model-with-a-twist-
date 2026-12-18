@@ -901,6 +901,16 @@ Two graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentatio
 - **Cross-check, both on the same question:** on "which level is touched first", Model A scores 34.13% and Model A3 33.89%. On "where is the close in 5 days", Model A scores 34.27% and Model A3 34.33%.
 - **How to read it:** Model A3 cannot be told apart from Model A. Its nine AI/news and event inputs, and everything else that changed from Model A to Model A2, did not make it predict better on these days.
 
+**Are Models A2 and A4 worse than Model A? (cross-check, not drawn, 18 Dec).** In graph 1, Model A scores a little higher than Models A2 and A4, but on different days and a different question. `scripts/compare_with_model_A.py` scores all three on Model A's 751 test days and on the same question, from their saved daily predictions (output: `results/presentation_graphs/compare_with_model_A.txt`). Nothing was retrained.
+
+| Scored on | Model A | Model A2 (average of 5 runs) | Model A4 (average of 5 runs) |
+| --- | --- | --- | --- |
+| Which level is touched first (A2 and A4's question) | 34.13% | 33.52%: −0.61 points (−6.2 to +4.8); ahead on 0 of 5 runs | 32.77%: −1.36 points (−6.5 to +3.7); ahead on 0 of 5 runs |
+| Where the close is in 5 days (Model A's question) | 34.27% | 33.47%: −0.81 points (−7.3 to +5.4); ahead on 0 of 5 runs | 33.28%: −0.99 points (−6.8 to +4.8); ahead on 2 of 5 runs |
+
+- **How to read it:** on the same days and question, Models A2 and A4 score slightly below Model A, but every 95% range of the difference includes zero. So none of the three can be told apart from the others, and none is clearly above guessing (33.3%).
+- **Why the later models did not pull ahead:** their changes were chosen because they helped on the development days (up to 29 Jul 2024). On new days that gain did not carry over. Model A's recipe was never tuned, so it carries no such selection.
+
 **The version with the most physics inputs (not drawn; it was graph 5 of the first set).** Models A2, A3 and A4 all have 4 physics inputs; Model A has 3. The most ever put in one version is 8: step 12 added four "heat and squeeze" inputs to Model A2's inputs. It was scored only on step 12's development days, where it had a median of 37.4% against 37.7% with 4 physics inputs, and was ahead on 0 of 5 runs, so it was dropped. Those days were looked at while building, so their scores run higher than on new days, and no 95% range was saved for this comparison.
 
 **One new number (cross-check, not official):** the balanced accuracy of Models A and B was not on this page before. It is worked out from the two frozen prediction files, on their 751 test days, with the same 95% range method as the later steps. The files themselves were not changed.
@@ -961,10 +971,10 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,774 | 727 | 198 | 849 | 0 |
+| `docs/results.md` | 1,795 | 733 | 201 | 861 | 0 |
 | `docs/decisions.md` | 475 | 88 | 59 | 326 | 2 |
 | `docs/method.md` | 221 | 21 | 28 | 171 | 1 |
-| `docs/progress.md` | 95 | 21 | 24 | 50 | 0 |
+| `docs/progress.md` | 96 | 21 | 25 | 50 | 0 |
 | `docs/failures.md` | 162 | 20 | 27 | 113 | 2 |
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
@@ -973,11 +983,11 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | `README.md` | 36 | 5 | 5 | 26 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,419 | 1,053 | 462 | 1,898 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 9,126 | 904 | 6,340 | 0 | 1,882 |
-| *Control: made-up numbers, 1 or 2 digits* | 11,388 | 0 | 0 | 11,352 | 36 |
+| **All docs** | 3,441 | 1,059 | 466 | 1,910 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 9,186 | 904 | 6,382 | 0 | 1,900 |
+| *Control: made-up numbers, 1 or 2 digits* | 11,460 | 0 | 0 | 11,419 | 41 |
 
-Code-made numbers read: 113,816, in 15,526 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 113,875, in 15,545 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.

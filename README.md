@@ -177,6 +177,7 @@ scripts/                     collect_google_news.py: the slow headline collector
                              audit_doc_numbers.py, audit_recheck.py, plain_loop_check_round4.py: the 17 Dec audit of the numbers in the docs
                              check_luck_check_on_simulated_data.py, check_luck_check_follow_up.py, check_scoring_on_random_predictions.py: the 18 Dec method checks
                              make_presentation_graphs.py: draws the two graphs in results/presentation_graphs/
+                             compare_with_model_A.py: scores Models A2 and A4 against Model A on the same days and question
 docs/                        Project documentation (see the map above)
 CLAUDE.md                    Instructions for AI agents working on this repo
 .markdownlint.json           Settings for checking the markdown files (line length is not checked)
