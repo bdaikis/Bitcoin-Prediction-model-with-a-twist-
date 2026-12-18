@@ -2,14 +2,15 @@ doc,numbers checked,confirmed,"found, no neighbours",too short to check,same-lin
 docs/results.md,1613,665,181,767,0,0
 docs/decisions.md,440,85,56,297,0,2
 docs/method.md,211,21,28,161,0,1
-docs/progress.md,89,21,22,46,0,0
+docs/progress.md,91,21,22,48,0,0
 docs/failures.md,159,20,25,112,0,2
 docs/glossary.md,80,13,12,55,0,0
 docs/why_news_did_not_help.md,445,143,64,237,0,1
+docs/how_model_A3_works.md,97,9,34,54,0,0
 docs/people.md,8,3,2,3,0,0
 README.md,35,5,5,25,0,0
 CLAUDE.md,1,0,0,1,0,0
 paper_trading/README.md,16,3,4,9,0,0
-ALL,3097,979,399,1713,0,6
-"CONTROL: made-up numbers, 3 digits or more",8304,856,5751,0,0,1697
-"CONTROL: made-up numbers, 1 or 2 digits",10278,0,0,10258,0,20
+ALL,3196,988,433,1769,0,6
+"CONTROL: made-up numbers, 3 digits or more",8562,869,5918,0,0,1775
+"CONTROL: made-up numbers, 1 or 2 digits",10614,0,0,10590,0,24

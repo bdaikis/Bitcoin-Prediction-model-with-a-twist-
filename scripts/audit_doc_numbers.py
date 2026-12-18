@@ -44,7 +44,7 @@ SKIP_FROM, SKIP_TO = "<!-- audit: skip -->", "<!-- audit: resume -->"
 # 1. Which docs are checked, and which are not
 # ---------------------------------------------------------------------------------------------
 DOCS = ["docs/results.md", "docs/decisions.md", "docs/method.md", "docs/progress.md", "docs/failures.md",
-        "docs/glossary.md", "docs/why_news_did_not_help.md", "docs/people.md", "README.md", "CLAUDE.md",
+        "docs/glossary.md", "docs/why_news_did_not_help.md", "docs/how_model_A3_works.md", "docs/people.md", "README.md", "CLAUDE.md",
         "paper_trading/README.md"]
 # Not checked: docs/abstract.md (the submitted text) and docs/research_who_profits.md (its numbers
 # are quoted from published papers and web pages, with links; no code of ours produced them).
@@ -83,7 +83,9 @@ HOMES = {
     "Step 13": ["results/step13_new_information/", "notebooks/step13_new_information_and_swing.ipynb",
                 "notebooks/00f_get_hourly_data.ipynb", "data/btc_hourly_binance_notes.txt"],
 }
-WHOLE_DOC_HOMES = {"docs/why_news_did_not_help.md": ["results/news_diagnosis/", "scripts/news_diagnosis/"]}
+WHOLE_DOC_HOMES = {"docs/why_news_did_not_help.md": ["results/news_diagnosis/", "scripts/news_diagnosis/"],
+                   "docs/how_model_A3_works.md": ["results/step9_events_and_ai/", "results/news_diagnosis/", "notebooks/step9_events_and_ai.ipynb",
+                                                  "notebooks/00e_get_news_sentiment.ipynb", "data/market_and_event_data_notes.txt"]}
 
 # ---------------------------------------------------------------------------------------------
 # 3. Read every number that code produced

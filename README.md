@@ -43,6 +43,7 @@ Details are in [docs/progress.md](docs/progress.md).
 | Look up a word (ATR, precision, look-ahead...) | [docs/glossary.md](docs/glossary.md) |
 | Know why something was decided, or suggest a change | [docs/decisions.md](docs/decisions.md) |
 | Understand why the news and event inputs did not help | [docs/why_news_did_not_help.md](docs/why_news_did_not_help.md) |
+| Explain how the model with news (Model A3) works, and answer questions about it | [docs/how_model_A3_works.md](docs/how_model_A3_works.md) |
 | Check what the group promised in the abstract | [docs/abstract.md](docs/abstract.md) |
 | Work on this repo as an AI agent | [CLAUDE.md](CLAUDE.md) first, then [docs/decisions.md](docs/decisions.md) |
 

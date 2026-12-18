@@ -846,19 +846,20 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | `docs/results.md` | 1,613 | 665 | 181 | 767 | 0 |
 | `docs/decisions.md` | 440 | 85 | 56 | 297 | 2 |
 | `docs/method.md` | 211 | 21 | 28 | 161 | 1 |
-| `docs/progress.md` | 89 | 21 | 22 | 46 | 0 |
+| `docs/progress.md` | 91 | 21 | 22 | 48 | 0 |
 | `docs/failures.md` | 159 | 20 | 25 | 112 | 2 |
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
+| `docs/how_model_A3_works.md` | 97 | 9 | 34 | 54 | 0 |
 | `docs/people.md` | 8 | 3 | 2 | 3 | 0 |
 | `README.md` | 35 | 5 | 5 | 25 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,097 | 979 | 399 | 1,713 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 8,304 | 856 | 5,751 | 0 | 1,697 |
-| *Control: made-up numbers, 1 or 2 digits* | 10,278 | 0 | 0 | 10,258 | 20 |
+| **All docs** | 3,196 | 988 | 433 | 1,769 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 8,562 | 869 | 5,918 | 0 | 1,775 |
+| *Control: made-up numbers, 1 or 2 digits* | 10,614 | 0 | 0 | 10,590 | 24 |
 
-Code-made numbers read: 88,580, in 13,257 rows, columns and printed lines. 46 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec, after the method checks were added).
+Code-made numbers read: 88,580, in 13,257 rows, columns and printed lines. 46 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.
