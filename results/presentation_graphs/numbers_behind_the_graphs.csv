@@ -5,32 +5,12 @@ graph,what,value,source
 1 accuracy,"Model A2: baseline without physics (low, high)","(29.5, 25.3, 33.7)",results/step11_prediction_quality/against_guessing.csv
 1 accuracy,"Model A4: with physics, balanced accuracy % (low, high)","(33.4, 29.0, 37.7)",results/step12_better_model/kept_back_against_guessing.csv
 1 accuracy,"Model A4: baseline without physics (low, high)","(29.2, 25.4, 33.0)",results/step12_better_model/kept_back_against_guessing.csv
-1 accuracy,"Model S1: with physics, balanced accuracy % (low, high)","(54.2, 49.5, 59.2)",results/step13_new_information/model_S1_against_guessing.csv
-1 accuracy,"Model S1: baseline without physics (low, high)","(51.4, 46.6, 56.1)",results/step13_new_information/model_S1_against_guessing.csv
 2 what physics adds,"Model A  minus  Model B: points (low, high)","(2.64, -0.95, 6.82)",worked out here from the two frozen prediction files
 2 what physics adds,"Model A2  minus  its baseline: points (low, high)","(4.12, 0.2, 8.0)",results/step11_prediction_quality/verdict.csv
 2 what physics adds,"Model A4  minus  its baseline: points (low, high)","(4.3, 1.0, 7.6)",results/step12_better_model/kept_back_differences.csv
-2 what physics adds,"Model S1  minus  its baseline: points (low, high)","(2.8, 0.1, 5.6)",saved output of notebooks/step13_new_information_and_swing.ipynb
 3 precision,"Model A says “strong buy”: model, baseline, base rate (%)","(14.29, 12.35, 13.98)",frozen prediction files
 3 precision,"Model A says “strong sell”: model, baseline, base rate (%)","(14.25, 12.53, 13.98)",frozen prediction files
 3 precision,"Model A2 says “big rise”: model, baseline, base rate (%)","(18.94, 15.33, 17.3)",results/step11_prediction_quality/
 3 precision,"Model A2 says “big fall”: model, baseline, base rate (%)","(17.86, 14.72, 18.82)",results/step11_prediction_quality/
 3 precision,"Model A4 says “big rise”: model, baseline, base rate (%)","(16.04, 10.68, 17.3)",results/step12_better_model/scores_median.csv
 3 precision,"Model A4 says “big fall”: model, baseline, base rate (%)","(19.36, 14.7, 18.82)",results/step12_better_model/scores_median.csv
-3 precision,"Model S1 says “swing”: model, baseline, base rate (%)","(40.4, 37.64, 35.8)",results/step13_new_information/
-4 news version,Model S1 (the baseline here): median of 5 runs %,53.4,results/step14_news_on_swing/search_on_development_days.csv
-4 news version,Model S1 + all nine news and event inputs: median of 5 runs %,51.96,results/step14_news_on_swing/search_on_development_days.csv
-4 news version,Model S1 + the AI news tone only: median of 5 runs %,53.0,results/step14_news_on_swing/search_on_development_days.csv
-4 news version,random-column copies scoring below the nine-input version,5 of 30,results/step16_noise_range/sets.csv
-5 year by year,"Model S1, 2021: balanced accuracy %",59.29,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"Model S1, 2022: balanced accuracy %",52.57,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"Model S1, 2023: balanced accuracy %",45.68,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"Model S1, 2024: balanced accuracy %",55.88,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"Model S1, 2025: balanced accuracy %",56.4,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"Model S1, 2026: balanced accuracy %",55.06,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"without physics, 2021: balanced accuracy %",59.6,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"without physics, 2022: balanced accuracy %",52.62,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"without physics, 2023: balanced accuracy %",45.99,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"without physics, 2024: balanced accuracy %",52.92,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"without physics, 2025: balanced accuracy %",52.22,results/step13_new_information/model_S1_by_year.csv
-5 year by year,"without physics, 2026: balanced accuracy %",52.28,results/step13_new_information/model_S1_by_year.csv
