@@ -392,6 +392,36 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The noise control earned its place.** Without it, three families would have been added to the "which first?" model on gains of 0.1 to 0.3 points.
 - **Status:** Model S1 is "leans above guessing, not proven". Model A2 stays in the demo. The kept-back days have now been used twice.
 
+### Step 14: the news and event inputs on Model S1's question (decided 18 Dec; plan frozen before running)
+
+- **Decision (18 Dec, the user's idea):** copy Model S1 and add Model A3's news and event inputs to the copy, then test it. Model S1 itself stays frozen.
+- **Why it is worth one test:** the news inputs were only ever tried on "which comes first, a rise or a fall?". They were never tried on "is a big move coming?". News, fear and Fed days are about *how much* a market moves more than *which way*.
+- **The starting model** is Model S1 exactly: its 20 inputs, learning from Feb 2020, the same forest.
+- **The families.** Each is added to Model S1's inputs on its own. All inputs use only what was known by the day's close.
+
+  | Family | Inputs | The plain idea |
+  | --- | --- | --- |
+  | All nine of Model A3's event inputs | the nine from step 9, unchanged | The copy that was asked for |
+  | News tone (FinBERT), 2 | 7-day headline tone; 3-day tone minus 30-day tone | The AI feature alone, as in Model A3 |
+  | News attention, 2 (new) | headlines in the last 3 days ÷ the daily average of the last 30; the size of the 7-day tone, ignoring its sign | Is Bitcoin in the news more than usual, and is the feeling strong, good or bad? |
+  | Mood and markets, 6 | Fear & Greed and its 7-day change; VIX against its 60-day average; 20-day changes of the dollar, the S&P 500 and the 10-year rate | Stress outside Bitcoin |
+  | Fed calendar, 2 | a scheduled Fed decision tomorrow; a scheduled Fed decision within the next 5 days (new) | The label looks 5 days ahead, so the flag should too |
+
+- **Development days only:** walk-forward test days from 31 Jan 2021 to 29 Jul 2024, the same days Model S1's funding inputs were tested on.
+- **The keep rule, as in step 13.** A family is kept only if all three hold:
+  1. its median balanced accuracy over 5 seeds is higher than Model S1's;
+  2. it is ahead of Model S1 on at least 4 of 5 seeds;
+  3. its median is above all three noise controls of the same width (2, 6 or 9 columns of slow random numbers).
+- **A check built in:** the starting model's predictions on the development days must equal Model S1's saved predictions from step 13, for all 5 seeds.
+- **If no family is kept:** there is no new model. Model S1 stands, and the kept-back days are not opened.
+- **If any family is kept:** the new model, **Model S2**, is Model S1's inputs plus every kept family. It is scored **once** on the kept-back days (30 Jul 2024 – 30 Nov 2026), next to Model S1's saved predictions and next to its own twin without physics.
+- **Targets for Model S2, fixed now:** the same two as Model S1's. And to count as better than Model S1: a higher median balanced accuracy, ahead on at least 4 of 5 seeds.
+- **Honest limits, known in advance.**
+  - This would be the **third** use of the kept-back days. Whatever Model S2 scores there is weaker evidence than a first look.
+  - The development days are short (about 3.5 years) and five families are tried, so the noise control matters.
+  - Slow inputs such as news tone can look useful by tracking the calendar. The noise columns are slow for that reason.
+  - Headlines only, from one source, most of them counted a day late.
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
