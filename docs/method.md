@@ -537,3 +537,14 @@ From 17 Dec every number in a doc must come from code that was run ([decisions.m
 - **The rule:** a family from step 14 is "worse than random columns" if at most 1 of the 30 sets scores below it, and "better" if at most 1 scores above it. Families with 6 or 9 inputs must get the same verdict against both kinds.
 - **Checks in the notebook:** sets 1 to 3 of the slow kind reproduce step 14's noise controls exactly; one set trained again gives exactly its saved score.
 - **Note for later steps:** a noise control should have enough sets to show its own spread, and should be about as slow as the inputs it stands in for.
+
+## 31. Step 17: other models' inputs, trained exactly like Model A (18 Dec)
+
+`scripts/step17_same_setup_as_model_A.py` (exploratory; plan frozen first in [decisions.md](decisions.md); numbers in [results.md](results.md)).
+
+- **Why:** Models A2 and A4 were trained and scored differently from Model A (another label, retraining every 91 days, other test days), so their scores could not be compared fairly with Model A's.
+- **What is kept from Model A:** the data file `data/btc_daily.csv`, the label (the close 5 days later beyond ± 1.5 × ATR(14)), the 70 / 30 split by date (1,752 training days, 751 test days), one training run, and the forest (100 trees, depth 5, balanced).
+- **What changes:** only the inputs. Five versions: Model A, Model B, Model A2's inputs, Model A4's inputs, and Model A4's inputs without physics. Every input is worked out from the same file with the same formulas as before.
+- **Seeds:** 42, 1, 2, 3 and 4 for every version; scores are reported for seed 42 and as the average of the 5.
+- **Check in the script:** seed 42 reproduces the frozen Model A and Model B predictions on every test day.
+

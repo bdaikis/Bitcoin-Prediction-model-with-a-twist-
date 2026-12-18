@@ -1,0 +1,11 @@
+version,call,precision % (median of 5 seeds),base rate %
+Model A,rise,15.38,13.98
+Model A,fall,14.87,13.98
+Model B,rise,12.82,13.98
+Model B,fall,12.57,13.98
+Model A2's inputs,rise,17.11,13.98
+Model A2's inputs,fall,15.24,13.98
+Model A4's inputs,rise,16.15,13.98
+Model A4's inputs,fall,12.46,13.98
+"Model A4's inputs, no physics",rise,15.08,13.98
+"Model A4's inputs, no physics",fall,11.11,13.98

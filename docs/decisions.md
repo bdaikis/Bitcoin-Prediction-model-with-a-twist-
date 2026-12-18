@@ -506,6 +506,14 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
 - **The rule, fixed now.** A difference is **ahead** if its 95% range (average of 5 seeds) is wholly above zero, **behind** if wholly below, and **cannot be told apart** otherwise. The number of seeds on which the version is ahead is reported too.
 - **Honest limits, known in advance.** The 751 test days are inside the kept-back days, which have already been looked at (steps 11 to 13). This is a fair-comparison check, not a way to choose a model: no model changes, whatever it shows. Model A's training ends right where its test days start, with no gap, so the labels of the last 5 training days look into the first test days; this is kept, because it is Model A's method, and it is the same for every version.
 
+**Step 17 done (18 Dec)** in `scripts/step17_same_setup_as_model_A.py` (numbers in [results.md](results.md)).
+
+- **Seed 42 reproduced the frozen Model A and Model B predictions** on all 751 test days.
+- **Model A2's inputs scored highest** with Model A's method, ahead of Model A on 5 of 5 seeds, but the difference cannot be told apart from luck.
+- **Model A4's inputs scored below Model A** on 5 of 5 seeds; this cannot be told apart from luck either.
+- **Physics inputs against none:** Model A and Model A2's inputs are both ahead of Model B (95% ranges wholly above zero).
+- **No model changes.**
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.

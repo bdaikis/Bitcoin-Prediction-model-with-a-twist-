@@ -1,0 +1,6 @@
+version,inputs,seed 42 %,average of 5 seeds %,95% low,95% high
+Model A,7,34.27,35.07,30.7,39.7
+Model B,4,31.63,32.07,27.6,36.6
+Model A2's inputs,8,36.12,36.35,31.4,41.3
+Model A4's inputs,10,32.56,33.32,28.8,37.7
+"Model A4's inputs, no physics",6,29.52,32.31,27.7,37.2

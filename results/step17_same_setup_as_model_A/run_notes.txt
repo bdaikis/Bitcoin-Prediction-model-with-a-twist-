@@ -1,0 +1,40 @@
+STEP 17: Models A2 and A4's inputs, trained exactly like Model A. EXPLORATORY. Plan frozen first (commit 7eb808a).
+Versions: pandas 3.0.5, numpy 2.2.6
+
+Days: 2503 (2019-10-20 to 2026-08-26); training 1752 (2019-10-20 to 2024-08-05); test 751 (2024-08-06 to 2026-08-26)
+Model A4's inputs: 10 earliest training days left out (no 60-day volume history); trains on 1742 days
+Model A4's inputs, no physics: 10 earliest training days left out (no 60-day volume history); trains on 1742 days
+Check, Model A with seed 42 against its frozen file: same days True; same prediction on 751 of 751 days
+Check, Model B with seed 42 against its frozen file: same days True; same prediction on 751 of 751 days
+
+Balanced accuracy on Model A's 751 test days (guessing = 33.3%):
+                               inputs  seed 42 %  average of 5 seeds %  95% low  95% high
+version                                                                                  
+Model A                             7      34.27                 35.07     30.7      39.7
+Model B                             4      31.63                 32.07     27.6      36.6
+Model A2's inputs                   8      36.12                 36.35     31.4      41.3
+Model A4's inputs                  10      32.56                 33.32     28.8      37.7
+Model A4's inputs, no physics       6      29.52                 32.31     27.7      37.2
+
+Differences (the rule fixed in the plan: ahead / behind only if the 95% range leaves out zero):
+                                                       points (average of 5 seeds)  95% low  95% high seeds ahead               verdict
+difference                                                                                                                             
+Model A2's inputs minus Model A                                               1.27     -1.1       3.7      5 of 5  cannot be told apart
+Model A4's inputs minus Model A                                              -1.76     -5.9       2.2      0 of 5  cannot be told apart
+Model A2's inputs minus Model B                                               4.28      0.9       8.0      5 of 5                 ahead
+Model A4's inputs minus Model A4's inputs, no physics                         1.01     -2.3       4.1      3 of 5  cannot be told apart
+Model A minus Model B                                                         3.01      0.2       6.5      5 of 5                 ahead
+
+Precision of rise and fall calls against how often each move happens anyway:
+                                    precision % (median of 5 seeds)  base rate %
+version                       call                                              
+Model A                       rise                            15.38        13.98
+                              fall                            14.87        13.98
+Model B                       rise                            12.82        13.98
+                              fall                            12.57        13.98
+Model A2's inputs             rise                            17.11        13.98
+                              fall                            15.24        13.98
+Model A4's inputs             rise                            16.15        13.98
+                              fall                            12.46        13.98
+Model A4's inputs, no physics rise                            15.08        13.98
+                              fall                            11.11        13.98
