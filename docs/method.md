@@ -547,4 +547,3 @@ From 17 Dec every number in a doc must come from code that was run ([decisions.m
 - **What changes:** only the inputs. Five versions: Model A, Model B, Model A2's inputs, Model A4's inputs, and Model A4's inputs without physics. Every input is worked out from the same file with the same formulas as before.
 - **Seeds:** 42, 1, 2, 3 and 4 for every version; scores are reported for seed 42 and as the average of the 5.
 - **Check in the script:** seed 42 reproduces the frozen Model A and Model B predictions on every test day.
-
