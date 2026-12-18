@@ -501,3 +501,17 @@ From 17 Dec every number in a doc must come from code that was run ([decisions.m
 - **Rounding rule:** round once, from the longest saved value, and write an exact half out in full.
 - **Parts of a doc that report on the audit itself** are fenced with two comment lines and are not checked.
 - **To run it again:** `python scripts/audit_doc_numbers.py` from the repo's top folder. `to_review.csv` lists the numbers it could not confirm.
+
+## 28. Step 14: the news and event inputs on the "swing or not?" question (18 Dec)
+
+`notebooks/step14_news_on_the_swing_question.ipynb` (exploratory; plan frozen first in [decisions.md](decisions.md); numbers in [results.md](results.md)).
+
+- **The starting model** is Model S1 exactly: its 20 inputs, learning from Feb 2020.
+- **Five families,** each added to it on its own: all nine of Model A3's event inputs (section 21); the FinBERT news tone alone; news attention; mood and markets; the Fed calendar.
+- **Three inputs are new:**
+  - `News_volume`: headlines in the last 3 days ÷ the daily average of the last 30;
+  - `Tone_strength`: the size of the 7-day news tone, ignoring its sign;
+  - `Event_in_5`: 1 if a scheduled Fed decision falls on any of the next 5 days. The schedule is published months ahead, so this uses nothing from the future.
+- **The keep rule** is step 13's (section 26): a higher median than the starting model, ahead on at least 4 of 5 seeds, and above all three noise controls of the same width.
+- **Development days only.** The kept-back days were to be opened only if a family was kept. None was.
+- **Checks in the notebook:** no blank values in the inputs; the inputs before 30 Jun 2022 do not change when later data is removed; the starting model's predictions equal Model S1's saved ones on every development day; one family trained again gives exactly its saved score.

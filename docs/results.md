@@ -796,6 +796,30 @@ From `notebooks/00f_get_hourly_data.ipynb` and `notebooks/step13_new_information
 
 Full tables: `results/step13_new_information/`.
 
+## Step 14: the news and event inputs on the "swing or not?" question (exploratory)
+
+From `notebooks/step14_news_on_the_swing_question.ipynb`, run on 18 Dec. Bitcoin only. The families, the keep rule and what would follow were pushed first ([decisions.md](decisions.md), commit `062bf79`). The idea was the user's: copy Model S1, add Model A3's news and event inputs to the copy, and test it.
+
+**The search on the development days** (31 Jan 2021 – 29 Jul 2024, 1,276 days). Balanced accuracy, median of 5 seeds; guessing = 50%. Each family is added to Model S1's 20 inputs on its own.
+
+| Added to Model S1 | Median | Against Model S1 | Seeds ahead | Best noise control of its width | Result |
+| --- | --- | --- | --- | --- | --- |
+| Nothing: Model S1 itself | 53.40% | | | | start |
+| All nine of Model A3's event inputs | 51.96% | −1.44 | 0 of 5 | 53.64% | dropped |
+| News tone (FinBERT), 2 inputs | 53.00% | −0.40 | 1 of 5 | 53.32% | dropped |
+| News attention, 2 inputs (new) | 52.58% | −0.81 | 1 of 5 | 53.32% | dropped |
+| Mood and markets, 6 inputs | 51.73% | −1.66 | 0 of 5 | 56.64% | dropped |
+| Fed calendar, 2 inputs | 53.40% | 0.00 | 2 of 5 | 53.32% | dropped |
+
+- **No family was kept, so there is no Model S2.** Model S1 stands as it was.
+- **The kept-back days were not opened.** They have still been used twice, not three times.
+- **The copy that was asked for did worse than Model S1:** 51.96% against 53.40%, behind on all 5 seeds.
+- **Random numbers did as well or better.** 4 of the 9 noise controls scored above Model S1. One set of six random columns scored 56.64%, which is 3.25 points above it. No real family came near that.
+- **So these 1,276 days cannot tell a 3-point gain from luck.**
+- **Check:** the starting model's predictions equal Model S1's saved predictions on all 1,276 days, for all 5 seeds.
+
+**How to describe it:** the news and event inputs have now been tried on both questions, "which first?" (step 9) and "swing or not?" (here), with a control each time. They helped on neither. This is a result on the development days only.
+
 ## Two method checks, re-run with saved code (18 Dec; checks, not results)
 
 Both were first run on 14 Dec, but their code and output were not saved, so the 17 Dec audit marked them *to confirm*. They were written again as scripts. The settings were committed before the full runs (commit `da4bdad`), and only a small trial on other random seeds was looked at first. Outputs: `results/method_checks/`.
@@ -843,23 +867,23 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 
 | Doc | Numbers checked | Confirmed | Found, but not beside its neighbours | Too short to check | Not found |
 | --- | --- | --- | --- | --- | --- |
-| `docs/results.md` | 1,613 | 665 | 181 | 767 | 0 |
-| `docs/decisions.md` | 440 | 85 | 56 | 297 | 2 |
-| `docs/method.md` | 211 | 21 | 28 | 161 | 1 |
+| `docs/results.md` | 1,638 | 681 | 185 | 772 | 0 |
+| `docs/decisions.md` | 448 | 86 | 56 | 304 | 2 |
+| `docs/method.md` | 214 | 21 | 28 | 164 | 1 |
 | `docs/progress.md` | 91 | 21 | 22 | 48 | 0 |
-| `docs/failures.md` | 159 | 20 | 25 | 112 | 2 |
+| `docs/failures.md` | 161 | 20 | 27 | 112 | 2 |
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
-| `docs/how_model_A3_works.md` | 97 | 9 | 34 | 54 | 0 |
+| `docs/how_model_A3_works.md` | 99 | 9 | 36 | 54 | 0 |
 | `docs/people.md` | 8 | 3 | 2 | 3 | 0 |
 | `README.md` | 35 | 5 | 5 | 25 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,196 | 988 | 433 | 1,769 | 6 |
-| *Control: made-up numbers, 3 digits or more* | 8,562 | 869 | 5,918 | 0 | 1,775 |
-| *Control: made-up numbers, 1 or 2 digits* | 10,614 | 0 | 0 | 10,590 | 24 |
+| **All docs** | 3,236 | 1,005 | 441 | 1,784 | 6 |
+| *Control: made-up numbers, 3 digits or more* | 8,712 | 877 | 5,989 | 0 | 1,846 |
+| *Control: made-up numbers, 1 or 2 digits* | 10,704 | 0 | 0 | 10,677 | 27 |
 
-Code-made numbers read: 88,580, in 13,257 rows, columns and printed lines. 46 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 89,802, in 13,612 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.

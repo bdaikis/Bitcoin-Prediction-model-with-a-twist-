@@ -1,0 +1,14 @@
+STEP 14: the news and event inputs on the "swing or not?" question
+EXPLORATORY. NOT OFFICIAL RESULTS. Plan frozen before running: docs/decisions.md, commit 062bf79.
+Notebook:      notebooks/step14_news_on_the_swing_question.ipynb
+Data:          data/btc_daily_2014_to_dec2026.csv; data/btc_hourly_binance.csv.gz; data/funding_daily.csv; data/fear_greed.csv; data/macro_daily.csv;
+               data/event_calendar.csv; data/news_sentiment_daily.csv (Bitcoin only)
+Label:         first touch within 5 days of close +/- 1.5 x ATR(14); "swing or not" merges big rise and big fall
+Start model:   Model S1's 20 inputs ['RSI_14', 'MACD_12_26_9', 'MACDh_12_26_9', 'MACDs_12_26_9', 'Velocity_log', 'Acceleration_log', 'Spring_Stretch', 'Temperature', 'Rel_volume', 'Volume_trend', 'Hour_heat', 'Straightness', 'Late_push', 'Biggest_hour', 'Buy_share', 'Buy_share_7', 'Trade_size', 'Funding_now', 'Funding_7', 'Funding_change']; learns from 2020-02-01;
+               500 trees, depth 5, balanced; seeds [42, 1, 2, 3, 4]; retrain every 91 days, gap 5
+Families:      {"all nine of Model A3's event inputs": ['FNG', 'FNG_chg7', 'News_tone7', 'News_tone_chg', 'VIX_rel', 'DXY_ret20', 'SPX_ret20', 'Rate_chg20', 'Event_tomorrow'], 'news tone (FinBERT)': ['News_tone7', 'News_tone_chg'], 'news attention': ['News_volume', 'Tone_strength'], 'mood and markets': ['FNG', 'FNG_chg7', 'VIX_rel', 'DXY_ret20', 'SPX_ret20', 'Rate_chg20'], 'Fed calendar': ['Event_tomorrow', 'Event_in_5']}
+Development:   walk-forward test days 2021-01-31 to 2024-07-29 (1276 days)
+Keep rule:     higher median than Model S1, ahead on 4 of 5 seeds, and above all 3 noise controls of the same width
+Result:        families kept: 0 of 5; finished model: None
+Kept back:     2024-07-30 to 2026-11-30: not opened in this step
+Versions:      pandas 3.0.5, numpy 2.2.6, scikit-learn 1.9.1

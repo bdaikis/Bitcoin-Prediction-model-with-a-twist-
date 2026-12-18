@@ -8,6 +8,7 @@ Finding problems is part of doing science; several of these make good Q&A answer
 
 | Date | Problem | Kind | Status |
 | --- | --- | --- | --- |
+| 18 Dec | News and event inputs did not help the "swing or not?" question either; random columns scored higher | Method | Reported as a negative result; Model S1 unchanged; the kept-back days were not opened |
 | 18 Dec | A check that was never saved could not be reproduced: "2% false alarms" became 8 and 7 of 120 when run again | Method | The saved re-run replaces the old sentence; the difference is stated, not explained away |
 | 17 Dec | An audit of the docs found rounding slips, sentences wider than their tables, and a few numbers with no code behind them | Documentation | Corrected; two checks marked *to confirm*, then re-run from saved code on 18 Dec; every number now has to come from code |
 | 16 Dec | Model S1 can't predict in real time: its funding-rate input is published monthly | Data | The demo logs its calls about a month late; stated plainly |
@@ -46,6 +47,13 @@ Finding problems is part of doing science; several of these make good Q&A answer
 | 30 Nov | Reading the CSV could change the last digit of prices | Reproducibility | Fixed |
 
 ## Look-ahead and method traps
+
+### 18 Dec: news and event inputs did not help the "swing or not?" question either
+
+- **What happened:** the idea was good on paper. News, fear and Fed days are about how much a market moves, and Model S1 asks exactly that. So Model A3's nine inputs, and three new ones made for the question, were added to a copy of Model S1 (step 14).
+- **What we found:** no family beat Model S1 on the development days. The full copy was 1.44 points lower. One set of six random columns scored 3.25 points higher than Model S1.
+- **What we did:** nothing was kept. Model S1 is unchanged, and the kept-back days stayed closed, as the plan said they would.
+- **Lesson:** a good reason is not evidence. Test the idea next to random numbers before believing it. And write down beforehand what happens if it fails, so a "no" costs nothing.
 
 ### 18 Dec: a check that was never saved could not be reproduced
 

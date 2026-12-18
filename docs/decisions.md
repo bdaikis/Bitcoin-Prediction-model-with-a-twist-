@@ -422,6 +422,13 @@ The only fully clean test is the future, so the plan ends by starting a paper-tr
   - Slow inputs such as news tone can look useful by tracking the calendar. The noise columns are slow for that reason.
   - Headlines only, from one source, most of them counted a day late.
 
+**Step 14 done (18 Dec)** in `notebooks/step14_news_on_the_swing_question.ipynb` (numbers in [results.md](results.md)).
+
+- **No family was kept.** Every news or event family scored at or below Model S1 on the development days. The copy with all nine of Model A3's event inputs was behind on all 5 seeds.
+- **No Model S2, and the kept-back days were not opened.** Model S1 stands.
+- **The noise control mattered again:** one set of random columns scored well above Model S1 and above every real family.
+- **Status of the news idea:** tried on both questions, with a control each time, and it helped on neither. It is not retried without new information, such as timed news or full articles.
+
 ### Model S1 joins the paper-trading demo (decided 16 Dec)
 
 - **What is logged:** Model S1's call for each day from 1 Dec 2026, the first day after its kept-back days: "swing" or "no swing" within 5 days, with the five forests' votes. Later runs mark each call right or wrong.
