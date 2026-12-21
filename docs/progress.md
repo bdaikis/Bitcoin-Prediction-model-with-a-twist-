@@ -60,6 +60,7 @@ This page has three parts: what's due and its status, what's coming up, and a da
 
 | Date | What happened | Where |
 | --- | --- | --- |
+| 21 Dec | Model A4 taken out of both presentation graphs and the guide to them, as asked. Its step 17 numbers stay in results.md. | `scripts/make_presentation_graphs.py`, `results/presentation_graphs/`, [models_in_the_graphs.md](models_in_the_graphs.md) |
 | 21 Dec | A one-page guide to every model in the two presentation graphs: what each predicts, its inputs, its baseline, and why the comparison is fair. | [models_in_the_graphs.md](models_in_the_graphs.md) |
 | 18 Dec | Presentation graphs: the names on the left are now colour-coded, the model in blue and its baseline in orange, matching the dots. No numbers changed. | `scripts/make_presentation_graphs.py`, `results/presentation_graphs/` |
 | 18 Dec | Model A3's inputs added to step 17 (labelled "added after seeing the result"; plan pushed first): 36.11%, 0.24 points below Model A2's inputs, could be luck. The two presentation graphs now draw step 17's results, so every model is trained and tested the same way on the same 751 days. | `scripts/step17_same_setup_as_model_A.py`, `scripts/make_presentation_graphs.py`, [results.md](results.md) |

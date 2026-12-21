@@ -8,8 +8,9 @@
 #   2_precision_vs_chance.png    when a model calls a big move, is it right more often than chance?
 #
 # Each baseline differs from its model in one thing only (decided 18 Dec, docs/decisions.md):
-#   Model A against Model B (no physics); Models A2 and A4 against the same model without physics;
+#   Models A and A2 against Model B (no physics, which is also Model A2 without physics);
 #   Model A3, the AI/news model, against Model A2 (Model A3 = Model A2 + nine AI/news and event inputs).
+# Model A4 is left out (asked for on 21 Dec); its step 17 numbers stay in docs/results.md.
 # Model S1 is left out (asked for on 18 Dec); its numbers stay in docs/results.md, steps 13 to 16.
 # Earlier comparisons that are not drawn (Models A and B as single frozen runs, Model A3 against Model A,
 # step 12's version with the most physics inputs) are kept in summary.txt as cross-checks.
@@ -65,7 +66,7 @@ def heading(fig, title, subtitle):
 # Plain-language description of every model named in the graphs, shown under each graph
 WHO = {
     "Model A": "The original model (8 Dec): price-pattern inputs (RSI, MACD) plus 3 physics inputs (velocity, acceleration, spring stretch).",
-    "Model B": "Model A with its physics inputs taken out: price-pattern inputs only.",
+    "Model B": "Price-pattern inputs only, no physics. The baseline for both Model A and Model A2.",
     "Model A2": "Model A with better physics inputs (without units) plus temperature (how much the price jiggles).",
     "Model A4": "Model A2 plus two trading-volume inputs.",
     "Model A3": "The AI/news model: Model A2 plus market mood, AI-read news tone, world markets and Fed meeting days.",
@@ -230,9 +231,7 @@ def diff17(first, second):
 
 rows = [   # label, model (score, low, high), baseline (score, low, high), difference (points, low, high), what was added, source
     ("Model A\nvs Model B", score17("Model A"), score17("Model B"), diff17("Model A", "Model B"), "physics", S17),
-    ("Model A2\nvs no physics", score17("Model A2's inputs"), score17("Model B"), diff17("Model A2's inputs", "Model B"), "physics", S17),
-    ("Model A4\nvs no physics", score17("Model A4's inputs"), score17("Model A4's inputs, no physics"),
-     diff17("Model A4's inputs", "Model A4's inputs, no physics"), "physics", S17),
+    ("Model A2\nvs Model B", score17("Model A2's inputs"), score17("Model B"), diff17("Model A2's inputs", "Model B"), "physics", S17),
     ("Model A3 (AI/news)\nvs Model A2", score17(A3_17), score17("Model A2's inputs"), diff17(A3_17, "Model A2's inputs"), "AI/news", S17),
 ]
 guess = 100 / 3
@@ -240,7 +239,8 @@ physics_rows = [r for r in rows if r[4] == "physics"]
 physics_up = sum(1 for r in physics_rows if r[3][0] > 0)
 news_up = sum(1 for r in rows if r[4] == "AI/news" and r[3][0] > 0)
 above_guess = sum(1 for r in rows if r[1][1] > guess)                       # models whose whole range is above guessing
-title = ("Adding physics raised the score in " + (f"all {physics_up} models" if physics_up == len(physics_rows) else f"{physics_up} of {len(physics_rows)} models") + "; adding AI/news "
+title = ("Adding physics raised the score in " + ({1: "the model", 2: "both models"}.get(physics_up, f"all {physics_up} models") if physics_up == len(physics_rows)
+                                                  else f"{physics_up} of {len(physics_rows)} models") + "; adding AI/news "
          + ("did not" if news_up == 0 else "did too"))
 
 fig, ax = plt.subplots(figsize=(11, 5.4))
@@ -266,7 +266,7 @@ handles = [plt.Line2D([], [], marker="o", color=BLUE, markersize=8, linewidth=2,
            plt.Line2D([], [], marker="o", color=ORANGE, markersize=8, linewidth=2, label="baseline: without them")]
 fig.legend(handles=handles, frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(0.035, 0.865), ncol=2, labelcolor=INK)
 footer(fig, "Average of 5 runs each; differences use unrounded scores. Test days 6 Aug 2024 to 26 Aug 2026 (step 17). Exploratory.")
-add_key(fig, ["Model A", "Model B", "Model A2", "Model A4", "Model A3", "no physics"])
+add_key(fig, ["Model A", "Model B", "Model A2", "Model A3"])
 fig.savefig(f"{OUT}/1_accuracy_vs_baseline.png", dpi=200)
 plt.close(fig)
 clear = sum(1 for r in physics_rows if r[3][1] > 0)
@@ -278,10 +278,9 @@ clear = sum(1 for r in physics_rows if r[3][1] > 0)
 calls = []   # label, model precision, baseline precision, base rate, source
 baseline_names = []
 for name, version, baseline in (("Model A", "Model A", "Model B"), ("Model A2", "Model A2's inputs", "Model B"),
-                                ("Model A4", "Model A4's inputs", "Model A4's inputs, no physics"),
                                 ("Model A3 (AI/news)", A3_17, "Model A2's inputs")):
     for call in ("rise", "fall"):
-        baseline_names.append({"Model B": "vs Model B", "Model A2's inputs": "vs Model A2"}.get(baseline, "vs no physics"))
+        baseline_names.append({"Model B": "vs Model B", "Model A2's inputs": "vs Model A2"}[baseline])
         calls.append((f"{name}: {call} calls", float(p17.loc[(version, call), "precision % (median of 5 seeds)"]),
                       float(p17.loc[(baseline, call), "precision % (median of 5 seeds)"]), float(p17.loc[(version, call), "base rate %"]), S17))
 edge = [(label, model - rate, base - rate) for label, model, base, rate, _ in calls]
@@ -289,7 +288,7 @@ above = sum(1 for _, m, _ in edge if m > 0)
 margin = max(m for _, m, _ in edge)
 fig, ax = plt.subplots(figsize=(11, 6.8))
 fig.subplots_adjust(left=0.25, right=0.86, top=0.78, bottom=0.13)
-heading(fig, f"Big-move calls beat chance in {above} of {len(calls)} cases, and by {fmt(margin)} points at most",
+heading(fig, "Big-move calls beat chance in " + (f"all {len(calls)} cases" if above == len(calls) else f"{above} of {len(calls)} cases") + f", but by {fmt(margin)} points at most",
         "How often a call was right, minus how often that move happens anyway. Right of the line = better than chance.")
 for y, (label, m, b) in enumerate(edge):
     ax.plot([min(m, b), max(m, b)], [y, y], color=GRID, linewidth=2, zorder=1)
@@ -311,7 +310,7 @@ handles = [plt.Line2D([], [], marker="o", color=BLUE, markersize=8, linewidth=0,
            plt.Line2D([], [], marker="o", color=ORANGE, markersize=8, linewidth=0, label="its baseline (as in graph 1)")]
 fig.legend(handles=handles, frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(0.035, 0.865), ncol=2, labelcolor=INK)
 footer(fig, f"A \"rise call\" means the model said a big rise is coming. Middle of 5 runs; the same {len(true)} days as graph 1 (step 17). Exploratory.")
-add_key(fig, ["Model A", "Model B", "Model A2", "Model A4", "Model A3", "no physics"])
+add_key(fig, ["Model A", "Model B", "Model A2", "Model A3"])
 fig.savefig(f"{OUT}/2_precision_vs_chance.png", dpi=200)
 plt.close(fig)
 

@@ -917,15 +917,16 @@ Guessing scores 33.3%. No version's 95% range is wholly above it.
 
 Two graphs in `results/presentation_graphs/`, drawn by `scripts/make_presentation_graphs.py` and written for a general audience. Since 18 Dec they draw step 17's results: every model trained and tested exactly like Model A, on the same 751 test days, with only the inputs different. Nothing was retrained for the graphs. Every number drawn is listed in `numbers_behind_the_graphs.csv`, and the counts below are in `summary.txt`. Earlier the same day the graphs used each model's own method and days; those numbers stay below as cross-checks.
 
-- **Baselines:** each baseline differs from its model in one thing only (decided 18 Dec, see [decisions.md](decisions.md)). Models A and A2: Model B (no physics). Model A4: its own inputs without physics. Model A3, the AI/news model: Model A2.
+- **Baselines:** each baseline differs from its model in one thing only (decided 18 Dec, see [decisions.md](decisions.md)). Models A and A2: Model B (no physics). Model A3, the AI/news model: Model A2.
+- **Model A4** is left out (asked for on 21 Dec). Its step 17 numbers stay in the step 17 section above.
 - **"Unlikely to be luck"** in graph 1 means the 95% range of the difference is wholly above zero; "could be luck" means it includes zero.
 - **Each graph has a "Who's who" key** under it: one plain-language line per model (the text is in the script's `WHO` list).
 - **Model S1** is left out (asked for on 18 Dec). Its numbers stay in steps 13 to 16 above.
 
 | Graph | What it shows |
 | --- | --- |
-| `1_accuracy_vs_baseline.png` | Each model beside its baseline, with 95% ranges, the guessing line, and the difference in points. Physics raised the score in 3 of 3 models, and the range clears zero in 2 of 3 (Models A and A2). Model A3 scores 0.24 points below Model A2. No model's range is wholly above guessing (0 of 4) |
-| `2_precision_vs_chance.png` | For each kind of call, how often it was right minus how often that move happens anyway, for the model and its baseline. 7 of 8 kinds of call beat chance; the largest margin is 3.1 points |
+| `1_accuracy_vs_baseline.png` | Each model beside its baseline, with 95% ranges, the guessing line, and the difference in points. Physics raised the score in 2 of 2 models (Models A and A2), and the range clears zero in both. Model A3 scores 0.24 points below Model A2. No model's range is wholly above guessing (0 of 3) |
+| `2_precision_vs_chance.png` | For each kind of call, how often it was right minus how often that move happens anyway, for the model and its baseline. 6 of 6 kinds of call beat chance; the largest margin is 3.1 points |
 
 **Model A3 against Model A (cross-check, not drawn).** For a short time on 18 Dec, Model A was Model A3's baseline in these graphs. It was switched back to Model A2 the same day, because Model A differs from Model A3 in several ways at once. The comparison is kept here as a cross-check and is still printed in `summary.txt`. These are new numbers. They were worked out from Model A3's daily predictions saved by step 9 (5 runs) and Model A's frozen prediction file, on Model A's 751 test days (6 Aug 2024 to 26 Aug 2026), with the same 95% range method as the later steps. Each model is scored on its own question: Model A on the close in 5 days, Model A3 on which level is touched first. Both have three outcomes, so guessing scores 33.3% for both.
 
@@ -1016,16 +1017,16 @@ From `scripts/audit_doc_numbers.py`, `scripts/audit_recheck.py` and `scripts/pla
 | `docs/glossary.md` | 80 | 13 | 12 | 55 | 0 |
 | `docs/why_news_did_not_help.md` | 445 | 143 | 64 | 237 | 1 |
 | `docs/how_model_A3_works.md` | 106 | 9 | 39 | 58 | 0 |
-| `docs/models_in_the_graphs.md` | 10 | 0 | 3 | 6 | 1 |
+| `docs/models_in_the_graphs.md` | 9 | 0 | 3 | 5 | 1 |
 | `docs/people.md` | 8 | 3 | 2 | 3 | 0 |
 | `README.md` | 36 | 5 | 5 | 26 | 0 |
 | `CLAUDE.md` | 1 | 0 | 0 | 1 | 0 |
 | `paper_trading/README.md` | 16 | 3 | 4 | 9 | 0 |
-| **All docs** | 3,568 | 1,114 | 482 | 1,965 | 7 |
+| **All docs** | 3,567 | 1,114 | 482 | 1,964 | 7 |
 | *Control: made-up numbers, 3 digits or more* | 9,618 | 915 | 6,635 | 0 | 2,068 |
-| *Control: made-up numbers, 1 or 2 digits* | 11,790 | 0 | 0 | 11,749 | 41 |
+| *Control: made-up numbers, 1 or 2 digits* | 11,784 | 0 | 0 | 11,743 | 41 |
 
-Code-made numbers read: 114,379, in 15,692 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
+Code-made numbers read: 114,343, in 15,689 rows, columns and printed lines. 47 day-by-day tables were left out as raw material. Whole numbers below 10 are not checked at all: they match everything. Copied by code from `results/doc_number_audit/summary.csv` (last run 18 Dec).
 
 - **Being found proves little.** The last two rows are the control: made-up numbers, one to three steps of the last digit away from each real one. Short made-up numbers were found almost every time, because the repo holds so many code-made numbers that a short one always matches something.
 - **"Confirmed" asks for more:** the number must sit in the same row of code output as at least two of its neighbours in the doc. Some made-up numbers pass even this.
